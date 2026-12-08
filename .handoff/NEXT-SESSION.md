@@ -77,10 +77,14 @@ State (decisions 14–23 in .handoff/STATE-AT-PAUSE.md hold the detail):
   - TEMP, ADR (pg/mL), CORT (µg/dL).
 - Body star totals per tier: 129,583 / 253,167 / 417,000 / 648,667. `BODY_VS` uses 106 of its 110
   uniform slots.
-- Tests: `node --test` in brain-system gives 656 tests: 624 pass, 4 fail, 28 todo.
-  - The 4 failures are the known arm64 golden traces: the legacy orgasm traces demo-single,
-    demo-multiple, manual-single and demo-noclimax.
-  - They were recorded on x64, so on a Windows x64 machine they may pass.
+- The scenario that the Pleasure emotion plays is named `pleasure` everywhere (decision 24,
+  8 December 2026): id, `?scenario=pleasure`, `PleasureAdapter`, the HUD label 'Pleasure – dopamine'.
+  Text about the physiological event says "climax". The simulation and animations are unchanged
+  (proved bit for bit against `73c6b2e`).
+- Tests: `node --test` in brain-system gives 656 tests: 628 pass, 0 fail, 28 todo on the Mac.
+  - Golden traces are one file per CPU architecture: `test/golden/pleasure-legacy.<arch>.json`.
+  - On Windows x64 the four golden runs fail until `pleasure-legacy.x64.json` is re-recorded there
+    once (open item 5).
   - `npx tsc -p .` is clean.
 - Everything up to `b27d320` is pushed. This handoff file is the last change.
 
@@ -95,7 +99,10 @@ Open items, for the user to choose from (ask; do not start several at once):
    Under the content rule, reproductive structures stay out.
 3. Performance on low-end hardware with the larger budgets (648,667 body stars at Ultra).
 4. A pull request from `wip/brain-build-mac` into `main`, when the user wants it.
+5. On the Windows x64 machine: `UPDATE_GOLDEN=1 node --test test/pleasure-regression.test.mjs` in
+   brain-system/, check that the 46 snapshots equal those of the previous x64 file, then commit
+   `test/golden/pleasure-legacy.x64.json` (decision 24).
 
-Start by reading CLAUDE.md, .handoff/STATE-AT-PAUSE.md (decisions 19–23) and the research note of
+Start by reading CLAUDE.md, .handoff/STATE-AT-PAUSE.md (decisions 19–24) and the research note of
 the chosen item. Then ask the user which item to do, with your model-and-effort table.
 ```

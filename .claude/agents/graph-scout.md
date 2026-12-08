@@ -90,7 +90,7 @@ and scope every grep to `brain-system/`.
        - a namespace import;
        - a variable of an enclosing function.
      - Missing examples: `renderer.render()` brain-system/src/main.js:187, and `r.drive()` /
-       `r.setProfile()` in brain-system/src/sim/orgasm-adapter.js.
+       `r.setProfile()` in brain-system/src/sim/pleasure-adapter.js.
      - Before you call a method unused or a change safe, grep `\.<name>\(`.
    - **Tests.** Calls inside anonymous `test()`/`describe()` callbacks, or at a test file's
      top level, have NO edge (0/18): the largest source of misses. Calls inside named

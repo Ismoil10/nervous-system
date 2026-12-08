@@ -10,8 +10,8 @@ const ROOT = 'C:\\Users\\User\\projects\\galaxy'
 const chunkPath = (n) => `${ROOT}\\graphify-out\\.graphify_chunk_${String(n).padStart(2, '0')}.json`
 
 const CHUNKS = [
-  { n: 10, files: [ROOT + '\\orgasm-brain\\research\\ANALYSIS.md', ROOT + '\\orgasm-brain\\README.md', ROOT + '\\orgasm-brain\\index.html', ROOT + '\\README.md'] },
-  { n: 11, files: [ROOT + '\\orgasm-galaxy\\research\\ANALYSIS.md', ROOT + '\\orgasm-galaxy\\README.md', ROOT + '\\orgasm-galaxy\\index.html'] },
+  { n: 10, files: [ROOT + '\\pleasure-brain\\research\\ANALYSIS.md', ROOT + '\\pleasure-brain\\README.md', ROOT + '\\pleasure-brain\\index.html', ROOT + '\\README.md'] },
+  { n: 11, files: [ROOT + '\\pleasure-galaxy\\research\\ANALYSIS.md', ROOT + '\\pleasure-galaxy\\README.md', ROOT + '\\pleasure-galaxy\\index.html'] },
 ]
 
 const stemOf = (f) => f.slice(ROOT.length + 1).replace(/\.[^.\\]+$/, '').split('\\').map((s) => s.toLowerCase().replace(/[^a-z0-9]/g, '_')).join('_')
