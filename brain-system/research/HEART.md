@@ -13,8 +13,8 @@ it.
   - `aut.hrInst` with respiratory sinus arrhythmia;
   - `contractility`, `co`, `sv`, blood pressure and the baroreflex.
 
-  Stress raises the sympathetic tone and adrenaline and lowers the vagal tone. Pleasure (the orgasm
-  scenario) drives the HUD vitals through the legacy envelope `HR = 68 + 57·h` (RESPONSE.md §4.1).
+  Stress raises the sympathetic tone and adrenaline and lowers the vagal tone. The pleasure
+  scenario drives the HUD vitals through the legacy envelope `HR = 68 + 57·h` (RESPONSE.md §4.1).
 - **Not present:**
   - a beat clock, the cardiac cycle and an ECG;
   - conduction delays;
@@ -99,7 +99,7 @@ lead-II trace, not a diagnostic one.
 |---|---|---|---|---|
 | Calm | ≈ 68, with respiratory sinus arrhythmia ±5 bpm (faster on inspiration) | EF 0.60 | high vagal tone | §7.5; kernel |
 | Stress | rises over tens of seconds as the sympathetic tone (2 s dead time, τ 4 s) and adrenaline (half-life 2.5 min) build; laboratory mental stress gives +10–25 bpm | rises (β1): EF towards 0.70+ | the PR interval shortens with the rate; RSA shrinks as vagal tone falls | §7.3–§7.5, §12.11; kernel |
-| Pleasure (arousal to orgasm) | plateau ≈ 104–111, peak ≈ 125 (typical), back near rest within minutes | ↑ with blood pressure (SBP +45 at the peak) | — | RESPONSE.md §4.1; legacy envelope |
+| Pleasure (arousal to climax) | plateau ≈ 104–111, peak ≈ 125 (typical), back near rest within minutes | ↑ with blood pressure (SBP +45 at the peak) | — | RESPONSE.md §4.1; legacy envelope |
 
 The heart model reads these from the simulation; it adds no physiology of its own:
 - rate from the HUD vitals (`hr`, the legacy envelope during Pleasure);

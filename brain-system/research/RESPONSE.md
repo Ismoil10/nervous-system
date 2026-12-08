@@ -1,14 +1,14 @@
 # Brain System — the whole-body sexual response model: analysis and design rationale
 
-Origin: written as the analysis of the Orgasm Galaxy project, which was removed from the workspace on
+Origin: written as the analysis of the Pleasure Galaxy project, which was removed from the workspace on
 2026-11-02 (it remains in the git history). Brain System keeps this document because its §3–§7 define
-the canonical whole-body response model behind `src/response.js` and the orgasm scenario
+the canonical whole-body response model behind `src/response.js` and the pleasure scenario
 (DOPAMINE.md §6.7); "galaxy §n" in older text means §n of this document. The galaxy-visualization
 parts — §2 (stars in space), §8 (mapping onto the galaxy), the galaxy rows of §9–§10 — and their
 astrophysics captures are historical. Paths such as `raw/` and `../anger-galaxy/` below are as
 originally written; the human-physiology captures now live in `brain-system/raw/`.
 
-This document was written **before** any Orgasm Galaxy code, and it is the basis of the model.
+This document was written **before** any Pleasure Galaxy code, and it is the basis of the model.
 Sources are the Wikipedia captures in `raw/` and `../anger-galaxy/raw/`. They were located
 through the Graphify knowledge graph of the `galaxy` workspace (`../graphify-out/graph.json`,
 using `graphify query` / `explain` / `path`) and read only at the lines the graph pointed to.
@@ -24,7 +24,7 @@ marked [T] or L are illustrative parameters, not measured constants.
 
 ## 1. Purpose and framing
 
-Orgasm Galaxy is a scientific visualization. It maps the time course of the human sexual
+Pleasure Galaxy is a scientific visualization. It maps the time course of the human sexual
 response onto real, physically consistent processes in a barred spiral galaxy:
 
 - gas inflow,
@@ -245,7 +245,7 @@ formation has stopped (Dressler & Gunn 1983; Zabludoff et al. 1996, L).
 
 ### 2.3. Corrections to reused Anger parameters
 
-| Reused element | Problem | Orgasm Galaxy rule |
+| Reused element | Problem | Pleasure Galaxy rule |
 |---|---|---|
 | `HII_LIFE` 0.45 units (≈ 27 Myr) | H II regions disperse in ~1.5 Myr of feedback within ~10 Myr cloud lives (Kruijssen et al. 2019) [G ../anger-galaxy/raw/…H_II_region.md L49] | 5–10 Myr in the ring (default 7 Myr) |
 | Arm winding / sharpening with arousal (`ecc`, `twist`) | Spirals are thought to be transient and recurrent, changing over a few rotations (~0.3–0.5 Gyr; Sellwood & Carlberg 2014), comparable to one ~0.7 Gyr cycle but not in step with arousal | Arms and bar fixed (a kinematic-wave simplification); only gas and star formation respond |
@@ -299,9 +299,9 @@ current scale (§7.7).
 
 | Model | Phases | Key idea | Source |
 |---|---|---|---|
-| Masters & Johnson | Excitement → plateau → orgasm → resolution | Four-stage linear physiological model from laboratory observation (~382 women, ~312 men, >10,000 cycles; Masters & Johnson 1966) | [G Human_sexual_response_cycle.md L19] (the model); Masters & Johnson 1966 (sample) |
-| Kaplan | Biphasic (vasocongestive excitement; reflex orgasmic contractions) → triphasic (desire, excitement, orgasm) | Desire as a separate, neurologically distinct first phase; shaped DSM-III | Kaplan 1974, 1979 |
-| Basson | Circular, with feedback | Many people start from sexual neutrality. Receptivity comes from intimacy, desire can be *responsive* (following arousal), phases overlap, and satisfaction does not require orgasm | Basson 2000, 2001 |
+| Masters & Johnson | Excitement → plateau → climax → resolution | Four-stage linear physiological model from laboratory observation (~382 women, ~312 men, >10,000 cycles; Masters & Johnson 1966) | [G Human_sexual_response_cycle.md L19] (the model); Masters & Johnson 1966 (sample) |
+| Kaplan | Biphasic (vasocongestive excitement; reflex climax contractions) → triphasic (desire, excitement, climax) | Desire as a separate, neurologically distinct first phase; shaped DSM-III | Kaplan 1974, 1979 |
+| Basson | Circular, with feedback | Many people start from sexual neutrality. Receptivity comes from intimacy, desire can be *responsive* (following arousal), phases overlap, and satisfaction does not require climax | Basson 2000, 2001 |
 | Dual control | Excitation (SES) vs inhibition (SIS) | Two largely independent systems with stable individual differences. The same stimulus can push one person over threshold and leave another flat; an inhibiting cue can collapse arousal abruptly | Bancroft & Janssen 2000 |
 | Incentive motivation | Positive feedback | Arousal raises attention to cues and their reward value, which raises arousal. This gives a slow start, an accelerating rise and a sudden discharge | Toates 2009 |
 
@@ -315,18 +315,18 @@ current scale (§7.7).
   lower sexual-function scores and more dissatisfaction (Sand & Fisher 2007; non-representative
   sample). DSM-5 merged
   female desire and arousal (APA 2013). The model therefore lets desire come **before or after**
-  arousal (the parameter ρ, §7.2), and it lets a cycle end without orgasm.
+  arousal (the parameter ρ, §7.2), and it lets a cycle end without climax.
 - Felt and genital arousal agree with mean r ≈ 0.66 in men and r ≈ 0.26 in women (Chivers et al.
   2010, H). The model tracks them as **two coupled signals** with an individual concordance κ.
 
 ### 3.2. Response patterns
 
-Masters & Johnson 1966 described one pattern in men: a single orgasm followed by an obligatory
+Masters & Johnson 1966 described one pattern in men: a single climax followed by an obligatory
 refractory period. They described three patterns in women:
 
-- **Pattern A:** one or more orgasms, with arousal staying at or above plateau level in between.
-- **Pattern B:** a prolonged plateau without orgasm and a slow resolution.
-- **Pattern C:** a rapid rise to orgasm and a fast resolution.
+- **Pattern A:** one or more climaxes, with arousal staying at or above plateau level in between.
+- **Pattern B:** a prolonged plateau without climax and a slow resolution.
+- **Pattern C:** a rapid rise to climax and a fast resolution.
 
 These patterns are kept as **profiles available to any body** (§7.9). Each profile is a
 combination of continuous parameters.
@@ -338,49 +338,49 @@ combination of continuous parameters.
 | Baseline | — | — | HR 60–80 bpm, RR 12–16/min (resting norms). The starting point may be neutrality (Basson) | [T] |
 | Excitement onset | 0–30 s | Slower with age | Genital vasocongestion within seconds (erection) or 10–30 s (lubrication) | [G HSRC L37]; Masters & Johnson 1966 |
 | Excitement build | ~0.5–10 min | Minutes to hours (stated for females) [G HSRC L41]; preferred length of foreplay varies across cultures [G HSRC L23] | HR, BP and RR rise [G HSRC L29]; myotonia; nipple erection; arousal moves in **waves**, partly lost and regained (stated for erection [G HSRC L37]; generalised here to all bodies as an assumption). Genital temperature peaked at ~10 min in both sexes during erotic film viewing (Kukkonen et al. 2007; visual stimulation, laboratory); this is used only as evidence that men and women did not differ, not as a duration | [G HSRC L23, L29, L37, L41]; [G Sexual_arousal.md L39]; Kukkonen et al. 2007 |
-| Plateau | ~0.5–3 min | Tens of minutes if extended voluntarily (edging) | Arousal high and accelerating; HR 100–175 bpm (M&J individual range); orgasmic platform; rhythmic contractions at the base of the penis; frustration if prolonged without orgasm | [G HSRC L45–L55]; Masters & Johnson 1966 (HR); [T, L] for duration |
+| Plateau | ~0.5–3 min | Tens of minutes if extended voluntarily (edging) | Arousal high and accelerating; HR 100–175 bpm (M&J individual range); [climactic] platform; rhythmic contractions at the base of the penis; frustration if prolonged without climax | [G HSRC L45–L55]; Masters & Johnson 1966 (HR); [T, L] for duration |
 | Point of inevitability (emission; people with a prostate) | ~2–3 s before expulsion | Other bodies: no timed, all-or-none window is documented; M&J describe only a brief sensation of "suspension" and an optional 2–4 s platform spasm (§4.5) | Emission begins; from here the ejaculatory reflex cannot be stopped. The model makes this window a profile parameter (§7.4) | Masters & Johnson 1966; §4.7 |
-| Orgasm | contractions ~3–15 s; felt ~5–40 s typical, with a long right tail (L) | Female lab mean ~20 s (SD ~12 s; Levin & Wagner 1985); signalled durations well beyond 40 s in some women in anal-probe studies (Bohlen et al. 1982; recalled, L); status orgasmus 20 to >60 s (Masters & Johnson 1966); extended reports of minutes, whose classification as orgasm is disputed | 3–15 contractions, first intervals ~0.6 s (EMG, men) to 0.8 s (the classic M&J value), that weaken and space out; peak HR, BP and RR; euphoria | Numbers: Masters & Johnson 1966; Levin & Wagner 1985; Gerstenberg, Levin & Wagner 1990. Definition: [G Orgasm.md L23, L31]; disputed extended orgasms: [G Orgasm.md L33] |
+| Climax | contractions ~3–15 s; felt ~5–40 s typical, with a long right tail (L) | Female lab mean ~20 s (SD ~12 s; Levin & Wagner 1985); signalled durations well beyond 40 s in some women in anal-probe studies (Bohlen et al. 1982; recalled, L); status [climax] 20 to >60 s (Masters & Johnson 1966); extended reports of minutes, whose classification as climax is disputed | 3–15 contractions, first intervals ~0.6 s (EMG, men) to 0.8 s (the classic M&J value), that weaken and space out; peak HR, BP and RR; euphoria | Numbers: Masters & Johnson 1966; Levin & Wagner 1985; Gerstenberg, Levin & Wagner 1990. Definition: [G HSRC L61]; disputed extended climaxes: (source capture removed on 8 December 2026; claim not re-sourced) |
 | Early resolution | 0–5 min | — | HR and BP fall steeply; muscles relax; first-stage detumescence (to ~1.5× flaccid size); genital hypersensitivity | [G HSRC L75, L79]; [G Refractory_period_sex.md L29] |
-| Late resolution | ~5–30 min | Flush up to ~2 h; prolactin ~60 min; vasocongestion lasts hours if there was no orgasm | Vasocongestion clears; flush fades in reverse order | [G HSRC L31]; [G Refractory L29]; [T] |
-| Refractory period | Order of magnitude only (L): ~15 min at 18 → ~20 h in the 70s | Minutes to days; rarely absent (case reports: Whipple, Myers & Komisaruk 1998; Haake et al. 2002). Female: contested; some report short or absent refractoriness, many report post-orgasmic hypersensitivity [G L19, L29]; data insufficient | Orgasm generally impossible; satiety; hypersensitivity | [G Refractory_period_sex.md L19, L23, L29, L33] (secondary sources; the age figures are hedged "according to some studies"). No peer-reviewed age series exists (Levin 2009). Lengthening with age into many hours in older men is consistent with Masters & Johnson 1966 [T] |
+| Late resolution | ~5–30 min | Flush up to ~2 h; prolactin ~60 min; vasocongestion lasts hours if there was no climax | Vasocongestion clears; flush fades in reverse order | [G HSRC L31]; [G Refractory L29]; [T] |
+| Refractory period | Order of magnitude only (L): ~15 min at 18 → ~20 h in the 70s | Minutes to days; rarely absent (case reports: Whipple, Myers & Komisaruk 1998; Haake et al. 2002). Female: contested; some report short or absent refractoriness, many report post-climax hypersensitivity [G L19, L29]; data insufficient | Climax generally impossible; satiety; hypersensitivity | [G Refractory_period_sex.md L19, L23, L29, L33] (secondary sources; the age figures are hedged "according to some studies"). No peer-reviewed age series exists (Levin 2009). Lengthening with age into many hours in older men is consistent with Masters & Johnson 1966 [T] |
 
-**Latency to orgasm** is strongly right-skewed and depends on context.
+**Latency to climax** is strongly right-skewed and depends on context.
 
 - Intravaginal ejaculation latency, timed with a stopwatch from intromission to ejaculation, has a
   median of 5.4 min, range 0.55–44 min (Waldinger et al. 2005, n = 500 couples).
-- Partnered women report a mean time to orgasm of about 13–14 min (Bhat & Shastry 2020, M). This
+- Partnered women report a mean time to climax of about 13–14 min (Bhat & Shastry 2020, M). This
   is a retrospective self-estimate that is not restricted to the penetration interval.
 - The two partnered figures (Waldinger et al. 2005: stopwatch, penetration interval only, men;
   Bhat & Shastry 2020: retrospective self-estimate, women) measure different intervals by different
   methods, so the apparent gap between them is partly a measurement artefact and cannot be split
   between causes.
-- With effective solo stimulation many women reach orgasm in under about 4 min (Kinsey et al.
+- With effective solo stimulation many women reach climax in under about 4 min (Kinsey et al.
   1953, M). This is a third, different measure (retrospective, solo) and is not comparable with
   either partnered figure.
 - In a US probability sample of women aged 18–94, about 18 % said intercourse alone was enough for
-  orgasm, about 37 % that clitoral stimulation was necessary during intercourse, and about 36 %
-  that it improved orgasm (Herbenick et al. 2018, M). The capture's "70–80 % require direct
-  clitoral stimulation" [G Orgasm.md L51] rests on unspecified "general statistics" (L).
-- How often orgasm "usually or always" occurs when sexually intimate differs by gender and
+  climax, about 37 % that clitoral stimulation was necessary during intercourse, and about 36 %
+  that it improved climax (Herbenick et al. 2018, M). The capture's "70–80 % require direct
+  clitoral stimulation" (source capture removed on 8 December 2026; claim not re-sourced) rests on unspecified "general statistics" (L).
+- How often climax "usually or always" occurs when sexually intimate differs by gender and
   orientation (Frederick et al. 2018, M): heterosexual men about 95 %, gay men about 89 %,
   bisexual men about 88 %, lesbian women about 86 %, bisexual women about 66 % and heterosexual
   women about 65 %. That women with women partners report rates close to men's points to the type
   of stimulation and to context rather than to sex alone.
 
-**Multiple orgasms.** They are possible, especially in women, and rare in men because of the
-refractory period [G Orgasm.md L39; HSRC L81].
+**Multiple climaxes.** They are possible, especially in women, and rare in men because of the
+refractory period [G Refractory L29; HSRC L81].
 
 - Estimates in women depend on definition, from about 14 % "regularly" (Kinsey et al. 1953) to
   about 43 % "usually" (Darling, Davidson & Jennings 1991).
-- "Serial" orgasms are seconds to about 1 min apart; "sequential" ones are about 2–10 min apart
+- "Serial" climaxes are seconds to about 1 min apart; "sequential" ones are about 2–10 min apart
   [T, L].
-- Some men report non-ejaculatory orgasms before a final ejaculatory one. One laboratory case
-  documented six ejaculatory orgasms in 36 min [G Refractory L33; Whipple, Myers & Komisaruk
+- Some men report non-ejaculatory climaxes before a final ejaculatory one. One laboratory case
+  documented six ejaculatory climaxes in 36 min [G Refractory L33; Whipple, Myers & Komisaruk
   1998].
 
-**Male and female orgasm are more alike than different.** Raters could not tell written
-descriptions apart [G Orgasm.md L43; Vance & Wagner 1976]. Imaging networks at orgasm are also
+**Male and female climax are more alike than different.** Raters could not tell written
+descriptions apart (Vance & Wagner 1976). Imaging networks at climax are also
 broadly similar (§5).
 
 ### 3.4. Sources of variability the model must allow
@@ -388,45 +388,45 @@ broadly similar (§5).
 - **Age.** Every phase slows. Erection latency goes from seconds to minutes, expulsive force and
   contraction count fall, and the refractory period grows to hours. After menopause without
   hormone therapy, vasocongestion is reduced and some women need a lubricant
-  [G Vasocongestion.md L37]; lubrication is slower in older women, while orgasm capacity usually
+  [G Vasocongestion.md L37]; lubrication is slower in older women, while climax capacity usually
   persists (Masters & Johnson 1966, L).
 - **Hormones.** In a study of 130 trans women and 33 trans men after at least 1 year of
   gender-affirming hormone therapy, trans women self-reported (for masturbation) increases in time
-  to orgasm, orgasm duration and orgasm satisfaction, and many participants reported a shift from
-  short, single-peak to longer, multiple-peak orgasms [G Refractory_period_sex.md L35]. The
+  to climax, climax duration and climax satisfaction, and many participants reported a shift from
+  short, single-peak to longer, multiple-peak climaxes [G Refractory_period_sex.md L35]. The
   comparison is a retrospective self-report, and hormone and surgical status may be confounded.
   Within those limits, the time course appears to depend partly on hormones, not only on anatomy.
-- **Medication.** SSRIs delay orgasm. 59 % of 1,022 outpatients on antidepressants reported
+- **Medication.** SSRIs delay climax. 59 % of 1,022 outpatients on antidepressants reported
   sexual dysfunction (Montejo et al. 2001).
-- **Neurology.** Orgasm is possible after spinal cord injury [G Orgasm.md L41; Sipski et al.
-  2001]. A few women with clinically complete injury reported orgasm, possibly carried by vagal
-  afferents from the cervix (a hypothesis; very small n; Komisaruk et al. 2004; §5.4). Orgasm from
+- **Neurology.** Climax is possible after spinal cord injury (Sipski et al.
+  2001). A few women with clinically complete injury reported climax, possibly carried by vagal
+  afferents from the cervix (a hypothesis; very small n; Komisaruk et al. 2004; §5.4). Climax from
   imagery alone has been documented in women without SCI (Whipple, Ogden & Komisaruk 1992), and
-  the capture reports it after SCI too [G L41]. The capture's claim that it was *first* reported
+  the removed capture reported it after SCI too (source capture removed on 8 December 2026; claim not re-sourced). The removed capture's claim that it was *first* reported
   after SCI is doubtful: Kinsey et al. 1953 already reported that about 2 % of women reached
-  orgasm by fantasy alone, and orgasm during sleep has long been described [G L25].
-- **Context.** The orgasm gap shows that context and type of stimulation modulate whether the
+  climax by fantasy alone, and climax during sleep has long been described (source capture removed on 8 December 2026; claim not re-sourced).
+- **Context.** The gap in climax rates shows that context and type of stimulation modulate whether the
   cycle completes: about 65 % of heterosexual women against about 86 % of lesbian women usually or
-  always reach orgasm (Frederick et al. 2018, §3.3). Laboratory and home heart rates are not used
+  always reach climax (Frederick et al. 2018, §3.3). Laboratory and home heart rates are not used
   as evidence of context, because those samples differ in age, health and sex (§4.1).
 
 ---
 
-## 4. Peripheral physiology during arousal, orgasm and resolution
+## 4. Peripheral physiology during arousal, climax and resolution
 
 ### 4.1. Cardiovascular and respiratory
 
-| Measure | Baseline | Excitement | Plateau | Orgasm (peak) | +2 min | Recovery |
+| Measure | Baseline | Excitement | Plateau | Climax (peak) | +2 min | Recovery |
 |---|---|---|---|---|---|---|
 | Heart rate | 60–80 bpm [T] | rising, ~90–110 (design interpolation between baseline, the home value of ~101 at −2 min and the M&J plateau lower bound; [T], L) | 100–175 (M&J individual range); ~101 at −2 min (home) | study means: ~110–127 in the laboratory, healthy young men (Bohlen et al. 1984, M); 117 (90–144) at home, middle-aged men with coronary disease (Hellerstein & Friedman 1970, n = 14); individual extremes 110–180+ (M&J); rarely > 130 in everyday sexual activity in normotensive people (AHA) | ~85 (home) | baseline in ~2–5 min ([T], L; the home data give only ~85 at +2 min) |
 | Systolic BP | ~110–120 | rising | women +20–60, men +20–80 mmHg (M&J individual ranges, M) | study mean peak ~160 mmHg, healthy men (Nemec, Mansfield & Kennedy 1976; recalled figures, L–M, re-check); individual extremes women +30–80, men +40–100 mmHg (M&J); rarely > 170 mmHg in normotensive people (AHA) | falling | minutes |
 | Diastolic BP | ~70–80 | rising | women +10–20, men +10–40 mmHg (M&J individual ranges, M) | study mean peak ~80 mmHg, healthy men (Nemec, Mansfield & Kennedy 1976; L–M, re-check); individual extremes women +20–40, men +20–50 mmHg (M&J) | falling | minutes |
 | Respiration | 12–16/min | rising | hyperventilation begins late | up to ~40/min (M&J individual extreme; no study mean is cited here), broken by breath-holds (duration not documented) and vocalizing | normalising | minutes |
-| Energy cost | — | — | — | orgasm phase: 2.5–3.3 METs (O₂ uptake; Bohlen et al. 1984) | — | — |
+| Energy cost | — | — | — | climax phase: 2.5–3.3 METs (O₂ uptake; Bohlen et al. 1984) | — | — |
 
 Whole-session energy costs are a different measure and are higher: about 6.0 METs in men and 5.6 in
 women, averaged over the whole activity with an armband monitor in young couples (Frappier et al.
-2013), and 3–5 METs for the whole activity (AHA). They are not orgasm-peak values.
+2013), and 3–5 METs for the whole activity (AHA). They are not climax-peak values.
 
 Sources: direction from [G HSRC L29, L47, L61, L75]. Magnitudes from Masters & Johnson 1966
 (laboratory; volunteers of both sexes, mostly younger adults but spanning roughly 18–89 years
@@ -460,19 +460,19 @@ erection of the penis and clitoris, lubrication, nipple swelling in all sexes an
   1992; Ignarro et al. 1990).
 - Onset takes seconds for erection and 10–30 s for lubrication. Testicular volume rises about
   50 % and breast volume up to about 20–25 % (Masters & Johnson 1966, L).
-- After orgasm the clearance is fast. Penile detumescence has two stages: the first, during the
+- After climax the clearance is fast. Penile detumescence has two stages: the first, during the
   refractory period, to about 1.5× flaccid size; the second, after it, to flaccid [G HSRC L79].
   Visible vasocongestion clears in about 5–30 min [T].
-- **Without orgasm**, pelvic congestion can last hours (Masters & Johnson 1966, [T]), felt as
+- **Without climax**, pelvic congestion can last hours (Masters & Johnson 1966, [T]), felt as
   cramp-like aching or pelvic heaviness [G Vasocongestion.md L41].
 
 ### 4.3. Myotonia
 
-Muscle tone rises from excitement onward and is maximal at orgasm [G HSRC L33, L47]. It shows in
+Muscle tone rises from excitement onward and is maximal at climax [G HSRC L33, L47]. It shows in
 the face, neck, abdomen, thighs and buttocks.
 
 Carpopedal spasm (involuntary flexion of the hands and feet) appears in late plateau and at
-orgasm in some people of all sexes. Its prevalence and mechanism are unknown: myotonia, or
+climax in some people of all sexes. Its prevalence and mechanism are unknown: myotonia, or
 hypocapnia from hyperventilation (Masters & Johnson 1966, L).
 
 ### 4.4. Sex flush
@@ -481,35 +481,35 @@ hypocapnia from hyperventilation (Masters & Johnson 1966, L).
 |---|---|---|
 | Prevalence | ~50–75 % of females, ~25 % of males; more likely when warm, may be absent when cool | [G HSRC L29; Sex_flush.md L29] |
 | Spread | Female: under the breasts → breasts, torso, face, hands, soles, possibly the whole body. Male: epigastrium → chest, neck, face, forehead, back, sometimes shoulders and forearms | [G HSRC L31] |
-| Timing | Female onset in late excitement or early plateau; male onset in late plateau; peak at orgasm | Masters & Johnson 1966 (M) |
-| Fade | Soon after orgasm, up to ~2 h; reverse order of appearance; sometimes with sweating | [G HSRC L31] |
+| Timing | Female onset in late excitement or early plateau; male onset in late plateau; peak at climax | Masters & Johnson 1966 (M) |
+| Fade | Soon after climax, up to ~2 h; reverse order of appearance; sometimes with sweating | [G HSRC L31] |
 
 Redness may be under-detected on darker skin, and the original samples were small and probably
 mostly light-skinned. No proper study across skin tones exists.
 
 ### 4.5. Rhythmic contractions
 
-Orgasm is defined clinically by rhythmic involuntary contractions plus characteristic changes in
-HR, BP and respiration [G Orgasm.md L31]. At least 26 definitions coexist (Mah & Binik 2001).
+Climax is defined clinically by rhythmic involuntary contractions plus characteristic changes in
+HR, BP and respiration (source capture removed on 8 December 2026; claim not re-sourced). At least 26 definitions coexist (Mah & Binik 2001).
 
 | Property | Value | Source |
 |---|---|---|
 | Initial interval | ~0.6–0.8 s (0.8 s ≈ 1.25 Hz is the classic M&J observational value, reported for both sexes); instrumented EMG in men is commonly summarised with first intervals nearer ~0.6 s that lengthen by ~0.1 s per contraction. The model treats it as an individual parameter, 0.6–0.9 s (the 0.9 s upper bound is a design value), default 0.8 s. The default train follows the M&J pattern (a constant initial interval, then lengthening); an optional EMG-like mode lengthens from the first interval (§7.5) | Masters & Johnson 1966; Gerstenberg, Levin & Wagner 1990 (M; summary figures not re-checked against the paper) |
 | After the first 3–6 pulses | intervals lengthen and amplitude falls; irregular minor contractions several seconds apart | Masters & Johnson 1966; Bohlen et al. 1980, 1982; Gerstenberg, Levin & Wagner 1990 |
-| Count | 3–5 in a mild orgasm, 8–12 (up to ~15) in an intense one; male: 3–4 major expulsive contractions plus minor ones, or ~10–15 EMG bursts in all, most of them minor; anal sphincter about 2–4 at ~0.8 s (men), present in some female orgasms (count variable; [T], L) | Masters & Johnson 1966 (M); Gerstenberg, Levin & Wagner 1990 (M) |
-| Onset | sometimes a sustained spasm of ~2–4 s before the rhythmic train (orgasmic platform) | Masters & Johnson 1966 (M) |
+| Count | 3–5 in a mild climax, 8–12 (up to ~15) in an intense one; male: 3–4 major expulsive contractions plus minor ones, or ~10–15 EMG bursts in all, most of them minor; anal sphincter about 2–4 at ~0.8 s (men), present in some female climaxes (count variable; [T], L) | Masters & Johnson 1966 (M); Gerstenberg, Levin & Wagner 1990 (M) |
+| Onset | sometimes a sustained spasm of ~2–4 s before the rhythmic train ([climactic] platform) | Masters & Johnson 1966 (M) |
 | Amplitude profile | pulses 1–2 strongest, then a monotonic decline | [G HSRC L65] |
-| Fast component | 8–13 Hz rectal-pressure fluctuations ride on the slow contractions; absent in imitation (women, clitorally induced orgasm, small laboratory sample) | van Netten et al. 2008 (M) |
-| Individuality | distinct pattern types and large differences between individuals (anal-probe studies); some reported orgasms show no regular train | Bohlen et al. 1980, 1982 (L) |
-| Felt vs measured | felt orgasm (~20 s) outlasts the regular train | Levin & Wagner 1985 |
+| Fast component | 8–13 Hz rectal-pressure fluctuations ride on the slow contractions; absent in imitation (women, clitorally induced climax, small laboratory sample) | van Netten et al. 2008 (M) |
+| Individuality | distinct pattern types and large differences between individuals (anal-probe studies); some reported climaxes show no regular train | Bohlen et al. 1980, 1982 (L) |
+| Felt vs measured | felt climax (~20 s) outlasts the regular train | Levin & Wagner 1985 |
 
 ### 4.6. Other signs
 
 - **Pupils.** Pupils dilate with arousal [G Sexual_arousal.md L55; Hess & Polt 1960], but light
-  and mental effort confound this. Pupil size at orgasm itself has not been measured.
+  and mental effort confound this. Pupil size at climax itself has not been measured.
 - **Sweating.** About one third of participants sweat in resolution (Masters & Johnson 1966, L).
 - **Analgesia.** In women the pain detection threshold was raised throughout vaginal
-  self-stimulation and rose further, by about 107 %, at orgasm (Whipple & Komisaruk 1985, L).
+  self-stimulation and rose further, by about 107 %, at climax (Whipple & Komisaruk 1985, L).
 
 ### 4.7. Autonomic sequence
 
@@ -526,7 +526,7 @@ HR, BP and respiration [G Orgasm.md L31]. At least 26 definitions coexist (Mah &
    sympathetic discharge.
 5. **Resolution.** Parasympathetic tone returns, and catecholamines reach baseline within minutes.
 
-The textbook rule "parasympathetic arousal, sympathetic orgasm" holds for the genital vessels and
+The textbook rule "parasympathetic arousal, sympathetic [climax]" holds for the genital vessels and
 for emission, not for the whole body. Moderate sympathetic activation *helps* genital arousal in
 women, following an inverted U (Meston & Gorzalka 1995; Lorenz et al. 2012).
 
@@ -536,8 +536,8 @@ women, following an inverted U (Meston & Gorzalka 1995; Lorenz et al. 2012).
 
 ### 5.1. Method caveat
 
-- H₂¹⁵O PET integrates blood flow over about 40–90 s, longer than an orgasm (~10–30 s). Its
-  "orgasm" images therefore blend late plateau, climax and early resolution [T].
+- H₂¹⁵O PET integrates blood flow over about 40–90 s, longer than a climax (~10–30 s). Its
+  "climax" images therefore blend late plateau, climax and early resolution [T].
 - fMRI samples every ~2 s but is badly affected by head and pelvic motion [T].
 - Samples are very small (n ≈ 2–13; the SCI fMRI work had a few participants), mostly young,
   cisgender, heterosexual and Western. Heath 1972 recorded with depth electrodes in 2 psychiatric
@@ -548,10 +548,10 @@ women, following an inverted U (Meston & Gorzalka 1995; Lorenz et al. 2012).
 
 ### 5.2. Activations and deactivations
 
-| Region | During stimulation | At orgasm | Interpretation | Sources |
+| Region | During stimulation | At climax | Interpretation | Sources |
 |---|---|---|---|---|
-| Large parts of cerebral cortex | — | activity ↓ in large parts of the cortex (wording of the capture, which says "metabolic"); some limbic and paralimbic regions (e.g. ACC and insula) unchanged or ↑, but amygdala and hippocampus ↓ in PET (Holstege et al. 2003; Georgiadis et al. 2006) and ↑ in fMRI (Wise et al. 2017) | general release | [G Orgasm.md L27] for the "large parts of cortex" wording only: the capture cites an unnamed Georgiadis reference whose details were cut off, so it is not paired here with a specific paper |
-| Lateral orbitofrontal cortex, temporal pole, inferior temporal gyrus | — | ↓ (PET); specific to real orgasm, not imitation | loss of evaluative and inhibitory control ("letting go"); the lateral OFC evaluates and inhibits | Georgiadis et al. 2006; Kringelbach 2005; Georgiadis & Kringelbach 2012 |
+| Large parts of cerebral cortex | — | activity ↓ in large parts of the cortex (wording of the removed capture, which said "metabolic"); some limbic and paralimbic regions (e.g. ACC and insula) unchanged or ↑, but amygdala and hippocampus ↓ in PET (Holstege et al. 2003; Georgiadis et al. 2006) and ↑ in fMRI (Wise et al. 2017) | general release | (source capture removed on 8 December 2026; claim not re-sourced) for the "large parts of cortex" wording only: the capture cited an unnamed Georgiadis reference whose details were cut off, so it is not paired here with a specific paper |
+| Lateral orbitofrontal cortex, temporal pole, inferior temporal gyrus | — | ↓ (PET); specific to real climax, not imitation | loss of evaluative and inhibitory control ("letting go"); the lateral OFC evaluates and inhibits | Georgiadis et al. 2006; Kringelbach 2005; Georgiadis & Kringelbach 2012 |
 | Amygdala, hippocampus, temporal lobe | ↓ (PET) | ↓ (PET); ↑ (fMRI) | release from vigilance (compare Klüver–Bucy) vs disagreement between methods | Georgiadis et al. 2006, 2009; Holstege et al. 2003; Wise et al. 2017; Klüver & Bucy 1939 |
 | Genital somatosensory cortex (medial paracentral lobule), S2, posterior insula, claustrum | ↑ | ↑ | sensory input; in women, clitoris, vagina and cervix map to clustered but distinct sites, and nipple stimulation also activated the genital region of S1 (Komisaruk et al. 2011, women only); penile representation has been reported nearer the hip/trunk area of the postcentral gyrus (Kell et al. 2005, M) | Komisaruk et al. 2011; Kell et al. 2005; Georgiadis et al. 2009 |
 | VTA / mesodiencephalic transition zone, subparafascicular and intralaminar thalamus | NAcc dopamine ↑ in anticipation (rat; Pfaus et al. 1990; Damsma et al. 1992) | ↑ (PET, men); PET resolution limits localisation to the mesodiencephalic region, not the VTA itself; compared by the authors to a heroin "rush" | reward and salience; the thalamic target of the spinal ejaculation generator (rat) | Holstege et al. 2003; Truitt & Coolen 2002 |
@@ -564,7 +564,7 @@ women, following an inverted U (Meston & Gorzalka 1995; Lorenz et al. 2012).
 **Sex differences.** One small study found more amygdala and hypothalamus response to visual
 sexual cues in men, even when women's subjective arousal was equal or higher (Hamann et al.
 2004), but a meta-analysis of 61 neuroimaging studies found no sex difference in the neural
-response to visual sexual stimuli (Mitricheva et al. 2019). At orgasm, patterns are broadly
+response to visual sexual stimuli (Mitricheva et al. 2019). At climax, patterns are broadly
 similar across sexes (Georgiadis et al. 2009), with the pituitary as the exception. During
 tactile genital stimulation, however, the same PET data show prominent sex differences (Georgiadis
 et al. 2009), so the "During stimulation" entries in the table should be read per sex. A
@@ -579,8 +579,8 @@ with cognitive, emotional, motivational and autonomic/endocrine parts, plus inhi
 | Anticipation | seconds to minutes before contact | Mesolimbic firing rises in anticipation of reward in general [G Mesolimbic_pathway.md L39]; NAcc dopamine rises before copulation (rat; Pfaus et al. 1990; Damsma et al. 1992); with visual sexual cues, hypothalamus, amygdala, insula, ACC and ventral striatum engage (human fMRI/PET; Stoléru et al. 2012) |
 | Stimulation (excitement → plateau) | minutes | Sensory cortex, S2, posterior insula and claustrum ↑ (sex differences in this phase, §5.2); inhibitory and vigilance regions start to fall; plasma oxytocin shows a modest, inconsistent rise (§6); pain threshold raised during vaginal self-stimulation (women; Whipple & Komisaruk 1985) |
 | Approach | last ~10–60 s | Coordinated rise in NAcc, insula, ACC, OFC, hypothalamus, VTA, dorsal raphe and cerebellum (fMRI, women; Wise et al. 2017) |
-| Orgasm | ~10–30 s | Peak across reward, sensory, motor, limbic and brainstem regions; lateral OFC and temporal ↓ (PET); larger elevation of the pain threshold at orgasm (women; Whipple & Komisaruk 1985); spinal ejaculation generator fires (rat; human counterpart unknown) |
-| Post-orgasm | 0–5 min | Regional activity falls from the peak; oxytocin peaks at or within ~1 min after orgasm (Carmichael et al. 1987; Blaicher et al. 1999, limited by sampling) and then declines; NAcc dopamine stays raised after a single ejaculation in rats and declines only with satiety after repeated ejaculations (Fiorino, Coury & Phillips 1997); a short post-ejaculatory dip via lateral-hypothalamic serotonin is proposed (Lorrain et al. 1999); no human data |
+| Climax | ~10–30 s | Peak across reward, sensory, motor, limbic and brainstem regions; lateral OFC and temporal ↓ (PET); larger elevation of the pain threshold at climax (women; Whipple & Komisaruk 1985); spinal ejaculation generator fires (rat; human counterpart unknown) |
+| Post-climax | 0–5 min | Regional activity falls from the peak; oxytocin peaks at or within ~1 min after climax (Carmichael et al. 1987; Blaicher et al. 1999, limited by sampling) and then declines; NAcc dopamine stays raised after a single ejaculation in rats and declines only with satiety after repeated ejaculations (Fiorino, Coury & Phillips 1997); a short post-ejaculatory dip via lateral-hypothalamic serotonin is proposed (Lorrain et al. 1999); no human data |
 | Resolution / refractory | 5–60+ min | Prolactin raised; ventrolateral PAG quiescence is a speculative substrate (animal stimulation studies); imaging of the refractory brain is almost absent |
 
 ### 5.4. Spinal cord
@@ -603,21 +603,21 @@ humans) from Komisaruk et al. 2004, Whipple, Gerdes & Komisaruk 1996 and Cueva-R
   of rat, studied in anaesthetised, spinalised animals. It is normally held back by descending
   inhibition from the nucleus paragigantocellularis (partly serotonergic) and is released when the
   cord is cut (Marson & McKenna 1990; McKenna, Chung & McVary 1991). As a hypothesis for the
-  ejaculatory reflex, orgasm can be read as **a spinal rhythm that the brain normally keeps in
-  check**. Orgasm from imagery alone (below), and orgasm reported by a few women with clinically
+  ejaculatory reflex, climax can be read as **a spinal rhythm that the brain normally keeps in
+  check**. Climax from imagery alone (below), and climax reported by a few women with clinically
   complete SCI, possibly carried by vagal afferents from the cervix (NTS activation in fMRI, very
   small n; Komisaruk et al. 2004; rat: Cueva-Rolón et al. 1996), suggest that a disinhibited spinal
   reflex cannot be the whole account. Clinically "complete" lesions can spare some pathways, so
   the vagal route remains a hypothesis.
-- **SSRIs** delay orgasm in all sexes, consistent with a net serotonergic brake (§6). The site of
+- **SSRIs** delay climax in all sexes, consistent with a net serotonergic brake (§6). The site of
   action (spinal, supraspinal or both) and the role of receptor adaptation are unresolved. A
   receptor-subtype hypothesis is set out by Waldinger et al. 1998, and the acute effect of
   on-demand dapoxetine (Pryor et al. 2006) shows that adaptation is not always needed.
-- **Spinal cord injury.** About half of women with SCI reached orgasm in the laboratory. The
+- **Spinal cord injury.** About half of women with SCI reached climax in the laboratory. The
   chance is lowest when sacral reflexes are abolished (Sipski, Alexander & Rosen 1995; Sipski et
-  al. 2001). Orgasm is also reported by a substantial minority of men with SCI, often without
+  al. 2001). Climax is also reported by a substantial minority of men with SCI, often without
   antegrade ejaculation, and complete sacral lesions reduce the likelihood ([T], L).
-- **Imagery alone** can produce orgasm with BP, HR, pupil and pain-threshold changes comparable to
+- **Imagery alone** can produce climax with BP, HR, pupil and pain-threshold changes comparable to
   genital stimulation (Whipple, Ogden & Komisaruk 1992; 10 self-selected women who reported this
   ability, so the result does not generalise).
 - **Autonomic dysreflexia.** With lesions at or above about T6, stimulation can trigger sudden BP
@@ -630,25 +630,25 @@ humans) from Komisaruk et al. 2004, Whipple, Gerdes & Komisaruk 1996 and Cueva-R
 
 1. **Threshold, then a train (hypothesis).** In male rats, ejaculation depends on a lumbar
    generator held in check by the brainstem (nPGi); a human counterpart and a female equivalent
-   are not identified (§5.4). The model borrows only the abstract shape: orgasm starts when
+   are not identified (§5.4). The model borrows only the abstract shape: climax starts when
    arousal crosses θ, a short onset window follows, and the contraction train then runs its
    course. The onset window is a profile parameter (§7.4). It is irreversible, about 2.5 s, only
    in the emission (ejaculatory) setting, which matches the documented point of inevitability
    (§3.3); otherwise it is shorter and interruptible, because no comparable point of no return is
    documented for other bodies. Both choices are design assumptions. The "spinal rhythm under
-   brain control" framing is kept as a hypothesis for the ejaculatory reflex only, since orgasm
+   brain control" framing is kept as a hypothesis for the ejaculatory reflex only, since climax
    also occurs from imagery alone (Whipple, Ogden & Komisaruk 1992) and is reported by a few women
    after clinically complete SCI, possibly via vagal afferents (itself a hypothesis; very small n;
    Komisaruk et al. 2004).
-2. **"Letting go."** Lateral OFC and temporal cortex showed reduced blood flow at orgasm in PET
+2. **"Letting go."** Lateral OFC and temporal cortex showed reduced blood flow at climax in PET
    (Georgiadis et al. 2006) but not in fMRI (Wise et al. 2017). The galaxy has no counterpart for
-   evaluative cortex. The HUD fade to minimum opacity during the orgasm phase (§8.3) is an
+   evaluative cortex. The HUD fade to minimum opacity during the pleasure phase (§8.3) is an
    **interface** metaphor for this contested finding.
-3. **Build and decline.** In one fMRI study of 10 women, activity rose to orgasm and fell
-   afterwards (Wise et al. 2017). The model's gradual build and faster post-orgasmic decline are
+3. **Build and decline.** In one fMRI study of 10 women, activity rose to climax and fell
+   afterwards (Wise et al. 2017). The model's gradual build and faster post-climax decline are
    model choices that are consistent with this, not measured rates.
 4. **One generator for every body (assumption).** PET finds broadly similar brain activity at
-   orgasm in women and men (Georgiadis et al. 2009), which says nothing about spinal generators.
+   climax in women and men (Georgiadis et al. 2009), which says nothing about spinal generators.
    For simplicity, the model uses one generator with per-profile timing for every body.
 
 ### 5.6. Open questions
@@ -658,7 +658,7 @@ humans) from Komisaruk et al. 2004, Whipple, Gerdes & Komisaruk 1996 and Cueva-R
 - What the cerebellar activation means.
 - The human counterpart of the rat generator, and a female equivalent.
 - The PAG's role in humans, which is inferred from cats. The graph has no edge from PAG or VTA to
-  the Orgasm node.
+  the [Climax] node.
 
 ---
 
@@ -666,39 +666,39 @@ humans) from Komisaruk et al. 2004, Whipple, Gerdes & Komisaruk 1996 and Cueva-R
 
 | Substance | Source / site | Role in the cycle | Rise | Peak | Decay (plasma t½) | Evidence | Model variable |
 |---|---|---|---|---|---|---|---|
-| **Dopamine** | VTA → nucleus accumbens (mesolimbic, part of the medial forebrain bundle); MPOA; TIDA | *Wanting* / incentive salience, anticipation; MPOA dopamine supports genital reflexes; activates PVN oxytocin neurons; inhibits prolactin | phasic transients 1–3 s on cues; tonic rise over 5–20 min | anticipation and copulation; timing relative to the climax is unresolved: microdialysis (5–10 min bins) cannot resolve the climax, and sub-second voltammetry (Robinson et al. 2001, male rats) links phasic accumbal transients mainly to the female's presentation and to approach (details to be checked against the paper; M); no human data | tonic elevation persists across early ejaculation series and declines with satiety (Fiorino, Coury & Phillips 1997); a post-ejaculatory dip is proposed from lateral-hypothalamic serotonin (Lorrain et al. 1999); a novel partner restores it (Coolidge effect) | [G Mesolimbic_pathway.md L23–L39; Nucleus_accumbens.md L41, L53; Prolactin.md L40]; male rats: Pfaus et al. 1990; Damsma et al. 1992; Robinson et al. 2001; Fiorino, Coury & Phillips 1997; Hull et al. 1995; Lorrain et al. 1999; female rats, paced mating: Mermelstein & Becker 1995; reviews: Argiolas & Melis 2005; Berridge & Robinson 1998. Human evidence only indirect (Holstege et al. 2003; Weintraub et al. 2010) | D (its post-orgasmic suppression in §7.4 is an assumption) |
-| **Oxytocin** | PVN/SON → posterior pituitary; PVN → lumbosacral cord | smooth-muscle contraction (uterus, reproductive tract); positive feedback documented in parturition and lactation; during orgasm only a correlation between oxytocin level and contraction intensity is known (Carmichael et al. 1994); bonding (voles) | modest and inconsistent rise during arousal (Carmichael et al. 1987; not seen in men by Murphy et al. 1987) | main rise at orgasm/ejaculation, both sexes; peak at or within ~1 min after orgasm (Carmichael et al. 1987; Blaicher et al. 1999, whose first post-orgasm sample at ~1 min limits the timing) | t½ ~3–5 min; near baseline by ~30 min | [G Oxytocin.md L73, L75] (L75's "similar process during sexual activity" generalises from parturition and lactation); Carmichael et al. 1987, 1994; Murphy et al. 1987; Blaicher et al. 1999; Wakerley & Lincoln 1973 (milk-ejection reflex, lactating rat: analogy only); [T] t½ | O |
-| **Prolactin** | anterior pituitary, under tonic dopamine inhibition | marker of satiety; associated with the male refractory period, but the similar rise in women, who often have no obligatory refractory period, argues against prolactin causing refractoriness on its own; cause disputed | **no rise with arousal alone**; rises after orgasm in both sexes (Exton et al. 1999, 2001) | within minutes of orgasm, then a plateau; the post-orgasmic increase is ~400 % greater after intercourse than after masturbation (pooled small samples; Brody & Krüger 2006) | still raised at ~60 min, the end of sampling (Krüger et al. 1998, 2002); t½ ~20–50 min | [G Refractory_period_sex.md L25, L29; Prolactin.md L34, L40]; Krüger et al. 1998, 2002, 2003; Exton et al. 1999, 2001; Brody & Krüger 2006; Haake et al. 2002 (single case: no rise in a multi-orgasmic man); against a causal role: Valente et al. 2021 (mice) | R (HUD marker; no causal input, §7.4) |
-| **Endogenous opioids** | PAG, MPOA, NAcc / ventral pallidum hotspots | *liking*, hedonic impact, analgesia, relaxation | around the climax (assumed) | analgesia peaks near orgasm: the pain threshold rose at orgasm (Whipple & Komisaruk 1985; women, vaginal-stimulation-induced). Opioid and PAG mediation is inferred from animal work; in rats, analgesia from vaginocervical stimulation is only partly reversed by naloxone [T] | unknown in humans. The capture links endorphins to relaxation in the resolution phase [G Orgasm.md L23], which the slow decay of Ψ (§7.4) reflects | [G Orgasm.md L23; Periaqueductal_gray.md L34–L44]; Whipple & Komisaruk 1985; Coolen et al. 2004; Agmo & Berenfeld 1990; Paredes & Martínez 2001; Berridge & Kringelbach 2015; human naloxone data conflict (Murphy et al. 1990 vs Goldstein & Hansteen 1977) | Ψ |
-| **Serotonin** | raphe and nPGi (descending); lateral hypothalamus | net inhibitory effect of increased 5-HT on ejaculation, mediated mainly by 5-HT1B/2C receptors, while 5-HT1A stimulation (e.g. 8-OH-DPAT) can facilitate it (rat); post-ejaculatory satiety (5-HT up, NAcc dopamine down) | after orgasm (rat lateral hypothalamus) | post-ejaculatory interval | unknown in humans | Lorrain et al. 1997, 1999; Marson & McKenna 1990; Waldinger et al. 1998 (review, including receptor subtypes); Pryor et al. 2006; Montejo et al. 2001 | part of I |
-| **Noradrenaline / adrenaline** | sympathetic nerves, adrenal medulla | HR and BP rise; emission (α1) | rises progressively through arousal (both sexes) | at orgasm (~2–3×), with HR and BP | t½ ~1–3 min; baseline within ~2–10 min | Krüger et al. 1998; Exton et al. 1999; Wiedeking, Ziegler & Lake 1979; [T] t½ | N (with σ) |
+| **Dopamine** | VTA → nucleus accumbens (mesolimbic, part of the medial forebrain bundle); MPOA; TIDA | *Wanting* / incentive salience, anticipation; MPOA dopamine supports genital reflexes; activates PVN oxytocin neurons; inhibits prolactin | phasic transients 1–3 s on cues; tonic rise over 5–20 min | anticipation and copulation; timing relative to the climax is unresolved: microdialysis (5–10 min bins) cannot resolve the climax, and sub-second voltammetry (Robinson et al. 2001, male rats) links phasic accumbal transients mainly to the female's presentation and to approach (details to be checked against the paper; M); no human data | tonic elevation persists across early ejaculation series and declines with satiety (Fiorino, Coury & Phillips 1997); a post-ejaculatory dip is proposed from lateral-hypothalamic serotonin (Lorrain et al. 1999); a novel partner restores it (Coolidge effect) | [G Mesolimbic_pathway.md L23–L39; Nucleus_accumbens.md L41, L53; Prolactin.md L40]; male rats: Pfaus et al. 1990; Damsma et al. 1992; Robinson et al. 2001; Fiorino, Coury & Phillips 1997; Hull et al. 1995; Lorrain et al. 1999; female rats, paced mating: Mermelstein & Becker 1995; reviews: Argiolas & Melis 2005; Berridge & Robinson 1998. Human evidence only indirect (Holstege et al. 2003; Weintraub et al. 2010) | D (its post-climax suppression in §7.4 is an assumption) |
+| **Oxytocin** | PVN/SON → posterior pituitary; PVN → lumbosacral cord | smooth-muscle contraction (uterus, reproductive tract); positive feedback documented in parturition and lactation; during climax only a correlation between oxytocin level and contraction intensity is known (Carmichael et al. 1994); bonding (voles) | modest and inconsistent rise during arousal (Carmichael et al. 1987; not seen in men by Murphy et al. 1987) | main rise at climax/ejaculation, both sexes; peak at or within ~1 min after climax (Carmichael et al. 1987; Blaicher et al. 1999, whose first post-climax sample at ~1 min limits the timing) | t½ ~3–5 min; near baseline by ~30 min | [G Oxytocin.md L73, L75] (L75's "similar process during sexual activity" generalises from parturition and lactation); Carmichael et al. 1987, 1994; Murphy et al. 1987; Blaicher et al. 1999; Wakerley & Lincoln 1973 (milk-ejection reflex, lactating rat: analogy only); [T] t½ | O |
+| **Prolactin** | anterior pituitary, under tonic dopamine inhibition | marker of satiety; associated with the male refractory period, but the similar rise in women, who often have no obligatory refractory period, argues against prolactin causing refractoriness on its own; cause disputed | **no rise with arousal alone**; rises after climax in both sexes (Exton et al. 1999, 2001) | within minutes of climax, then a plateau; the post-climax increase is ~400 % greater after intercourse than after masturbation (pooled small samples; Brody & Krüger 2006) | still raised at ~60 min, the end of sampling (Krüger et al. 1998, 2002); t½ ~20–50 min | [G Refractory_period_sex.md L25, L29; Prolactin.md L34, L40]; Krüger et al. 1998, 2002, 2003; Exton et al. 1999, 2001; Brody & Krüger 2006; Haake et al. 2002 (single case: no rise in a man with multiple climaxes); against a causal role: Valente et al. 2021 (mice) | R (HUD marker; no causal input, §7.4) |
+| **Endogenous opioids** | PAG, MPOA, NAcc / ventral pallidum hotspots | *liking*, hedonic impact, analgesia, relaxation | around the climax (assumed) | analgesia peaks near climax: the pain threshold rose at climax (Whipple & Komisaruk 1985; women, vaginal-stimulation-induced). Opioid and PAG mediation is inferred from animal work; in rats, analgesia from vaginocervical stimulation is only partly reversed by naloxone [T] | unknown in humans. The capture links endorphins to relaxation in the resolution phase (source capture removed on 8 December 2026; claim not re-sourced), which the slow decay of Ψ (§7.4) reflects | (source capture removed on 8 December 2026; claim not re-sourced); [G Periaqueductal_gray.md L34–L44]; Whipple & Komisaruk 1985; Coolen et al. 2004; Agmo & Berenfeld 1990; Paredes & Martínez 2001; Berridge & Kringelbach 2015; human naloxone data conflict (Murphy et al. 1990 vs Goldstein & Hansteen 1977) | Ψ |
+| **Serotonin** | raphe and nPGi (descending); lateral hypothalamus | net inhibitory effect of increased 5-HT on ejaculation, mediated mainly by 5-HT1B/2C receptors, while 5-HT1A stimulation (e.g. 8-OH-DPAT) can facilitate it (rat); post-ejaculatory satiety (5-HT up, NAcc dopamine down) | after climax (rat lateral hypothalamus) | post-ejaculatory interval | unknown in humans | Lorrain et al. 1997, 1999; Marson & McKenna 1990; Waldinger et al. 1998 (review, including receptor subtypes); Pryor et al. 2006; Montejo et al. 2001 | part of I |
+| **Noradrenaline / adrenaline** | sympathetic nerves, adrenal medulla | HR and BP rise; emission (α1) | rises progressively through arousal (both sexes) | at climax (~2–3×), with HR and BP | t½ ~1–3 min; baseline within ~2–10 min | Krüger et al. 1998; Exton et al. 1999; Wiedeking, Ziegler & Lake 1979; [T] t½ | N (with σ) |
 | **Vasopressin** | PVN/SON | arousal phase (men); pair bonding via V1a in ventral pallidum (voles) | during arousal (men) | before ejaculation | Murphy et al. 1987 found AVP raised during arousal but not significantly above baseline at ejaculation. Given AVP clearance (t½ roughly 10–20 min [T, L]; estimates vary, about 5–35 min), this suggests that secretion falls before ejaculation, but coarse sampling and statistical power (n = 13) limit the inference. The model's V time course (secretion stops when the generator fires, then clearance over ~10–30 min) is an assumption | Murphy et al. 1987; Winslow et al. 1993; Lim et al. 2004; Young & Wang 2004 | V (HUD only) |
 
 **Kinetic cascade.** This is a synthesis, not a single study: fast signals at the peak, slow
 signals in the afterglow.
 
 ```
-catecholamines   ▁▂▃▄▅▇█▃▁            spike at orgasm, gone in minutes        (t½ 1–3 min)
-oxytocin         ▁▁▁▁▂▃█▇▆▅▄▃▂▁        peak at or within ~1 min after orgasm, ~10–30 min tail  (t½ 3–5 min)
+catecholamines   ▁▂▃▄▅▇█▃▁            spike at climax, gone in minutes        (t½ 1–3 min)
+oxytocin         ▁▁▁▁▂▃█▇▆▅▄▃▂▁        peak at or within ~1 min after climax, ~10–30 min tail  (t½ 3–5 min)
 opioid tone      ▁▁▁▁▂▃█▇▇▆▅▄▃▂▁       climax, tens of minutes (assumed)
-prolactin        ▁▁▁▁▁▁▃▆██████▆▄▂▁    only after orgasm, both sexes, ≥ 60 min (t½ 20–50 min)
+prolactin        ▁▁▁▁▁▁▃▆██████▆▄▂▁    only after climax, both sexes, ≥ 60 min (t½ 20–50 min)
 dopamine         ▂▄▅▆▇█▇▇▇▇▆▆▅▅▅▅      rises before the climax column; timing at climax unresolved;
                                        stays near plateau after one ejaculation (rat) and declines
                                        only with satiety after repeated ones; the model's
-                                       post-orgasmic fall of D (§7.4) is an assumption, not drawn here
+                                       post-climax fall of D (§7.4) is an assumption, not drawn here
 refractory I     ▁▁▁▁▁▁█▇▆▅▄▃▂▁        minutes to days (individual, age)
 ```
 
-Columns are schematic; the orgasm is the seventh column, where the catecholamines peak.
+Columns are schematic; the climax is the seventh column, where the catecholamines peak.
 
 **Caveats.**
 
 - Peripheral oxytocin assays are often invalid (McCullough, Churchland & Mendez 2013), and the
   arousal-phase oxytocin secretion term in §7.4 is weakly supported.
 - No study shows an oxytocin bolus with each contraction, so the model has none.
-- Human dopamine and serotonin at orgasm have never been measured directly. Every direct dopamine
+- Human dopamine and serotonin at climax have never been measured directly. Every direct dopamine
   measurement above except Mermelstein & Becker 1995 (female rats) is from male rats; human
-  evidence (Holstege et al. 2003; Weintraub et al. 2010) is indirect. The post-orgasmic
+  evidence (Holstege et al. 2003; Weintraub et al. 2010) is indirect. The post-climax
   suppression of D in §7.4 is an assumption.
 - Whether prolactin *causes* refractoriness is unresolved, so the model uses R only as a marker
   (HUD and recovery timing), never as a cause (§7.4, §8.2 #8).
@@ -719,7 +719,7 @@ Columns are schematic; the orgasm is the seventh column, where the catecholamine
   threshold. The tuned model rises steadily and then more slowly toward that state (§7.4); it does
   not reproduce an accelerating final rise, which is a simplification. **Dual control** lets one
   inhibitory cue collapse arousal, and inhibition propensity also slows the build.
-- **A threshold, then a train.** Orgasm starts at a threshold and the contraction train runs its
+- **A threshold, then a train.** Climax starts at a threshold and the contraction train runs its
   course, a design abstraction of the rat ejaculation generator (§5.5). Whether the short onset
   window before the train can be cancelled is a profile parameter.
 - **Fast and slow afterglow channels** follow the measured kinetic cascade (§6).
@@ -737,19 +737,19 @@ Columns are schematic; the orgasm is the seventh column, where the catecholamine
 
 | Symbol | Meaning | Range | Default | Basis |
 |---|---|---|---|---|
-| S(t) | stimulation input (user hold / slider / demo script), smoothed to S̃ with τ = 1 s | 0–1 | — | physical or mental trigger [G Orgasm.md L25, L41] |
+| S(t) | stimulation input (user hold / slider / demo script), smoothed to S̃ with τ = 1 s | 0–1 | — | physical or mental trigger [G HSRC L23] |
 | X(t) | inhibitory cue (the "distraction" control), decays with τ_X = 20 s | 0–1 | 0 | dual control |
 | e | excitation propensity (SES) | 0–1 | 0.5 | Bancroft & Janssen 2000 |
 | s | inhibition propensity (SIS) | 0–1 | 0.5 | Bancroft & Janssen 2000 |
 | κ | felt–genital concordance | 0.2–0.7 | 0.45 | Chivers et al. 2010 (means 0.26 / 0.66) |
 | ρ | desire mode: 0 = responsive (Basson), 1 = spontaneous (Kaplan) | 0–1 | 0.5 | Basson 2000; Kaplan 1979 |
-| q | orgasm intensity | 0–1 | 0.5 (±15 % random per cycle) | contraction counts 3–15; the default deliberately sits in M&J's intense band (9 pulses, §7.5) |
+| q | climax intensity | 0–1 | 0.5 (±15 % random per cycle) | contraction counts 3–15; the default deliberately sits in M&J's intense band (9 pulses, §7.5) |
 | Δ₀ | initial contraction interval | 0.6–0.9 s (0.9 s bound: design) | 0.8 s | §4.5 (M) |
 | pattern | contraction-interval pattern: M&J (constant initial interval, then lengthening) or EMG-like (lengthening from the first interval) | M&J / EMG-like | M&J | §4.5, §7.5 |
 | T_pre | onset window before the first pulse (human time) | 0–3 s | 1.5 s | §3.3, §4.5, §4.7 |
 | u_pre | onset window irreversible (emission setting: T_pre ≈ 2.5 s, cannot be cancelled) | off / on | off | emission in bodies with a prostate and seminal vesicles (§4.7); design assumption |
 | I₀ | refractory depth (≥ 0.08 means an obligatory refractory period) | 0–1 | 1.0 | [G Refractory L19, L29] |
-| T_ref | refractory duration (log slider): the time after the orgasm at which I falls below 0.08 and orgasm becomes possible again; arousal must then still rebuild (≈ 9 min with defaults) | 10 s – 24 h | 15 min (young-adult low end; a mid-adult value is ~30–60 min, [T], L) | [G Refractory L33], hedged "according to some studies", order of magnitude only (L). With I₀ ≥ 0.08 even the low end needs a full rebuild; near-absent refractoriness (case reports, §3.3) is the I₀ < 0.08 setting |
+| T_ref | refractory duration (log slider): the time after the climax at which I falls below 0.08 and climax becomes possible again; arousal must then still rebuild (≈ 9 min with defaults) | 10 s – 24 h | 15 min (young-adult low end; a mid-adult value is ~30–60 min, [T], L) | [G Refractory L33], hedged "according to some studies", order of magnitude only (L). With I₀ ≥ 0.08 even the low end needs a full rebuild; near-absent refractoriness (case reports, §3.3) is the I₀ < 0.08 setting |
 | f | flush propensity | 0–1 | 0.6 | prevalence 25–75 % |
 | env | cardiovascular envelope: typical (HR from study means, BP from the means of one study, RR a design estimate) or upper range (M&J individual extremes) | — | typical | §4.1 |
 | age factor | slows G rise (τ_G × (1 + 4·age), up to ×5), lowers q, lengthens T_ref | 0–1 | 0 | §3.4 |
@@ -763,14 +763,14 @@ Columns are schematic; the orgasm is the seventh column, where the catecholamine
 | D | dopaminergic drive (wanting) | 0–1 |
 | ν, σ | parasympathetic genital outflow; sympathetic tone | 0–1 |
 | M | myotonia | 0–1 |
-| N | plasma catecholamines (1 = typical orgasm peak) | 0–~1.2 |
-| O | plasma oxytocin (1 = typical orgasm peak) | 0–~1.3 |
-| R | prolactin (1 = typical post-orgasm plateau); a marker for the HUD and the recovery timing, with no causal input | 0–~1.5 |
+| N | plasma catecholamines (1 = typical climax peak) | 0–~1.2 |
+| O | plasma oxytocin (1 = typical climax peak) | 0–~1.3 |
+| R | prolactin (1 = typical post-climax plateau); a marker for the HUD and the recovery timing, with no causal input | 0–~1.5 |
 | Ψ | opioid / hedonic tone (HUD only) | 0–1 |
-| Ω | orgasm envelope (generator output; design abstraction) | 0–1 |
+| Ω | climax envelope (generator output; design abstraction) | 0–1 |
 | C(t) | contraction pulse train | 0–1 |
 | I | refractory inhibition | 0–1 |
-| H | post-orgasmic hypersensitivity | 0–1 |
+| H | post-climax hypersensitivity | 0–1 |
 | F | sex flush | 0–1 |
 | V | vasopressin (HUD only) | 0–1 |
 | HR, RR, SBP/DBP | derived vital signs | bpm, /min, mmHg |
@@ -785,7 +785,7 @@ trajectory and the other checks follow the equations. (The earlier constants, τ
 λ = 0.10 with a two-way G coupling and θ = 0.92, settled at A* ≈ 0.87 < θ, so the climax depended
 on noise alone.) The refractory terms and the satiety gate were corrected after a second
 re-integration (the refractory drain now stops at I < 0.08, and prolactin no longer gates D or the
-ring refill); the first build is unchanged, and the post-orgasmic checks below use the corrected
+ring refill); the first build is unchanged, and the post-climax checks below use the corrected
 terms.
 
 ```
@@ -800,7 +800,7 @@ Central arousal: self-amplifying drive, dual control, upward genital feedback
                                      which stops once I < 0.08, i.e. at T_ref)
   τ_A = 600 s, γ = 5, λ = 0.03, λ_s = 0.15 (baseline inhibition: SIS acts without a cue),
   a_H = 0.5, τ_c = 60 s, τ_inh = 20 s, τ_off = 180 s, τ_R = 90 s
-  A is not integrated during ONSET and ORGASM; there it changes only by the per-pulse discharge.
+  A is not integrated during ONSET and PLEASURE; there it changes only by the per-pulse discharge.
   There is no hard ceiling on A: refractoriness acts through S_eff, the term max(0, I − 0.08)·A/τ_R
   and the gate.
   A_obs = clamp(A + η, 0, 1),  η = Ornstein–Uhlenbeck level noise, correlation time 20 s, sd 0.03
@@ -811,10 +811,10 @@ Central arousal: self-amplifying drive, dual control, upward genital feedback
 Genital vasocongestion (parasympathetic, NO), inverted-U sympathetic effect
   ν = clamp( κ·A + (1 − κ)·e·S_eff , 0, 1 ) · u(σ),   u(σ) = 1 + 1.2·σ·(0.6 − σ)
   dG/dt = (ν − G)/τ_G,   τ_G = 20 s · (1 + 4·age)
-  After orgasm (two-stage, design values; the first stage stands for detumescence to about
+  After climax (two-stage, design values; the first stage stands for detumescence to about
   1.5× flaccid size [G HSRC L79]): G → 0.5·G_peak with τ = 60 s, then → 0 with τ = 10 min
-  (stage 2 starts when I < 0.5 or 5 min after orgasm); effective new stimulation can raise G again
-  No orgasm (stimulation withdrawn from PLATEAU): G → 0 with τ = 45 min      (persists for hours)
+  (stage 2 starts when I < 0.5 or 5 min after climax); effective new stimulation can raise G again
+  No climax (stimulation withdrawn from PLATEAU): G → 0 with τ = 45 min      (persists for hours)
 
 Dopaminergic drive (anticipation or responsive), suppressed by satiety (assumption, §6)
   Q  = I            (satiety gate; prolactin R is not used, because its causal role is unresolved, §6)
@@ -834,14 +834,14 @@ Oxytocin (secretion and clearance; the arousal-phase term is weakly supported, �
   No per-contraction bolus: no study shows one (only a correlation with contraction intensity,
   Carmichael et al. 1994).
 
-Prolactin (orgasm-specific marker; closed form after each orgasm end t_e, accumulates over
-orgasms; used only for the HUD and the RECOVERY → BASELINE timing, never as a cause)
+Prolactin (climax-specific marker; closed form after each climax end t_e, accumulates over
+climaxes; used only for the HUD and the RECOVERY → BASELINE timing, never as a cause)
   R(t) = c_ctx · [1 − e^(−(t − t_e)/5 min)] · e^(−max(0, t − t_e − 30 min)/40 min)   (decline t½ ≈ 28 min)
   c_ctx = 0.3 + 0.7·I₀   (smaller rise without an obligatory refractory period; evidence n = 1,
                           Haake et al. 2002)
 
 Opioid tone (human kinetics unmeasured: design assumption; HUD only, §8.2 #11)
-  dΨ/dt = 0.025·Ω − Ψ/τ_Ψ,   τ_Ψ = 15 min   (peak ≈ 0.8–0.9 for a default orgasm)
+  dΨ/dt = 0.025·Ω − Ψ/τ_Ψ,   τ_Ψ = 15 min   (peak ≈ 0.8–0.9 for a default climax)
 
 Vasopressin (arousal-phase rise reported in men; HUD only; amplitude is a parameter, default 0.5)
   dV/dt = (0.6·A·(1 − Ω) − V)/τ_V,   τ_V = 60 s rising, 20 min falling (t½ ≈ 14 min)
@@ -849,7 +849,7 @@ Vasopressin (arousal-phase rise reported in men; HUD only; amplitude is a parame
 
 Refractory inhibition and hypersensitivity
   During the train: at each pulse k, I ← I + (I_tgt − I_start)·a_k / Σa,  I_tgt = max(I, I₀),
-  so I rises in step with the discharge of A and reaches I_tgt at the orgasm end t_e
+  so I rises in step with the discharge of A and reaches I_tgt at the climax end t_e
   After t_e: I(t) = I_tgt · e^(−(t − t_e)/τ_I),  τ_I = T_ref / ln(I₀ / 0.08) for I₀ > 0.08, else 20 s
   (so I < 0.08, the gate opens and the drain on A stops at exactly T_ref after t_e)
   H(t) = e^(−(t − t_e)/τ_H),   τ_H = 120 s   (hypersensitivity duration poorly quantified: assumption)
@@ -893,22 +893,22 @@ deterministically. A(6 min) ≈ 0.76 and A(8 min) ≈ 0.85 = θ.
   refractory period (0.14 at +1 min, 0.06 at +2 min). Two minutes after the first pulse σ ≈ 0.31
   and h ≈ 0.24, so HR ≈ 82 bpm (85 measured; Hellerstein & Friedman 1970).
 - **Oxytocin.** O is ≈ 0.08 just before the climax (a modest arousal-phase rise) and peaks at
-  ≈ 1.0 about 50 s after the orgasm phase ends (compare Blaicher et al. 1999). It is ≈ 0.5 at
+  ≈ 1.0 about 50 s after the pleasure phase ends (compare Blaicher et al. 1999). It is ≈ 0.5 at
   +5 min and ≈ 0.1 at +15 min, near baseline by ~30 min.
 - **Prolactin and refractoriness.** R peaks at 30 min, is ≈ 0.47 at 60 min (decline t½ ≈ 28 min)
   and falls below 0.2 at ≈ 95 min. I falls below 0.08 at 15 min (= T_ref).
 - **Refractory interval** (re-integrated, dt = 0.05 s, η = 0). With stimulation withdrawn after
-  the orgasm and resumed at T_ref = 15 min, θ is reached again 8.8 min later (23.8 min after t_e),
-  close to the 8.1 min of the first build, so T_ref sets when orgasm becomes possible and the
+  the climax and resumed at T_ref = 15 min, θ is reached again 8.8 min later (23.8 min after t_e),
+  close to the 8.1 min of the first build, so T_ref sets when climax becomes possible and the
   rebuild adds the usual build time. With T_ref = 10 s and stimulation held from t_e, θ comes 8.8
   min after t_e, because hypersensitivity and the reset to A_res = 0.35 dominate. The earlier
   terms (drain I·A/τ_R, which stayed about four times the baseline loss at I = 0.07, and
   Q = max(I, R), which kept D suppressed for ~95 min whatever T_ref) gave 41.6 min and 21 min, so
   the refractory interval was then set mainly by prolactin and the tail of I, not by T_ref.
 
-**Orgasm trigger and discharge.**
+**Climax trigger and discharge.**
 
-- **Gate.** An orgasm can begin when A_obs ≥ θ = 0.85 for 0.5 s and I < 0.08.
+- **Gate.** A climax can begin when A_obs ≥ θ = 0.85 for 0.5 s and I < 0.08.
 - **Onset window (ONSET phase).** For T_pre human seconds (0–3 s, default 1.5 s), Ω rises from 0
   to 1. With the emission setting (u_pre on, T_pre ≈ 2.5 s) it **cannot be cancelled**; this
   represents the emission phase in bodies with a prostate and seminal vesicles (§3.3, §4.7).
@@ -946,15 +946,15 @@ C(t)   = Σ_k a_k · p(t − t_k)
 The factors 1.08 and 0.82 are design fits to the qualitative description "intervals lengthen,
 intensity falls" (Masters & Johnson 1966; [G HSRC L65]). No cited source gives them.
 
-**The default is deliberately intense.** M&J give 3–5 contractions for a mild orgasm and 8–12 (up
+**The default is deliberately intense.** M&J give 3–5 contractions for a mild climax and 8–12 (up
 to ~15) for an intense one, and in people with a prostate only 3–4 major expulsive contractions.
 The linear mapping puts the mid-intensity default (q = 0.5) at 9 pulses, inside the intense band,
-so that the rhythm reads clearly on screen; a mild orgasm of 3–5 pulses is q ≲ 0.17. In the
+so that the rhythm reads clearly on screen; a mild climax of 3–5 pulses is q ≲ 0.17. In the
 emission reading, the later pulses of the default train correspond to the minor contractions.
 
 With the defaults (Δ₀ = 0.8 s), pulses fall at t = 0, 0.80, 1.60, 2.40, 3.26, 4.20, 5.21, 6.29
 and 7.47 s, with amplitudes 1, 1, 0.82, 0.67, 0.55, 0.45, 0.37, 0.30 and 0.25. Minor pulses follow
-at about 10 s and 13 s, and the orgasm phase ends at about 15 s. That matches the 3–15 s regular
+at about 10 s and 13 s, and the pleasure phase ends at about 15 s. That matches the 3–15 s regular
 train, the ~20 s felt duration and the EMG picture of ~10–15 bursts, most of them minor.
 
 The 8–13 Hz component (van Netten et al. 2008; women, small laboratory sample) is **kept in the
@@ -963,7 +963,7 @@ model as an optional feature but never rendered as luminance flicker** (§10).
 ### 7.6. Phase machine
 
 ```
-BASELINE ──► EXCITEMENT ──► PLATEAU ──► ONSET (T_pre; 2.5 s on screen) ──► ORGASM (train + tail, ~5–40 s; longer if Extended)
+BASELINE ──► EXCITEMENT ──► PLATEAU ──► ONSET (T_pre; 2.5 s on screen) ──► PLEASURE (train + tail, ~5–40 s; longer if Extended)
                  ▲             │  │                                              │
                  └─────────────┘  ▼                                              ▼
                        RESOLUTION_NO_CLIMAX                              RESOLUTION_EARLY (0–5 min)
@@ -981,9 +981,9 @@ BASELINE ──► EXCITEMENT ──► PLATEAU ──► ONSET (T_pre; 2.5 s on
 | PLATEAU | ONSET | A_obs ≥ θ (0.85) for 0.5 s and I < 0.08 |
 | PLATEAU | EXCITEMENT | A_obs < 0.7 with S̃ > 0.05 (arousal sagged, e.g. after a distraction cue X) |
 | PLATEAU | RESOLUTION_NO_CLIMAX | S̃ < 0.05 for ≥ 60 s and A < 0.6 |
-| ONSET | ORGASM | T_pre elapsed |
+| ONSET | PLEASURE | T_pre elapsed |
 | ONSET | PLATEAU | stimulation released (S̃ < 0.5) while u_pre is off |
-| ORGASM | RESOLUTION_EARLY | end of the train and tail (t_e) |
+| PLEASURE | RESOLUTION_EARLY | end of the train and tail (t_e) |
 | RESOLUTION_EARLY | PLATEAU | S_eff > 0.05, I < 0.08 and A_obs ≥ 0.75 (pattern A; the clock ramps from its current rate to 4.8 Myr/s over 8 s, §9.2) |
 | RESOLUTION_EARLY | RESOLUTION_LATE | 5 min after t_e |
 | RESOLUTION_LATE | EXCITEMENT | S_eff > 0.05 and I < 0.08 (sequential peak) |
@@ -1007,10 +1007,10 @@ Every screen second carries **two labels**, both shown in the HUD:
 | Excitement | 10 | ~35 s | ~6 min | 4.8 Myr/s | ~170 Myr, about one bar rotation; inflow builds; ring SFR rises; first pearls |
 | Plateau | 10 | ~14 s | ~2 min (shorter with noise) | 4.8 Myr/s | ~65 Myr: ring starburst at or just past its peak (b ≈ 4.7 → 4.6), ~2.5 ring orbits; stochastic ring-SFR modulation on ~10 Myr (≈ 2 s) |
 | Onset | T_pre / 2.5 s (0–1.2) | 2.5 s | 0–3 s (default 1.5 s) | exponential ramp 4.8 Myr/s → 1 kyr/s | disk visibly freezes; nucleus ignites, rising over the whole 2.5 s |
-| Orgasm | 1 (real time) | ~15 s (5–40; longer in the Extended profile) | ~15 s | 1 kyr/s | knots at Δ₀ ≈ 0.8 s ≈ 800 yr intervals; the jet head (the leading knot) reaches 1 kpc after ~4 s and the 2 kpc visible length after ~14 s; ionization fronts fill the near cone in 0–6.5 s and the far cone over ~4–20 s (observed delays, §9.4) |
+| Pleasure | 1 (real time) | ~15 s (5–40; longer in the Extended profile) | ~15 s | 1 kyr/s | knots at Δ₀ ≈ 0.8 s ≈ 800 yr intervals; the jet head (the leading knot) reaches 1 kpc after ~4 s and the 2 kpc visible length after ~14 s; ionization fronts fill the near cone in 0–6.5 s and the far cone over ~4–20 s (observed delays, §9.4) |
 | Early resolution | 20 | 15 s | 5 min | ramp 1 kyr/s → 4.8 Myr/s over the first 8 s, then 4.8 Myr/s | AGN fade and light echoes in the first ~2–4.5 s; the far cone finishes lighting early in the ramp; relic knots decelerate and fade before ~3 kpc; then ring SFR falls as its gas is used up (b ≈ 4.4 → 1.2 over the last ~9 s); Hα fades |
-| Late resolution | 60 | 25 s | 25 min | ramp 4.8 → 10 Myr/s over 3 s, then 10 Myr/s | ring SFR falls below baseline (b ≈ 0.5 at 15 min after the orgasm, ≈ 0.4 at its minimum); blue fades; white A-star glow; with T_ref = 15 min the inflow resumes ~10 s in (I < 0.08) and the lanes darken again over ~20 Myr |
-| Recovery | max(60, remaining / 20 s) | ≤ 20 s | until I < 0.08 and R < 0.2 (≈ 95 min after the orgasm with defaults) | 10 Myr/s | ring refilling by the bar (b ≈ 0.7 → 0.9); A-star glow warming |
+| Late resolution | 60 | 25 s | 25 min | ramp 4.8 → 10 Myr/s over 3 s, then 10 Myr/s | ring SFR falls below baseline (b ≈ 0.5 at 15 min after the climax, ≈ 0.4 at its minimum); blue fades; white A-star glow; with T_ref = 15 min the inflow resumes ~10 s in (I < 0.08) and the lanes darken again over ~20 Myr |
+| Recovery | max(60, remaining / 20 s) | ≤ 20 s | until I < 0.08 and R < 0.2 (≈ 95 min after the climax with defaults) | 10 Myr/s | ring refilling by the bar (b ≈ 0.7 → 0.9); A-star glow warming |
 | No-climax resolution | max(60, remaining / 30 s) | ≤ 30 s | until G < 0.1 (~1–1.5 h) | 10 Myr/s | ring keeps forming stars from the gas it holds; no AGN |
 
 **Why these clocks.**
@@ -1038,7 +1038,7 @@ Every screen second carries **two labels**, both shown in the HUD:
   E(t) ≈ 943 · (4800^(t/8 s) − 1) yr. The 10⁴–10⁵ yr AGN fade and light echoes therefore play out
   about 2–4.5 s after the climax.
 - One default cycle spans about 0.7 Gyr of astro time (≈ 170 + 65 + 1.4 Myr of build and onset,
-  ~15 kyr of orgasm, ≈ 38 Myr of early resolution, ≈ 240 Myr of late resolution and ≤ 200 Myr of
+  ~15 kyr of climax, ≈ 38 Myr of early resolution, ≈ 240 Myr of late resolution and ≤ 200 Myr of
   recovery).
 
 **Default run: about 2 min of screen time per full cycle** (deterministic; simulated).
@@ -1050,9 +1050,9 @@ Every screen second carries **two labels**, both shown in the HUD:
 | ~35 s | Plateau (A = 0.75) |
 | ~49 s | θ crossed (deterministic; ~41–49 s with the level noise); ONSET |
 | ~51.5 s | First pulse |
-| ~67 s | Orgasm phase ends |
+| ~67 s | Pleasure phase ends |
 | ~82 s | Late resolution begins |
-| ~92 s | With T_ref = 15 min: refractory ends (I < 0.08) and orgasm becomes possible again; with stimulation, a fresh build reaches θ ≈ 8.8 human min (≈ 53 s on screen at the build clock) later |
+| ~92 s | With T_ref = 15 min: refractory ends (I < 0.08) and climax becomes possible again; with stimulation, a fresh build reaches θ ≈ 8.8 human min (≈ 53 s on screen at the build clock) later |
 | ~107–127 s | Recovery (R < 0.2 at ≈ 95 human min) |
 
 ### 7.8. User stimulation and the refractory limit
@@ -1060,14 +1060,14 @@ Every screen second carries **two labels**, both shown in the HUD:
 - **Controls.** Hold the Stimulate control (pointer or Space), or set a level 0–1. A Distraction
   control pulses X. Demo mode plays a scripted S(t).
 - **During the refractory period** S is multiplied by (1 − I), the term max(0, I − 0.08)·A/τ_R
-  pulls A down, and the gate requires I < 0.08, so **no stimulation can produce a new orgasm until
-  I < 0.08**, which happens exactly T_ref after the orgasm. Arousal must then rebuild (≈ 8.8 human
+  pulls A down, and the gate requires I < 0.08, so **no stimulation can produce a new climax until
+  I < 0.08**, which happens exactly T_ref after the climax. Arousal must then rebuild (≈ 8.8 human
   min with defaults, §7.4).
 - **Hypersensitivity.** Stimulation during H is mostly ineffective and slightly *lowers* A (the
-  term a_H·S̃·H·A). This models post-orgasmic stimulation felt as uncomfortable rather than
+  term a_H·S̃·H·A). This models post-climax stimulation felt as uncomfortable rather than
   arousing, in all sexes [G Refractory L19, L23, L29].
 - **HUD feedback.** While stimulation is gated, the HUD shows "refractory: x % — about mm:ss
-  (human) remaining". The countdown is the time until the gate opens (T_ref after the orgasm); it
+  (human) remaining". The countdown is the time until the gate opens (T_ref after the climax); it
   does not include the rebuild. The galaxy shows the gate as the end of the inflow episode: lighter
   lanes and no refill of the ring's gas (§8).
 - **No obligatory refractory** (I₀ < 0.08). Holding stimulation in early resolution returns
@@ -1089,13 +1089,13 @@ Profiles are named by response pattern, never by sex, and each one only sets par
 | Single peak with refractory period, young adult (default) | I₀ = 1, T_ref = 15 min, q = 0.5, T_pre = 1.5 s (interruptible); emission setting optional (u_pre on: T_pre ≈ 2.5 s, irreversible) | Masters & Johnson single-peak pattern. T_ref = 15 min is the young-adult low end of the reported range ([G Refractory L33], hedged); a mid-adult value is ~30–60 min ([T], L), set with the slider, and the HUD always shows the human time |
 | Multiple peaks possible | I₀ = 0.05, τ_H = 30 s (so A_res ≈ 0.78 and c_ctx ≈ 0.34) | pattern A; 14–43 % of women; some men; smaller prolactin rise (HUD only) per Haake et al. 2002 (n = 1) |
 | Rapid rise, fast resolution | e = 0.8, τ_A × 0.5, faster G decay (θ at ≈ 2.7 min) | pattern C |
-| Plateau without climax | e = 0.3, s = 0.8 (plateau at ≈ 11 min, steady A* ≈ 0.92) and the orgasm gate disabled; the demo withdraws stimulation after ~12 human min | pattern B; frustration [G HSRC L47]. e and s alone only slow the build (θ would be reached at ≈ 16 min), so the absent climax is a design device; its causes (type of stimulation, context, inhibition) are not modelled |
-| Extended / multi-peak | N up to 15, slower interval growth (1.04), longer tail, so the orgasm phase may exceed 40 s; q-envelope with 2–3 maxima | status orgasmus (20 to >60 s, Masters & Johnson 1966); multiple-peak reports [G Refractory L35] |
+| Plateau without climax | e = 0.3, s = 0.8 (plateau at ≈ 11 min, steady A* ≈ 0.92) and the climax gate disabled; the demo withdraws stimulation after ~12 human min | pattern B; frustration [G HSRC L47]. e and s alone only slow the build (θ would be reached at ≈ 16 min), so the absent climax is a design device; its causes (type of stimulation, context, inhibition) are not modelled |
+| Extended / multi-peak | N up to 15, slower interval growth (1.04), longer tail, so the pleasure phase may exceed 40 s; q-envelope with 2–3 maxima | status [climax] (20 to >60 s, Masters & Johnson 1966); multiple-peak reports [G Refractory L35] |
 | Older adult | age factor 0.8: τ_G × 4.2, q − 0.2, T_ref 8–20 h (order of magnitude, L; screen recovery capped at 20 s, so the galaxy shows only that the inflow stays gated through late resolution; the age dependence of the duration is shown in the HUD) | §3.4 |
 
 In the About text, sex differences are given as overlapping population tendencies. Examples are
 flush prevalence, the concordance means, and that an obligatory refractory period is more often
-reported by men and multiple orgasms by women.
+reported by men and multiple climaxes by women.
 
 ---
 
@@ -1213,7 +1213,7 @@ refill near zero through the second build and the second AGN ignited at b ≈ 1,
    The cones and echoes are therefore computed from L_AGN alone (row 9), and O is shown in the
    neurochemistry panel.
 8. **R ↔ post-starburst state (two markers).** Prolactin is a *marker* of satiety whose causal
-   role is disputed (Valente et al. 2021, mice); it also rises after orgasm in women, who often
+   role is disputed (Valente et al. 2021, mice); it also rises after climax in women, who often
    have no obligatory refractory period (Exton et al. 1999, 2001). The E+A spectrum is likewise a
    *marker* of recent quenching, not its cause. R is therefore not an input to the galaxy: the
    ring fades by gas exhaustion once the inflow stops (row 12), not by AGN feedback, and
@@ -1244,7 +1244,7 @@ refill near zero through the second build and the second AGN ignited at b ≈ 1,
 - **Heart rate, respiration and blood pressure** appear only as HUD readouts and traces. A
   nucleus pulsing at heart rate was Anger's signature and has no astrophysical counterpart.
 - **Cortical "letting go"** (lateral OFC / temporal deactivation) has no counterpart in the
-  galaxy. It is shown at the interface instead: during ORGASM the HUD fades to 25 % opacity, and
+  galaxy. It is shown at the interface instead: during PLEASURE the HUD fades to 25 % opacity, and
   automatic camera drift is suspended so attention rests on the nucleus. The camera is not moved
   without the user's consent.
 - **Hypersensitivity H, vasopressin V and serotonin** gate the model or appear in the
@@ -1258,7 +1258,7 @@ refill near zero through the second build and the second AGN ignited at b ≈ 1,
 
 ### 8.4. How it must look and feel different from Anger Galaxy
 
-| Aspect | Anger Galaxy | Orgasm Galaxy |
+| Aspect | Anger Galaxy | Pleasure Galaxy |
 |---|---|---|
 | Direction of motion | **Centrifugal**: expanding collisional ring, M82-like superwind, supernovae across the disk | **Centripetal, then axial**: gas streams in along the bar and gathers in the ring; release is a narrow jet along one axis; then an afterglow |
 | Time structure | Rises fast, falls slowly; staircase with repeated provocations; Poisson-random events | Slow build with slow waves; threshold; **periodic, decelerating** pulse train (~1.1–1.7 Hz, default 1.25 Hz → slower); cascaded decays (minutes → hour); gated refill |
@@ -1298,22 +1298,22 @@ refill near zero through the second build and the second AGN ignited at b ≈ 1,
 |---|---|
 | Build clock | 1 s = 10 human s = 4.8 Myr (`BASE_SPEED` 0.08) |
 | Climax clock | 1 s = 1 human s = 1,000 yr |
-| Ramps | exponential in log₁₀(yr/s), each starting from the current rate (a ramp in progress is retargeted, never cut): 2.5 s down from 4.8 Myr/s to 1 kyr/s (ONSET, always 2.5 s whatever T_pre); 2.5 s back up to 4.8 Myr/s if ONSET is cancelled, with the nucleus returning to L_q over the same 2.5 s (§9.4); 8 s up from 1 kyr/s to 4.8 Myr/s (early resolution, and ORGASM / RESOLUTION_EARLY → PLATEAU for a repeat peak); 3 s from 4.8 to 10 Myr/s (into late resolution); 3 s from 10 to 4.8 Myr/s (RESOLUTION_LATE, RECOVERY or RESOLUTION_NO_CLIMAX → EXCITEMENT; RECOVERY or RESOLUTION_NO_CLIMAX → BASELINE) |
+| Ramps | exponential in log₁₀(yr/s), each starting from the current rate (a ramp in progress is retargeted, never cut): 2.5 s down from 4.8 Myr/s to 1 kyr/s (ONSET, always 2.5 s whatever T_pre); 2.5 s back up to 4.8 Myr/s if ONSET is cancelled, with the nucleus returning to L_q over the same 2.5 s (§9.4); 8 s up from 1 kyr/s to 4.8 Myr/s (early resolution, and PLEASURE / RESOLUTION_EARLY → PLATEAU for a repeat peak); 3 s from 4.8 to 10 Myr/s (into late resolution); 3 s from 10 to 4.8 Myr/s (RESOLUTION_LATE, RECOVERY or RESOLUTION_NO_CLIMAX → EXCITEMENT; RECOVERY or RESOLUTION_NO_CLIMAX → BASELINE) |
 | Resolution / recovery clock | 1 s = 20–60 human s (more in recovery) = 4.8–10 Myr |
-| Default cycle | excitement ~35 s, plateau ~14 s, onset 2.5 s, orgasm ~15 s, early resolution 15 s, late resolution 25 s, recovery ≤ 20 s; total ≈ 2 min (≈ 0.7 Gyr of astro time) |
-| Refractory on screen | T_ref = 15 min (default; young-adult low end) ends ~25 s after the orgasm, after which orgasm is possible again but needs a fresh build (~53 s on screen); longer T_ref is compressed so recovery never exceeds 20 s, with the human time shown |
+| Default cycle | excitement ~35 s, plateau ~14 s, onset 2.5 s, climax ~15 s, early resolution 15 s, late resolution 25 s, recovery ≤ 20 s; total ≈ 2 min (≈ 0.7 Gyr of astro time) |
+| Refractory on screen | T_ref = 15 min (default; young-adult low end) ends ~25 s after the climax, after which climax is possible again but needs a fresh build (~53 s on screen); longer T_ref is compressed so recovery never exceeds 20 s, with the human time shown |
 
 ### 9.3. Pulse train and jet
 
 | Item | Target |
 |---|---|
 | Pulse interval | Δ₀ (individual 0.6–0.9 s, the 0.9 s bound a design value; default 0.80 s) for the first 3–6 pulses, then ×1.08 per pulse (design fit; M&J pattern). Optional EMG-like mode: +0.1 s per pulse from the first interval, Δ₀ ≈ 0.6 s (§7.5) |
-| Pulse count | 3–15 (default 9, which deliberately sits in M&J's intense band of 8–12 so that the rhythm reads clearly; a mild orgasm has 3–5, and M&J describe 3–4 major expulsive contractions in people with a prostate) plus 0–3 minor pulses 2–4 s apart |
+| Pulse count | 3–15 (default 9, which deliberately sits in M&J's intense band of 8–12 so that the rhythm reads clearly; a mild climax has 3–5, and M&J describe 3–4 major expulsive contractions in people with a prostate) plus 0–3 minor pulses 2–4 s apart |
 | Amplitude | a₁ = a₂ = 1, then ×0.82 per pulse (design fit) |
 | Pulse shape | alpha function, t_r = 0.12 s (FWHM ≈ 0.29 s) |
 | Jet type | a deliberately rare relativistic, one-sided jet in a disk galaxy (as in γ-ray narrow-line Seyfert 1s and the few spiral-hosted radio jets, §2.2); typical Seyfert jets are slower (≲ 0.25c) and two-sided; the About text says so |
 | Jet length (visible) | up to 2 kpc (0.133 units, `JET_LEN`); tilted 15–75° from the disk normal (seeded, default 60°), wide enough that the ionization cones cut the disk (§9.4); Seyfert axes are randomly oriented relative to the disk (Kinney et al. 2000), and 15–75° covers ~70 % of random orientations |
-| Jet growth | the leading knot defines the head: the spine grows behind knot 1 and follows its β(d) law, so the head reaches 1 kpc after ~4 kyr (≈ 4 s at 1 kyr/s) and `JET_LEN` after ~14 kyr (≈ 14 s), where it stops however long the orgasm lasts. All knots follow the same β(d) law, so none overtakes another and the train crosses its own channel. Real young radio sources advance their heads at only ~0.1–0.3c while boring through the ISM (Owsianik & Conway 1998, M); the faster head assumes the jet runs into low-density gas above the thin gas disk, a design simplification that the About text states |
+| Jet growth | the leading knot defines the head: the spine grows behind knot 1 and follows its β(d) law, so the head reaches 1 kpc after ~4 kyr (≈ 4 s at 1 kyr/s) and `JET_LEN` after ~14 kyr (≈ 14 s), where it stops however long the climax lasts. All knots follow the same β(d) law, so none overtakes another and the train crosses its own channel. Real young radio sources advance their heads at only ~0.1–0.3c while boring through the ISM (Owsianik & Conway 1998, M); the faster head assumes the jet runs into low-density gas above the thin gas disk, a design simplification that the About text states |
 | Knot speed | β = 0.8 (Γ ≈ 1.67) out to 1 kpc, then decelerating as β ∝ d⁻² (0.2 at 2 kpc), a design scaling for a low-power Seyfert jet, qualitatively as in FR I jets (in 3C 31 the deceleration is spread over ~1 to >10 kpc; Laing & Bridle 2002); intrinsic speed ≈ 0.25 kpc per screen second at 1 kyr/s while β = 0.8. With retarded time on and the jet at 30° to the line of sight, the apparent speed is 1.3c projected (≈ 0.40 kpc per screen second; 2.6c along the jet), and knots appear to reach 1 kpc along the jet in ~1.25 s |
 | Knot spacing | ≈ 0.2 kpc intrinsic at Δ₀ = 0.8 s while β = 0.8; on screen, with retarded time at 30° to the line of sight, ≈ 0.32 kpc in projection; the spacing shrinks beyond 1 kpc as the knots decelerate (M87's mean ≈ 200 pc projected is an illustrative coincidence, not a match) |
 | Knot size | 30 pc at launch → 150 pc at 2 kpc (jet aspect ≈ 0.1) |
@@ -1471,7 +1471,7 @@ refill near zero through the second build and the second AGN ignited at b ≈ 1,
 
 | File | Lines used |
 |---|---|
-| Orgasm.md | L23, L25, L27, L31, L33, L39, L41, L43, L51, L53 |
+| (removed capture) | Removed on 8 December 2026 at the owner's request; its citations above are re-sourced or marked in place |
 | Human_sexual_response_cycle.md | L19, L23, L29, L31, L33, L37, L41, L45–L55, L61–L69, L75–L81 |
 | Refractory_period_sex.md | L19, L23, L25, L27, L29, L33, L35, L41 |
 | Sexual_arousal.md | L39, L55 |
@@ -1492,7 +1492,7 @@ L41, L60; H_II_region.md L25, L49, L57, L59; Ring_galaxy.md L31, L41–L45; Dens
 L119, L175; Spiral_galaxy.md L73.
 
 Project files: `anger-galaxy/research/ANALYSIS.md` L10–L144; `anger-galaxy/src/galaxy-model.js`
-L1–L16 (constants at L8–L16); `orgasm-galaxy/src/galaxy-model.js` L1–L30, copied from Anger and
+L1–L16 (constants at L8–L16); `pleasure-galaxy/src/galaxy-model.js` L1–L30, copied from Anger and
 then changed according to §2.3 and §9.1 (`CORE_RC` 0.03 vs 0.09, `OMEGA_P` 2.5 vs 1.25,
 `HII_LIFE` 0.117 vs 0.45, plus bar, ring and jet constants at L14–L29);
 `anger-galaxy/src/events.js` L25–L29, L46–L50.
@@ -1506,7 +1506,7 @@ then changed according to §2.3 and §9.1 (`CORE_RC` 0.03 vs 0.09, `OMEGA_P` 2.5
 - **Timing and prevalence:** Kinsey et al. 1953; Darling, Davidson & Jennings 1991; Waldinger et
   al. 2005; Bhat & Shastry 2020; Frederick et al. 2018; Herbenick et al. 2018; Kukkonen et al.
   2007; Levin & Wagner 1985; Mah & Binik 2001; Vance & Wagner 1976.
-- **Multiple orgasms and refractory period:** Whipple, Myers & Komisaruk 1998; Dunn & Trost 1989;
+- **Multiple climaxes and refractory period:** Whipple, Myers & Komisaruk 1998; Dunn & Trost 1989;
   Haake et al. 2002; Levin 2009; Aversa et al. 2000; Valente, Marques & Lima 2021.
 - **Cardiovascular and energy cost:** Hellerstein & Friedman 1970; Nemec, Mansfield & Kennedy
   1976 (BP figures recalled, to be re-checked); Bohlen et al. 1984; Frappier et al. 2013; Levine et
@@ -1578,7 +1578,7 @@ then changed according to §2.3 and §9.1 (`CORE_RC` 0.03 vs 0.09, `OMEGA_P` 2.5
 - Plateau and resolution durations; serial vs sequential spacing.
 - The autonomic pathway anatomy, including the male visceral afferents of the pelvic and
   hypogastric nerves.
-- Resting heart-rate and respiratory norms; pelvic congestion lasting hours without orgasm.
+- Resting heart-rate and respiratory norms; pelvic congestion lasting hours without climax.
 - Partial naloxone reversal of vaginocervical-stimulation analgesia in rats.
 - The Eddington limit; synchrotron spectra; Doppler boosting (δ^(2+α) for continuous flows,
   δ^(3+α) for discrete blobs); light-travel arithmetic; Kepler periods.
@@ -1586,7 +1586,7 @@ then changed according to §2.3 and §9.1 (`CORE_RC` 0.03 vs 0.09, `OMEGA_P` 2.5
   masses (~10⁷–10⁸ M☉).
 - Single-population fading (L ∝ age^−0.8); single-population B−V values (red-supergiant dip,
   B−V ≈ +0.25 at 0.5 Gyr and ≈ +0.5 at 1 Gyr).
-- Autonomic dysreflexia at T6; orgasm and ejaculation after SCI in people with male anatomy.
+- Autonomic dysreflexia at T6; climax and ejaculation after SCI in people with male anatomy.
 - The PET/fMRI temporal resolution caveats.
 - The age span of the Masters & Johnson sample; M&J plateau BP ranges and anal-sphincter counts;
   excitement HR and the time for HR to return to baseline; vagal withdrawal at arousal onset.

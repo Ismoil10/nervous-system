@@ -1,4 +1,4 @@
-# Brain System — dopamine during the sexual response (orgasm scenario): analysis and design rationale
+# Brain System — dopamine during the sexual response (pleasure scenario): analysis and design rationale
 
 Status: canonical specification for `brain-system/src/dopamine.js`, `response.js` (as a port of the
 corrected galaxy model) and the dopamine parts of `anatomy.js`, `brain.js`, `shaders.js` and the HUD.
@@ -46,7 +46,7 @@ The visualisation shows a human brain built from tiny cool-white stars (neurons)
 release appears as warm amber lantern light that gathers around the release sites of the
 dopaminergic terminal fields and spreads between the stars. The viewer follows dopamine through
 the sexual response cycle: anticipation, excitement, plateau, the brief onset window before the climax
-(a point of inevitability only with the emission setting), orgasm, resolution and recovery.
+(a point of inevitability only with the emission setting), climax, resolution and recovery.
 
 - **Primary layer: dopamine.** Seven A-groups (A8–A14) feed seven model populations: A8 is pooled
   with A9 (SNc), A10 is split into lateral and medial VTA, and A11, A12, A13 and A14 are one
@@ -72,7 +72,7 @@ the sexual response cycle: anticipation, excitement, plateau, the brief onset wi
   competing; the model uses both (§6). The amber light therefore peaks with anticipation and
   approach and is not drawn as a "pleasure meter".
 - **What the model is not.** Human dopamine has never been measured during sexual arousal or
-  orgasm (§4.1). The model is a mean-field description calibrated on rat microdialysis and
+  climax (§4.1). The model is a mean-field description calibrated on rat microdialysis and
   voltammetry and driven by an illustrative human response model. Its numbers are
   plausible-by-construction, not measurements of anyone, and the HUD says so.
 - **Tone.** Clinical and non-explicit. In this scenario: no genital or sexual anatomy, no
@@ -501,7 +501,7 @@ electrode values.
 
 ---
 
-## 4. Dopamine across the sexual response cycle and orgasm
+## 4. Dopamine across the sexual response cycle and climax
 
 ### 4.1. Evidence classes and their limits
 
@@ -509,11 +509,11 @@ electrode values.
 |---|---|---|---|---|
 | Microdialysis | extracellular dopamine (tonic) | 1–15 min bins | R (mostly male) | cannot resolve the climax |
 | Fast-scan cyclic voltammetry (FSCV) | sub-second transients near the electrode | ~0.1 s | R (male) | sparse data around ejaculation; electrode lag |
-| [¹¹C]raclopride PET | displacement of D2 binding (5–15 % for rewards) | minutes | H | **no study of orgasm known**; one nonhuman-primate study (n = 4, amphetamine 0.2 and 0.4 mg/kg, simultaneous microdialysis) found a mean ratio of ~44 % extracellular rise per 1 % binding reduction at 0.2 mg/kg (Breier et al. 1997); natural rewards give far smaller signals |
+| [¹¹C]raclopride PET | displacement of D2 binding (5–15 % for rewards) | minutes | H | **no study of climax known**; one nonhuman-primate study (n = 4, amphetamine 0.2 and 0.4 mg/kg, simultaneous microdialysis) found a mean ratio of ~44 % extracellular rise per 1 % binding reduction at 0.2 mg/kg (Breier et al. 1997); natural rewards give far smaller signals |
 | H₂¹⁵O PET, fMRI | regional blood flow / BOLD, not dopamine | 2-min scans, ~20–90 s analysis windows (PET), ~2 s (fMRI) | H | effective PET resolution ≈ 11 mm (scanner 4.5 mm plus 10-mm smoothing in Holstege et al. 2003) against a VTA ~5–8 mm across: cannot separate VTA from SN, zona incerta and thalamus |
 | Pharmacology | effects of agonists, antagonists, reuptake inhibitors | days | H, R | indirect |
 
-**Human dopamine release during sexual arousal or orgasm has never been measured directly.** Every
+**Human dopamine release during sexual arousal or climax has never been measured directly.** Every
 statement about human timing is inferred from blood flow, BOLD, pharmacology or rat data
 (`RESPONSE.md` §5.1, §6 caveats).
 
@@ -533,9 +533,9 @@ HUD comes from one of these rows and keeps its species tag.
 | Lorrain et al. 1999 | rat, male | microdialysis of NAcc dopamine (3-min samples, Exp. 1); reverse dialysis of 5-HT into the anterior LH (10-min samples, Exp. 2) | NAcc dopamine high during copulation and falling after each ejaculation (copulation samples above both baseline and post-ejaculatory samples; no post-ejaculatory–baseline difference reported; n = 6), confirming earlier electrochemical recordings; reverse dialysis of 5-HT into the anterior LH lowered NAcc dopamine below its pre-perfusion baseline and abolished the female-evoked rise (Exp. 2); a post-ejaculatory fall below pre-test baseline is not reported (Exp. 1) |
 | Holstege et al. 2003 | human, male, 11 recruited, 8 ejaculations analysed | H₂¹⁵O PET, 2-min scans, 20-s analysis windows, 10-mm smoothing | mesodiencephalic activation at ejaculation (blood flow, not dopamine); no timing before the climax |
 | Georgiadis et al. 2007 | human, male (re-analysis); female (method test) | H₂¹⁵O PET; the 2003 20-s-versus-120-s method tested on a newer data set (11 women, motor-imitation and clitoral-stimulation scans), and the original 2003 male data re-analysed with equal 120-s images | comparing 20-s with 120-s images of the same condition reproduced most of the 2003 pattern, which was therefore "largely artefactual": the clusters in the midbrain (VTA), thalamus, striatum, cerebellar hemispheres and parts of the neocortex can no longer be attributed to ejaculation (the left dentate cluster was not reproduced by the method test and is kept as a true feature). In the re-analysis only decreases survived correction (prefrontal cortex, and to a lesser extent posterior parietal cortex); increases appeared only at uncorrected P < 0.001, in the left deep cerebellar nuclei (dentate), a left lateral rostral midbrain / internal pallidum / ventral thalamus cluster, the anterior vermis and the pons. The 120-s images include late plateau and early resolution, so the authors call these changes ejaculation-related, not ejaculation-specific |
-| Georgiadis et al. 2006 | human, female (12) | H₂¹⁵O PET | orgasm mainly associated with neocortical blood-flow decreases, particularly left lateral OFC, inferior temporal gyrus and anterior temporal pole; the deep cerebellar nuclei appear only as a correlation with rectal-pressure variability, the ventral midbrain and right caudate as correlations with perceived sexual arousal |
-| Wise, Frangos & Komisaruk 2017 | human, female (10) | fMRI BOLD (~2 s) | NAcc, VTA region and other areas rise toward orgasm and decline afterwards; no region decreased (orbitofrontal and other frontal regions rose); BOLD, not dopamine |
-| Komisaruk et al. 2004 | human, female with spinal cord injury (3 of 5 reached orgasm) | fMRI BOLD | frontal, anterior cingulate, parietal and insular cortex, cerebellum and the paraventricular region activated at orgasm; BOLD, not dopamine |
+| Georgiadis et al. 2006 | human, female (12) | H₂¹⁵O PET | climax mainly associated with neocortical blood-flow decreases, particularly left lateral OFC, inferior temporal gyrus and anterior temporal pole; the deep cerebellar nuclei appear only as a correlation with rectal-pressure variability, the ventral midbrain and right caudate as correlations with perceived sexual arousal |
+| Wise, Frangos & Komisaruk 2017 | human, female (10) | fMRI BOLD (~2 s) | NAcc, VTA region and other areas rise toward climax and decline afterwards; no region decreased (orbitofrontal and other frontal regions rose); BOLD, not dopamine |
+| Komisaruk et al. 2004 | human, female with spinal cord injury (3 of 5 reached climax) | fMRI BOLD | frontal, anterior cingulate, parietal and insular cortex, cerebellum and the paraventricular region activated at climax; BOLD, not dopamine |
 | Weintraub et al. 2010 | human, Parkinson's disease, both sexes | cross-sectional survey | dopamine agonists associated with impulse-control disorders, including compulsive sexual behaviour; indirect |
 
 ### 4.2. Anticipatory (appetitive) phase
@@ -596,15 +596,15 @@ HUD comes from one of these rows and keeps its species tag.
   Argiolas & Melis 2005 (R). Oxytocin injected into the caudal VTA raised NAcc and PVN dopamine and
   caused erection (Melis et al. 2007; R): a DA → OT → DA loop.
 - **Human.** fMRI in 10 women found NAcc, insula, ACC, OFC, hypothalamus and the VTA region rising
-  toward orgasm and declining afterwards (Wise, Frangos & Komisaruk 2017). This is BOLD, not
+  toward climax and declining afterwards (Wise, Frangos & Komisaruk 2017). This is BOLD, not
   dopamine.
 
-### 4.4. Ejaculation and orgasm
+### 4.4. Ejaculation and climax
 
 - **Rat.** Microdialysis bins (3–15 min) cannot resolve the climax. FSCV transients are reported at
   the female's introduction and approach; no ejaculation-locked transients were reported (Robinson
   et al. 2001; Robinson, Heien & Wightman 2002). **There is no evidence for dopamine bursts locked to
-  individual orgasmic contractions.**
+  individual climax contractions.**
 - **Human.** H₂¹⁵O PET at ejaculation showed primary activation of the mesodiencephalic transition
   zone including the VTA, plus zona incerta, subparafascicular and intralaminar thalamus, lateral
   putamen/claustrum and cerebellum; amygdala and entorhinal cortex decreased; MPOA and hypothalamus
@@ -620,10 +620,10 @@ HUD comes from one of these rows and keeps its species tag.
   P < 0.001, in the left deep cerebellar nuclei (dentate), a left lateral rostral midbrain /
   internal pallidum / ventral thalamus cluster, the anterior vermis and the pons (Georgiadis et al.
   2007). The 120-s images include late plateau and early resolution, so the authors call these
-  changes ejaculation-related, not ejaculation-specific. In women, PET at orgasm showed mainly
+  changes ejaculation-related, not ejaculation-specific. In women, PET at climax showed mainly
   neocortical decreases (left lateral OFC, inferior temporal gyrus, anterior temporal pole), with
   the deep cerebellar nuclei only as a correlation with rectal-pressure variability (Georgiadis et
-  al. 2006), and fMRI shows a broad rise toward orgasm that includes the ventral tegmental region
+  al. 2006), and fMRI shows a broad rise toward climax that includes the ventral tegmental region
   (Wise, Frangos & Komisaruk 2017; BOLD). Cerebellar increases are the most consistently reported
   change at the climax: the deep cerebellar nuclei in PET of men (Holstege et al. 2003, whose
   cerebellar-hemisphere clusters the re-analysis judged artefactual; uncorrected in Georgiadis et
@@ -633,7 +633,7 @@ HUD comes from one of these rows and keeps its species tag.
   Georgiadis et al. 2007), while fMRI in women reports frontal increases (Komisaruk et al. 2004) and
   orbitofrontal increases with no region decreasing (Wise, Frangos & Komisaruk 2017), possibly a
   difference of method.
-- **No pre-climax recording.** VTA firing in the seconds before ejaculation or orgasm has never
+- **No pre-climax recording.** VTA firing in the seconds before ejaculation or climax has never
   been recorded in any species. Dopamine ramps toward distant rewards have been reported in rats in
   navigation tasks (Howe et al. 2013), and the PET study above gives no timing before the climax.
 - **Model consequence.** In the model, midbrain firing ramps as the expected reward approaches
@@ -641,7 +641,7 @@ HUD comes from one of these rows and keeps its species tag.
   smooth consummatory shoulder through the train, scaled by how surprising the reward is (§6.6).
   A pulse-locked variant exists only as a labelled hypothesis switch, off by default.
 
-### 4.5. The post-orgasmic period
+### 4.5. The post-climax period
 
 - **Satiety data (male rats, 15-min samples).** NAcc dopamine rose 44 % with a receptive female
   behind a screen and 95 % in the first copulation sample, stayed raised through copulation, and
@@ -650,7 +650,7 @@ HUD comes from one of these rows and keeps its species tag.
   raised it again (+34 % in the first 15-min sample, against +95 % initially); presenting her behind
   a screen alone did not (+12 %, n.s.) (Coolidge effect; Fiorino, Coury & Phillips 1997). The 15-min
   samples cannot resolve a 5–7-min post-ejaculatory interval. Rat "satiety" means exhaustion after
-  many ejaculations; applying it to a single orgasm mixes up the protocols. Because the metabolites
+  many ejaculations; applying it to a single climax mixes up the protocols. Because the metabolites
   stayed raised, the decline at satiety is read as a **gain change rather than vesicle depletion**
   (interpretation; not tested directly).
 - **Measured and inferred (male rats).** With microdialysis in 3-min samples, NAcc dopamine was high
@@ -663,7 +663,7 @@ HUD comes from one of these rows and keeps its species tag.
   its pre-perfusion baseline and abolishes the female-evoked rise (Lorrain et al. 1999). An LH SSRI
   impaired copulation (Lorrain et al. 1997), but its effect on NAcc dopamine was not measured. A
   serotonergic mechanism for the post-ejaculatory fall, and a dip **below rest**, are inferred.
-- **Resolution.** No method has resolved a single-orgasm dopamine time course at sub-minute
+- **Resolution.** No method has resolved a single-climax dopamine time course at sub-minute
   resolution in any species (microdialysis bins are 3–15 min), and there are no human data. Both
   data sets are compatible with both model readings, which both fall from the plateau. "Sustained"
   (falls from the plateau but stays above rest) is the default as a model choice; "dip" (falls
@@ -676,22 +676,22 @@ HUD comes from one of these rows and keeps its species tag.
   pimozide dose);
   naloxone also blocks the place preference from paced mating in females (Paredes & Martínez 2001),
   and dopamine antagonists do not (García Horsman & Paredes 2004; R).
-- **Prolactin** rises after orgasm in both sexes, not with arousal alone (Exton et al. 1999, 2001),
-  is still raised at 60 min after orgasm, the end of sampling (men and women, coitus, continuous
+- **Prolactin** rises after climax in both sexes, not with arousal alone (Exton et al. 1999, 2001),
+  is still raised at 60 min after climax, the end of sampling (men and women, coitus, continuous
   blood sampling; Exton et al. 2001, Psychoneuroendocrinology 26:287; review: "for over an hour",
   Krüger et al. 2002), and rises ~400 % more after
   intercourse than after masturbation [G raw Refractory_period_sex.md L25, L29];
   Brody & Krüger 2006. Its causal role in refractoriness is unresolved: no
   prolactin involvement in the mouse refractory period (Valente, Marques & Lima 2021), no rise in one
-  multi-orgasmic man (Haake et al. 2002), and the human cabergoline/protirelin study (Krüger et al.
+  man with multiple climaxes (Haake et al. 2002), and the human cabergoline/protirelin study (Krüger et al.
   2003b, n = 10; the cabergoline effects were abolished by co-administered protirelin) remains
   confounded by the central actions of both drugs (D2 agonism, TRH). With 2-min sampling, prolactin
-  rose immediately after orgasm and stayed raised to the end of the 40-min recording (men; Krüger
+  rose immediately after climax and stayed raised to the end of the 40-min recording (men; Krüger
   et al. 2003a, n = 10). The
   mechanism of the surge is
   unknown: reduced TIDA inhibition is one hypothesis; prolactin-releasing factors (for example
   oxytocin, VIP, TRH and serotonergic input; [T]) are alternatives. No human or animal study has
-  measured TIDA activity at orgasm.
+  measured TIDA activity at climax.
 
 ### 4.6. Translating rat time courses to human phases
 
@@ -703,7 +703,7 @@ Translation is by phase, not by one allometric factor.
 | Copulation → tonic elevation | ejaculation latency typically ~5–15 min in standard copulation tests [T] | excitement + plateau (IELT median 5.4 min, Waldinger et al. 2005) | ×1 |
 | Sub-second transients | 0.2–0.9 s | phasic events | never rescaled (cellular) |
 | Post-ejaculatory interval: NAcc falls from its copulation level (Lorrain et al. 1999); whether it stays above rest or dips below it via LH serotonin (inferred) is unresolved | first PEI ~5–7 min, with an "absolute" refractory part marked by 22-kHz calls (Barfield & Geyer 1972) | refractory inhibition I, T_ref default 15 min; hypothesis switch (§6.10) | ×2–3 (default); ≥ ×100 for a 12-h profile |
-| Satiety after several ejaculation series | hours; recovery over days (Beach & Jordan 1956) | repeated orgasms within a session, never one orgasm | optional slow satiety gain (§6.10) |
+| Satiety after several ejaculation series | hours; recovery over days (Beach & Jordan 1956) | repeated climaxes within a session, never one climax | optional slow satiety gain (§6.10) |
 
 ### 4.7. Sex and profiles
 
@@ -714,7 +714,7 @@ factor is fixed at 1.
 ### 4.8. Schematic time course (model, default profile)
 
 ```
-                 baseline  excitement      plateau   onset orgasm  early res.  late res.   recovery
+                 baseline  excitement      plateau   onset pleasure early res. late res.   recovery
 NAcc (sustained) ▂▂▂▂▂▂▃▄▅▅▆▆▆▆▆▇▇▇▇▇▇▇▇▇▇▇▇▇▇██████▆▅▄▄▃▃▃▃▃▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂   ×1 → ×1.46 → ×1.25 (+1 min) → ×1.07 (+10 min) → ×1
 NAcc (dip)       ................................................▃▂▁▁▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂▂   → ×0.955 at ≈ +3.5 min → ×1 by ~10 min
 VTA phasic       ......▲(onset).......~~~slow waves~~~~▲▲▲▲▲▲▄▂......(▼ pause on distraction)
@@ -724,7 +724,7 @@ Spinal (A11)     ▂▂▂▂▂▂▂▃▃▃▃▃▃▃▃▃▃▃▃▃▃
 ```
 
 Columns are schematic, not to scale; numbers are from the deterministic reference of §6.9 (the
-20-seed ranges are given there). The post-orgasm course of NAcc dopamine is unresolved (§4.5); both
+20-seed ranges are given there). The post-climax course of NAcc dopamine is unresolved (§4.5); both
 rows are model readings, and "sustained" is the default as a model choice.
 
 ---
@@ -745,12 +745,12 @@ Evidence grades: **established (rodent)** = replicated mechanism, mostly rat or 
 | Modulator (model input) | Site | Mechanism | Sign on DA | Timescale | Evidence (grade) | Model term (default) |
 |---|---|---|---|---|---|---|
 | Prolactin R (short loop) | arcuate A12 → median eminence | short-loop feedback: prolactin excites TIDA neurons within minutes (depolarisation and a switch from phasic to tonic firing through a TRP-like current plus inhibition of a BK-type K⁺ current, rat slices) and over hours raises TH activity | + on TIDA DA | minutes to hours | **established (rodent)**: Lyons, Hellysaz & Broberger 2012; Freeman et al. 2000; Grattan 2015 (Lyons et al. 2010 is the source of the TIDA oscillation only, §3.7) | A12 drive × (1 + 0.5·R); the only place prolactin acts on dopamine by default |
-| Orgasm (TIDA withdrawal) | arcuate | proposal that reduced TIDA output contributes to the post-orgasmic prolactin surge; alternatives are prolactin-releasing factors (oxytocin, VIP, TRH, serotonergic input; [T]) | − on TIDA DA | seconds to minutes | **hypothesis** (Krüger et al. 2002); TIDA activity at orgasm never measured | A12 drive × (1 − s_T·Ω̃), s_T = 0.6 (assumption) |
-| Prolactin R on mesolimbic DA | VTA / NAcc | proposed dampening after orgasm | − | tens of minutes | **speculative** (Krüger et al. 2002); a causal role of prolactin in refractoriness is **argued against** (Valente, Marques & Lima 2021, mice); no graph path | z_R = **0**; opt-in hypothesis z_R = 0.2 |
+| Climax (TIDA withdrawal) | arcuate | proposal that reduced TIDA output contributes to the post-climax prolactin surge; alternatives are prolactin-releasing factors (oxytocin, VIP, TRH, serotonergic input; [T]) | − on TIDA DA | seconds to minutes | **hypothesis** (Krüger et al. 2002); TIDA activity at climax never measured | A12 drive × (1 − s_T·Ω̃), s_T = 0.6 (assumption) |
+| Prolactin R on mesolimbic DA | VTA / NAcc | proposed dampening after climax | − | tens of minutes | **speculative** (Krüger et al. 2002); a causal role of prolactin in refractoriness is **argued against** (Valente, Marques & Lima 2021, mice); no graph path | z_R = **0**; opt-in hypothesis z_R = 0.2 |
 | GABA (VTA interneurons, RMTg, LHb, ventral pallidum) | VTA | tonic inhibition; LHb → RMTg pauses DA after negative events; holds ~50 % of DA cells silent | − | 0.1 s to minutes | **established (rodent)**: Floresco et al. 2003; Jhou et al. 2009; Matsumoto & Hikosaka 2007 (Mk); Cohen et al. 2012 | Γ = (1 + 1.5·X)(1 − g_Ψ·Ψ̂); drive ∝ 2/(1 + Γ) |
 | μ-opioid (response Ψ) | VTA GABA interneurons, RMTg | hyperpolarises GABA neurons → disinhibits DA | + | minutes (Ψ τ = 15 min) | **established mechanism (rodent slices)**: Johnson & North 1992; Jalabert et al. 2011; activity during sex unmeasured | the (1 − g_Ψ·Ψ̂) term in Γ; g_Ψ = 0.5 ("sustained") or 0.3 ("dip") |
 | κ-opioid (dynorphin) | DA terminals, VTA | direct inhibition of DA neurons and release; dynorphin released by D1-MSNs | − | minutes | mechanism **established (rodent)**: Spanagel, Herz & Shippenberg 1992; Margolis et al. 2003; activity-dependent feedback during sex is a **hypothesis** | K_j driven by the *relative* excess of D1 activation, g_K = 0.2, τ_K = 300 s (striatal regions): a ≈ 6 % brake in plateau |
-| Serotonin (lateral hypothalamus; 5-HT2C) | LH, VTA GABA cells | in male rats LH 5-HT rises during post-ejaculatory intervals, and raising it experimentally lowers NAcc DA; tonic 5-HT2C restrains mesolimbic DA | − | [model] τ_Z = 60 s, rising after the orgasm end and decaying with I; the data resolve only minutes | **single studies (male rat)**: LH 5-HT rises during post-ejaculatory intervals (6-min samples; significant pooled and individually in the 2nd and 3rd PEI; Lorrain et al. 1997, n = 7) and reverse dialysis of 5-HT into the anterior LH lowers NAcc DA (Lorrain et al. 1999, n = 6); tonic 5-HT2C restraint of mesolimbic DA is **established (rodent)** (Di Matteo et al. 1999); a rise after a single (first) ejaculation was measured but not individually significant; it and a dip below rest are **inferred** | Z = low-pass of I (τ_Z = 60 s); g_mod = 1/(1 + z_Z·Z), z_Z = 0.2 ("sustained", default) or 0.5 ("dip") |
+| Serotonin (lateral hypothalamus; 5-HT2C) | LH, VTA GABA cells | in male rats LH 5-HT rises during post-ejaculatory intervals, and raising it experimentally lowers NAcc DA; tonic 5-HT2C restrains mesolimbic DA | − | [model] τ_Z = 60 s, rising after the climax end and decaying with I; the data resolve only minutes | **single studies (male rat)**: LH 5-HT rises during post-ejaculatory intervals (6-min samples; significant pooled and individually in the 2nd and 3rd PEI; Lorrain et al. 1997, n = 7) and reverse dialysis of 5-HT into the anterior LH lowers NAcc DA (Lorrain et al. 1999, n = 6); tonic 5-HT2C restraint of mesolimbic DA is **established (rodent)** (Di Matteo et al. 1999); a rise after a single (first) ejaculation was measured but not individually significant; it and a dip below rest are **inferred** | Z = low-pass of I (τ_Z = 60 s); g_mod = 1/(1 + z_Z·Z), z_Z = 0.2 ("sustained", default) or 0.5 ("dip") |
 | Oxytocin O | VTA; PVN | central oxytocin from parvocellular PVN projections acts in the VTA; intra-VTA oxytocin raised NAcc DA and caused erection; DA in PVN activates OT neurons | + | minutes | **rat evidence**: Melis et al. 2007 (male rats, intra-VTA injection); Hung et al. 2017 (Ms). O from `response.js` is *plasma* (posterior-pituitary) oxytocin, used as a **proxy** for central release (assumption) | + 0.15·min(O, 1.3) in VTA-l drive, + 0.2·min(O, 1.3) in VTA-m drive (small, labelled) |
 | Somatodendritic D2 autoreceptors | midbrain | GIRK IPSC after dendritic release | − (on firing) | ~1 s | **established (rodent)**: Beckstead et al. 2004 | g_sd = 1.2/(1 + 0.2·ν̄/ν₀) |
 | Terminal D2 autoreceptors | terminals | release depression after impulses; TAAR1 opposes | − (on release) | 0.1–1 s | **established (rodent)**: Benoit-Marand et al. 2001; [G Autoreceptor.md L29] | F_aut, strength 1 (striatum, amygdala), 0.5 (PFC), 0 (hypothalamus, ME) |
@@ -771,13 +771,13 @@ Notes:
    the same reason a TIDA withdrawal can be at most one contributor to the onset of the surge. The
    parent analysis uses R only as a marker (`RESPONSE.md` §6, §7.4).
 2. **Opioids.** μ disinhibition raises and κ inhibition lowers dopamine; both systems are tonically
-   active and the net direction after orgasm is unknown (human naloxone data conflict). With the
+   active and the net direction after climax is unknown (human naloxone data conflict). With the
    default "sustained" setting, μ disinhibition holds NAcc at 1.25× rest at +1 min, 1.11× at +5 min,
    1.07× at +10 min and 1.04× at +20 min, within 1 % of rest by ~40 min (§6.9); this is labelled
    hypothetical.
 3. **Serotonin.** Z stands for lateral-hypothalamic 5-HT and is driven by the refractory variable I.
    With the "dip" hypothesis (z_Z = 0.5) it pulls NAcc to 0.955× rest at ≈ +3.5 min (0.92–0.96 over
-   20 seeds); with the default (z_Z = 0.2) it only shortens the post-orgasmic elevation. Neither
+   20 seeds); with the default (z_Z = 0.2) it only shortens the post-climax elevation. Neither
    course has been measured.
 4. **Oxytocin.** Plasma O stands in for central PVN oxytocin (assumption). Peripheral oxytocin
    crosses the blood–brain barrier poorly, central and peripheral release need not coincide in
@@ -809,7 +809,7 @@ Notes:
 4. **Three time layers.** Sub-second (phasic firing, concentration, D1), seconds (autoreceptors,
    release plasticity, D2), minutes (recruitment from the response model, modulators, κ feedback).
 5. **Tonic change through recruitment** (Floresco et al. 2003), **phasic change through a temporal-
-   difference prediction error** (Schultz, Dayan & Montague 1997), **post-orgasmic course as a
+   difference prediction error** (Schultz, Dayan & Montague 1997), **post-climax course as a
    hypothesis switch** (Fiorino et al. 1997 vs Lorrain et al. 1999).
 6. **Every number is either sourced (§3.7) or a declared model choice.**
 
@@ -821,7 +821,7 @@ every input can be interpolated inside the step (§6.4 (12), §6.8):
 
 | Variable (code name) | Meaning | Use in the dopamine model |
 |---|---|---|
-| `phase`, `phaseTh` | phase id (`onset` replaces `inevitability`, §6.7); human seconds in phase | value feature Φ; onset ramp; learning at the orgasm end |
+| `phase`, `phaseTh` | phase id (`onset` replaces `inevitability`, §6.7); human seconds in phase | value feature Φ; onset ramp; learning at the climax end |
 | `p.Tpre`, `p.uPre` | onset window length (0–3 s, default 1.5 s) and emission setting | length of the value ramp |
 | `St` (S̃) | smoothed stimulation 0–1 | S_eff, value feature, A13/A14 drive |
 | `X` | inhibitory cue (distraction) | VTA GABA tone Γ; value feature |
@@ -832,11 +832,11 @@ every input can be interpolated inside the step (§6.4 (12), §6.8):
 | `N` | catecholamines | VTA-m salience term |
 | `O` | plasma oxytocin (proxy for central release) | VTA drive |
 | `R` | prolactin (empirical closed form) | TIDA (A12) drive; opt-in mesolimbic hypothesis |
-| `Psi` (Ψ) | opioid tone (peak ≈ 0.83 for the 15.5-s default orgasm; 0.67–0.92 over 20 seeds, depending on the train length) | μ-opioid disinhibition through Γ |
+| `Psi` (Ψ) | opioid tone (peak ≈ 0.83 for the 15.5-s default climax; 0.67–0.92 over 20 seeds, depending on the train length) | μ-opioid disinhibition through Γ |
 | `I` | refractory inhibition (rises in step with the pulses, then decays) | S_eff, value feature, serotonin proxy Z, A13/A14 suppression |
-| `H` | post-orgasmic hypersensitivity | S_eff |
+| `H` | post-climax hypersensitivity | S_eff |
 | `Omega` (Ω) | generator envelope | A11, A12 (via Ω̃), A13 drive |
-| `train` {`times`, `amps`, `t`, `next`, `q`} | contraction train (`t` is the train-relative time, already exported) | reward kernel during the orgasm phase; intensity q sets the obtained reward |
+| `train` {`times`, `amps`, `t`, `next`, `q`} | contraction train (`t` is the train-relative time, already exported) | reward kernel during the pleasure phase; intensity q sets the obtained reward |
 | `khNow` | human seconds per screen second for the current frame (a number, set in `update()` before the step loop; `kh` itself is a `LogRamp`) | h_max switch (§6.8); rendering (§8.4) |
 | `tHuman` | absolute human time | interpolated time (§6.4 (12)); the 20-s TIDA oscillation in P_A12 |
 | `tIgnite` | human time at ONSET entry | t_ig, the value ramp (§6.4 (4)) |
@@ -856,7 +856,7 @@ should expose it (§6.7).
 | C̄_j | 10-s low-pass of C_j (tonic level) | nM | 9 |
 | θ1_j, θ2_j, θa_j | D1, D2 and terminal-autoreceptor occupancy | — | 27 |
 | K_j | κ-opioid (dynorphin) feedback | — | 3 |
-| V̂, ŵ, Φ_ig, t_ig | low-passed value; learned value of the orgasm reward; value and time at ignition | —, —, —, s | 4 |
+| V̂, ŵ, Φ_ig, t_ig | low-passed value; learned value of the climax reward; value and time at ignition | —, —, —, s | 4 |
 | Z | serotonergic satiety proxy | — | 1 |
 | Ω̃ | low-passed generator envelope for TIDA | — | 1 |
 
@@ -875,13 +875,13 @@ bounds are given.
 (1) Derived inputs (each input u is first interpolated inside the response step, see (12))
   S_eff = S̃ · (1 − I) · (1 − 0.9·H)
   Ψ̂    = clamp(Ψ / Ψ_pk)                       Ψ_pk = 0.9, a normaliser at the upper end: with the corrected
-                                                 response model (dΨ/dt = 0.025·Ω − Ψ/τ_Ψ) a default orgasm
+                                                 response model (dΨ/dt = 0.025·Ω − Ψ/τ_Ψ) a default climax
                                                  peaks at Ψ ≈ 0.83 (0.67–0.92 over 20 seeds), so Ψ̂ = 0.92
                                                  for the deterministic default. Ψ̂ reaches the clamp (1)
-                                                 for orgasm phases longer than ≈ 18 s and stays there
-                                                 over repeated orgasms, because Ψ accumulates with
+                                                 for pleasure phases longer than ≈ 18 s and stays there
+                                                 over repeated climaxes, because Ψ accumulates with
                                                  τ_Ψ = 15 min (multiple profile, stimulation held: Ψ ≈ 4.4
-                                                 after 10 orgasms, Ψ > 0.9 for 90 % of the time after the
+                                                 after 10 climaxes, Ψ > 0.9 for 90 % of the time after the
                                                  first)
   Ô     = min(O, 1.3)
   N'    = clamp(N − 0.1, 0, 1.2)
@@ -909,21 +909,21 @@ bounds are given.
     onset (ONSET, formerly "inevitability"):
       Φ = Φ_ramp = Φ_ig + (1 − Φ_ig) · min(1, t_ig / T_φ),   T_φ = max(T_pre, 1.5 s)
       (Φ_ig = Φ at ignition, t_ig = human time since ignition; the ramp may outlast a short ONSET)
-    orgasm:  Φ = min(Φ_ramp, 1 − 𝒢(t_tr))        (remaining expected reward of the train)
+    pleasure:  Φ = min(Φ_ramp, 1 − 𝒢(t_tr))      (remaining expected reward of the train)
     A cancelled ONSET (stimulation released, u_pre off) returns to PLATEAU and to the first formula,
     which gives a negative δ.
   Reward kernel of the train (t_tr = train time, α_k = a_k / Σa with Σa over all pulses of the train,
   minor tail pulses included, u_k = t_tr − t_k > 0):
-    g(t_tr) = Σ_k α_k · (u_k / τ_r²) · e^(−u_k/τ_r)                     (alpha kernel, unit area per orgasm)
+    g(t_tr) = Σ_k α_k · (u_k / τ_r²) · e^(−u_k/τ_r)                     (alpha kernel, unit area per climax)
     𝒢(t_tr) = Σ_k α_k · [1 − (1 + u_k/τ_r) · e^(−u_k/τ_r)]               (cumulative)
     At the contraction frequency (1.25 Hz) the kernel's gain is 1/(1 + (2π·1.25 Hz·τ_r)²) ≈ 0.016
     (−36 dB), so δ follows the reward rate of the whole train, not individual contractions.
   V = ŵ·Φ,   dV̂/dt = (V − V̂) / τ_V
-  r(t) = R_obt · g(t_tr) during the orgasm phase, 0 otherwise;   R_obt = r_0 + r_q·q
+  r(t) = R_obt · g(t_tr) during the pleasure phase, 0 otherwise;   R_obt = r_0 + r_q·q
   δ = r + dV̂/dt                    (dV̂/dt taken as the secant of the exact update, §6.8)
-  At the orgasm end t_e:  ŵ ← ŵ + α_w·(c_w·R_obt − ŵ);  V̂ is re-seated to V with δ = 0 (no derivative)
-  for the rest of the response step in which the orgasm ends and the next one (two response steps,
-  ≤ 0.1 s while the 0.05-s cap applies). c_w < 1 keeps learning incomplete, so later orgasms still
+  At the climax end t_e:  ŵ ← ŵ + α_w·(c_w·R_obt − ŵ);  V̂ is re-seated to V with δ = 0 (no derivative)
+  for the rest of the response step in which the climax ends and the next one (two response steps,
+  ≤ 0.1 s while the 0.05-s cap applies). c_w < 1 keeps learning incomplete, so later climaxes still
   produce a (smaller) error.
   Pulse-locked hypothesis (off by default; no evidence links dopamine to individual contractions):
     during the train δ = (R_obt − ŵ)·Σ_k α_k·e^(−u_k/τ_k)/τ_k, τ_k = 0.3 s, replaces δ entirely (no
@@ -952,7 +952,7 @@ bounds are given.
   and diverges for a sustained ν ≥ 18 Hz (§3.2). This is a model choice [model].
   The paper's long-term depression (τ₃ ≥ 10 min) is omitted: no k₃ is reported, and its effect over a
   5–9 min build is unknown. An optional term d lnL_i/dt = ν_i·ln k_L − lnL_i / τ_L (τ_L ≈ 10 min) can
-  be added without other changes, but any k_L is a model choice; habituation across orgasms is
+  be added without other changes, but any k_L is a model choice; habituation across climaxes is
   carried by ŵ instead.
 
 (7) Extracellular dopamine, region j
@@ -1095,7 +1095,7 @@ closed loop, "sustained" default), with 20-seed ranges where the level noise mat
   activation of the mesodiencephalic junction at ejaculation reported in one study of men (Holstege
   et al. 2003; largely not confirmed by its re-analysis, Georgiadis et al. 2007), which is blood
   flow, not dopamine.
-- **Orgasm.** The reward is delivered as a smooth alpha-kernel envelope over the train (τ_r = 1 s).
+- **Pleasure.** The reward is delivered as a smooth alpha-kernel envelope over the train (τ_r = 1 s).
   δ = r + dV̂/dt reduces to (R_obt − ŵ)·g(t) once the anticipatory derivative has decayed, so the
   size of the consummatory shoulder is set by surprise. With the defaults (R_obt ≈ 1.0, ŵ = 0.5)
   the shoulder holds NAcc core at ≈ 34–40 nM from train time 0.5 to 4 s (peak 39.8 nM at 2 s, mean
@@ -1104,7 +1104,7 @@ closed loop, "sustained" default), with 20-seed ranges where the level noise mat
   ≤ 2.9 nM (peak-to-peak of the linearly detrended NAcc core within one contraction interval, about
   8 % of the shoulder); no evidence links dopamine to individual contractions, and the default never
   follows them.
-- **After the train.** V̂ is re-seated, so the drop of value at the orgasm end does not create an
+- **After the train.** V̂ is re-seated, so the drop of value at the climax end does not create an
   artificial dip. Recruitment falls as A collapses, Z rises and I suppresses A13/A14, while μ-opioid
   disinhibition rises. With the default "sustained" setting NAcc stays above rest: 1.25× at +1 min,
   1.11× at +5 min, 1.07× at +10 min, 1.04× at +20 min, within 1 % of rest by ~40 min. With "dip" it
@@ -1116,11 +1116,11 @@ closed loop, "sustained" default), with 20-seed ranges where the level noise mat
   plateau, VTA-l falls from 6.9 to 3.4 Hz and NAcc core to 0.72× rest 0.4 s after the cue, and it
   stays below 0.8× rest for ~0.8 s. A distraction then lowers tonic drive for ~20 s through Γ (X
   decays with τ 20 s).
-- **Learning and habituation.** After each orgasm ŵ moves toward 0.8·R_obt. With stimulation held
-  (multiple profile, 2,000 s from stimulation start; 10 orgasms deterministic, 12–17 over seeds
-  1–5), ŵ rises from 0.50 (0.59 after the first orgasm) to 0.78–0.81. The consummatory shoulder
+- **Learning and habituation.** After each climax ŵ moves toward 0.8·R_obt. With stimulation held
+  (multiple profile, 2,000 s from stimulation start; 10 climaxes deterministic, 12–17 over seeds
+  1–5), ŵ rises from 0.50 (0.59 after the first climax) to 0.78–0.81. The consummatory shoulder
   (mean NAcc core over train time 1–4 s) rises above the pre-ignition level C̄ by ≈ 16–17 nM at the
-  first orgasm and by ≈ 6–9.5 nM at the last (−40 to −60 %), while the absolute shoulder falls only
+  first climax and by ≈ 6–9.5 nM at the last (−40 to −60 %), while the absolute shoulder falls only
   5–16 % (38–40 → 33–37 nM), because NAcc stays at 1.5–1.8× rest between peaks (deterministic;
   1.0–2.6× with the level noise). The anticipatory onset peak rises from 52–53 to 55–57 nM: the
   prediction error moves from the reward to its predictor, as in TD learning. The overall climax
@@ -1146,7 +1146,7 @@ and 0.51 (16 of 30 entries). Result: k_B = 1.60 (R² 0.92,
 
 - **One dopamine signal.** The displayed accumbens dopamine and the drive in the arousal term
   (1 + γ·D) cannot contradict each other. The hypothesis switch now also changes the arousal
-  feedback after orgasm (D at +5 min ≈ 0.40 with "sustained", 0.34–0.44 over 20 seeds; ≈ 0.17 with
+  feedback after climax (D at +5 min ≈ 0.40 with "sustained", 0.34–0.44 over 20 seeds; ≈ 0.17 with
   "dip", 0.12–0.19).
 - **Prolactin acts in one place.** D no longer contains a satiety gate, so prolactin does not
   suppress D (the old Q = max(I, R) gate is removed with D*); its only default action on dopamine is
@@ -1183,26 +1183,26 @@ result in §6.9 and §9.6 assumes these changes, all from `RESPONSE.md`
 | Autonomic arousal | Ah = max(Aeff, 0.92·Ω) in σ* and vitals h; A^1.5 in M | â = min(1, max(A/θ, Ω)) in σ*, M (â^1.5), F and h |
 | Satiety gate of D | Q = max(I, R), which keeps D suppressed for ~95 min whatever T_ref | removed (galaxy: Q = I; here D comes from the dopamine layer) |
 | Onset phase | `inevitability`, 2.5 s for every profile, irreversible | `onset`: T_pre 0–3 s (default 1.5 s), interruptible (ONSET → PLATEAU when S̃ < 0.5); with the emission setting (u_pre on, T_pre ≈ 2.5 s), irreversible; 2.5 s on screen, so k_h = T_pre/2.5 s |
-| Ω during ONSET | phaseTh / 2.5 s | phaseTh / T_pre; after a cancel Ω decays with τ = 2 s; with T_pre = 0 no human time passes in ONSET, so Ω (like all physiology) is held and set to 1 at ORGASM entry (galaxy: "physiology paused when T_pre = 0") |
+| Ω during ONSET | phaseTh / 2.5 s | phaseTh / T_pre; after a cancel Ω decays with τ = 2 s; with T_pre = 0 no human time passes in ONSET, so Ω (like all physiology) is held and set to 1 at PLEASURE entry (galaxy: "physiology paused when T_pre = 0") |
 | Arousal after the train | A_res = 0.35 + 0.4·(1 − I₀) | A_res = 0.35 + 0.45·(1 − I₀) |
-| Refractory variable I | steps from 0 to I₀ at the orgasm end | rises in step with the pulses (I ← I + (I_tgt − I_start)·a_k/Σa) and reaches I_tgt at t_e |
+| Refractory variable I | steps from 0 to I₀ at the climax end | rises in step with the pulses (I ← I + (I_tgt − I_start)·a_k/Σa) and reaches I_tgt at t_e |
 | Oxytocin | 1e-3·A secretion; 0.035·Ω; + 0.03·a per pulse | 5e-4·A secretion; 0.03·Ω; no per-contraction bolus |
-| Opioid tone Ψ | 0.05·Ω (peak ≈ 1.5) | 0.025·Ω (peak ≈ 0.83 for a 15.5-s orgasm; 0.67–0.92 over seeds) |
+| Opioid tone Ψ | 0.05·Ω (peak ≈ 1.5) | 0.025·Ω (peak ≈ 0.83 for a 15.5-s climax; 0.67–0.92 over seeds) |
 | Vasopressin fall | τ 600 s | τ 20 min |
-| Prolactin R | no c_ctx; decline τ 25 min; R = min(1.5, Σ_k R_k) over the last four orgasm ends (`_Rat`) | c_ctx = 0.3 + 0.7·I₀; decline τ 40 min (t½ ≈ 28 min); keep R = min(1.5, Σ_k R_k) (this document: the galaxy sum has no ceiling, see point (e) below), summed over all orgasm ends of the session |
+| Prolactin R | no c_ctx; decline τ 25 min; R = min(1.5, Σ_k R_k) over the last four climax ends (`_Rat`) | c_ctx = 0.3 + 0.7·I₀; decline τ 40 min (t½ ≈ 28 min); keep R = min(1.5, Σ_k R_k) (this document: the galaxy sum has no ceiling, see point (e) below), summed over all climax ends of the session |
 | Flush | smoothstep(0.6, 0.95, Aeff) | smoothstep(0.7, 1.0, â) |
 | Vitals | RR 14 + 22·h; DBP 75 + 0.45·ΔSBP·h; upper-range HR_pk 175 | ΔRR 13 (upper range 26); ΔDBP 8 (upper range 50); upper-range HR_pk 180 |
 | Phase transitions | EXCITEMENT → PLATEAU and RES_EARLY → PLATEAU test A ≥ 0.75; PLATEAU → EXCITEMENT at A < 0.6; EXCITEMENT → BASELINE after `phaseTh > 20`; no-climax exit at A < 0.1 plus 6 screen s; PLATEAU → NO_CLIMAX counts S < 0.05; no NO_CLIMAX → EXCITEMENT or RECOVERY → EXCITEMENT, so with T_ref > 30 min a stimulated user stays in RECOVERY until R < 0.2 | RESPONSE.md §7.6 table verbatim: A_obs ≥ 0.75; A_obs < 0.7 with S̃ > 0.05; A < 0.03 and S̃ < 0.02 held for 20 s; S̃ < 0.05 for ≥ 60 s and A < 0.6; NO_CLIMAX → BASELINE at G < 0.1; NO_CLIMAX → EXCITEMENT on S_eff > 0.05; RECOVERY → EXCITEMENT on S_eff > 0.05 and I < 0.08 |
 | No-climax clock | k_h = 60 | max(60, remaining/30 s), remaining = time until G < 0.1, computed once at phase entry (as the recovery clock, §9.3) |
-| Clock ramps (this document; the RESPONSE.md §9.2 ramps are for the astro clock) | log ramp over 1 s, instant into ONSET; not specified for T_pre = 0; the human time of a frame is computed once at the frame's k_h, so after a mid-frame ignition the rest of that frame runs ONSET at k_h = 10 | the same: at every phase change except an instant switch into ONSET, log₁₀ k_h moves linearly from its current value to the target over 1 s of screen time (so k_h changes exponentially; `LogRamp`; a first-order approach with τ = 1 s in log space would add ≈ 1 s of screen time to each ramped phase and shift §9.6). On a transition into ONSET, stop the frame's human integration at the transition and spend the remaining screen time at the new k_h (otherwise, at 10 fps, up to 0.5 human s of the 1.5-s ONSET runs in the ignition frame and ONSET lasts 1.70–2.50 s on screen instead of 2.5 s; at 30 and 60 fps one step per frame gives 2.50 s). With T_pre = 0: k_h = 0 during ONSET (no log ramp into or out of it, since log₁₀ 0 is undefined); the clock switches instantly from 0 to 1 at ONSET → ORGASM, with normal ramps after that; ONSET ends after 2.5 s of screen time; zero-length response steps call no `onStep`, and the dopamine layer runs no substep when Δ = 0 (the frame-mean C_j then keeps its previous value, §6.4 (10)) |
+| Clock ramps (this document; the RESPONSE.md §9.2 ramps are for the astro clock) | log ramp over 1 s, instant into ONSET; not specified for T_pre = 0; the human time of a frame is computed once at the frame's k_h, so after a mid-frame ignition the rest of that frame runs ONSET at k_h = 10 | the same: at every phase change except an instant switch into ONSET, log₁₀ k_h moves linearly from its current value to the target over 1 s of screen time (so k_h changes exponentially; `LogRamp`; a first-order approach with τ = 1 s in log space would add ≈ 1 s of screen time to each ramped phase and shift §9.6). On a transition into ONSET, stop the frame's human integration at the transition and spend the remaining screen time at the new k_h (otherwise, at 10 fps, up to 0.5 human s of the 1.5-s ONSET runs in the ignition frame and ONSET lasts 1.70–2.50 s on screen instead of 2.5 s; at 30 and 60 fps one step per frame gives 2.50 s). With T_pre = 0: k_h = 0 during ONSET (no log ramp into or out of it, since log₁₀ 0 is undefined); the clock switches instantly from 0 to 1 at ONSET → PLEASURE, with normal ramps after that; ONSET ends after 2.5 s of screen time; zero-length response steps call no `onStep`, and the dopamine layer runs no substep when Δ = 0 (the frame-mean C_j then keeps its previous value, §6.4 (10)) |
 | Contraction train | tail of 0–2 minor pulses, intervals 3 s ± 25 %; Δ₀ = 0.8 s and the M&J pattern fixed | RESPONSE.md §7.5: 0–3 minor pulses, amplitude 0.10–0.20, intervals 2–4 s (this port draws each uniformly in 2–4 s); Δ₀ (0.6–0.9 s) and the EMG-like pattern as parameters; t_e = 2 s after the last pulse |
-| Ω during the tail (this document's reading of RESPONSE.md §7.4) | Ω = 1 for the whole orgasm phase | the same: Ω = 1 from the first pulse until t_e, then decays with τ = 20 s (see the galaxy notes below) |
-| Plateau-without-climax profile | gate active | orgasm gate disabled (RESPONSE.md §7.9) |
-| Extended profile (RESPONSE.md §7.9) | q = 1, interval growth 1.04, tail of 0–3 pulses; no amplitude envelope | galaxy: "longer tail, so the orgasm phase may exceed 40 s; q-envelope with 2–3 maxima". Neither is in the code: with q = 1 (15 pulses, a 12.8-s regular train), growth 1.04 and three 3-s tail pulses the orgasm phase lasts 24 s (§6.9 profile table), and even five 4-s tail pulses give only ≈ 35 s. This port records both as omitted; reaching > 40 s would need about seven or more 4-s tail pulses or a defined envelope (for example a_k × (1 + 0.3·sin(2π·k/5))), either of which needs a re-run of the extended row of §6.9 |
+| Ω during the tail (this document's reading of RESPONSE.md §7.4) | Ω = 1 for the whole pleasure phase | the same: Ω = 1 from the first pulse until t_e, then decays with τ = 20 s (see the galaxy notes below) |
+| Plateau-without-climax profile | gate active | climax gate disabled (RESPONSE.md §7.9) |
+| Extended profile (RESPONSE.md §7.9) | q = 1, interval growth 1.04, tail of 0–3 pulses; no amplitude envelope | galaxy: "longer tail, so the [pleasure] phase may exceed 40 s; q-envelope with 2–3 maxima". Neither is in the code: with q = 1 (15 pulses, a 12.8-s regular train), growth 1.04 and three 3-s tail pulses the pleasure phase lasts 24 s (§6.9 profile table), and even five 4-s tail pulses give only ≈ 35 s. This port records both as omitted; reaching > 40 s would need about seven or more 4-s tail pulses or a defined envelope (for example a_k × (1 + 0.3·sin(2π·k/5))), either of which needs a re-run of the extended row of §6.9 |
 | Onset spasm (RESPONSE.md §7.5) | absent | optional, off by default (when on, it fills the ONSET window and sets T_pre to its duration, ≤ 3 s) |
-| Integration step (this document, §6.8) | ≤ 0.5 s | ≤ 0.5 s, but ≤ 0.05 s while S and S̃ differ by more than 0.02 and during ONSET and ORGASM |
+| Integration step (this document, §6.8) | ≤ 0.5 s | ≤ 0.5 s, but ≤ 0.05 s while S and S̃ differ by more than 0.02 and during ONSET and PLEASURE |
 | Deterministic reference (this document, §6.9, §9.7) | η, q ± 15 % and the tail drawn from `Math.random` directly | constructor options `{ rng = Math.random, deterministic = false }`; `deterministic` sets η = 0, q = p.q exactly and the tail to two pulses at amplitude 0.15, the first 3 s after the last regular pulse and the second 3 s later (three such pulses, each 3 s apart, for the extended profile) |
-| Demo script and initial state (this document; needed to reproduce the demo-mode results of §6.9 and §9.6) | `_demoStimulus`: in BASELINE S = 1 once the demo time exceeds 3 s of screen time; S = 1 in EXCITEMENT, PLATEAU, the onset phase and ORGASM, 0 in the resolution and recovery phases (multiple profile: S = 1 in RESOLUTION_EARLY while demoPeaks < 2); plateau-without-climax profile: S = 0 once the demo time exceeds 75 s (12 human min after stimulation starts); demo time counts screen seconds and restarts at BASELINE re-entry; S is evaluated once per frame, at its start. Rapid profile: both post-orgasm G time constants (60 s and 10 min) × 0.5 (`gDecayScale`). After the orgasm, while S_eff > 0.05, G ← max(G after the two-stage decay, that value relaxed toward ν with τ_G) (galaxy: "effective new stimulation can raise G again"). Initial state: σ = 0.1, N = 0.1, D = 0.2, all other states 0 | the same, except the multiple-profile row of §9.8 (stimulation released when the second ORGASM phase begins) |
+| Demo script and initial state (this document; needed to reproduce the demo-mode results of §6.9 and §9.6) | `_demoStimulus`: in BASELINE S = 1 once the demo time exceeds 3 s of screen time; S = 1 in EXCITEMENT, PLATEAU, the onset phase and PLEASURE, 0 in the resolution and recovery phases (multiple profile: S = 1 in RESOLUTION_EARLY while demoPeaks < 2); plateau-without-climax profile: S = 0 once the demo time exceeds 75 s (12 human min after stimulation starts); demo time counts screen seconds and restarts at BASELINE re-entry; S is evaluated once per frame, at its start. Rapid profile: both post-climax G time constants (60 s and 10 min) × 0.5 (`gDecayScale`). After the climax, while S_eff > 0.05, G ← max(G after the two-stage decay, that value relaxed toward ν with τ_G) (galaxy: "effective new stimulation can raise G again"). Initial state: σ = 0.1, N = 0.1, D = 0.2, all other states 0 | the same, except the multiple-profile row of §9.8 (stimulation released when the second PLEASURE phase begins) |
 
 **Galaxy text points this port settles** (the galaxy document should be corrected to match):
 (a) RESPONSE.md §7.4 says both that "the contraction train runs at Ω = 1" and that "after the last
@@ -1211,14 +1211,14 @@ instead lowers the Ψ peak from 0.83 to 0.78 and moves the "dip" minimum from 0.
 (b) With T_pre = 0, k_h = 0 and a human-time "T_pre elapsed" transition would never run; ONSET must
 end on screen time (row above). (c) The galaxy distraction control does not state its size; this
 port uses X ← min(1, X + 0.6) per press, as the code does. (d) Galaxy §7.4's opioid "peak ≈ 0.8–0.9
-for a default orgasm" holds for a 15-s orgasm (0.83); trains of 8–19 s give 0.67–0.92. (e) Ψ and R
-exceed their declared ranges (RESPONSE.md §7.3: Ψ 0–1, R 0–~1.5) with repeated orgasms, because both
-accumulate: with stimulation held in the multiple profile, Ψ reaches ≈ 4.4 after 10 orgasms, the
+for a default [climax]" holds for a 15-s climax (0.83); trains of 8–19 s give 0.67–0.92. (e) Ψ and R
+exceed their declared ranges (RESPONSE.md §7.3: Ψ 0–1, R 0–~1.5) with repeated climaxes, because both
+accumulate: with stimulation held in the multiple profile, Ψ reaches ≈ 4.4 after 10 climaxes, the
 uncapped R sum 2.6 and O 2.7. Ô and Ψ̂ are capped in the dopamine layer, and R is capped at 1.5 (row
 above); the galaxy text should state the caps. (f) Galaxy §5.3/§6: Fiorino et al. 1997 used 15-min
 samples and cannot resolve a single ejaculation; NAcc dopamine falls after each ejaculation from
 its copulation level (Lorrain et al. 1999, 3-min samples); microdialysis bins are 3–15 min, not
-5–10 min. The RESPONSE.md §5.3 post-orgasm row ("stays raised after a single ejaculation … declines
+5–10 min. The RESPONSE.md §5.3 post-climax row ("stays raised after a single ejaculation … declines
 only with satiety") should read: NAcc dopamine falls from its copulation level after each
 ejaculation (rat, 3-min samples; Lorrain et al. 1999) but stays above baseline in 15-min samples
 across repeated ejaculations until satiety (Fiorino, Coury & Phillips 1997); a single
@@ -1261,7 +1261,7 @@ belongs in the ρ (spontaneous desire) term of the response model, not in the do
 - **Frame-rate independence.** Response inputs held constant over a response step (up to 0.5 s of
   human time) make δ a staircase and the phasic peaks depend on the frame rate. Two rules remove
   this: (a) inputs are interpolated linearly inside each response step (§6.4 (12)); (b) the response
-  step is capped at 0.05 s while S and S̃ differ by more than 0.02 and during ONSET and ORGASM.
+  step is capped at 0.05 s while S and S̃ differ by more than 0.02 and during ONSET and PLEASURE.
   Simulated in demo mode (frame dt clamped at 0.1 s as in `main.js`), the onset NAcc core peak,
   taken as the maximum over all dopamine substeps, is 44.7 / 40.9 / 38.8 / 38.3 nM at 10 / 30 /
   60 / 240 fps with neither rule (VTA-l 15.5 → 10.9 Hz), 38.2–38.9 nM with interpolation alone, and
@@ -1299,7 +1299,7 @@ belongs in the ρ (spontaneous desire) term of the response model, not in the do
 
 Reference simulation: the equations above, closed loop (k_B = 1.6), coupled to a port of the
 corrected galaxy response model with every row of the §6.7 table (single profile, T_pre = 1.5 s,
-interruptible; Ω = 1 until t_e); "sustained" default; S = 1 from 60 s until the orgasm end, then 0;
+interruptible; Ω = 1 until t_e); "sustained" default; S = 1 from 60 s until the climax end, then 0;
 Δ = 0.05 s; dopamine substeps 0.017 s (n = 3 per step, h_max 0.02 s); unless stated. The reference
 is **deterministic** so that it can be reproduced from the text: level noise η = 0, q = 0.5
 (9 regular pulses at train times 0, 0.80, 1.60, 2.40, 3.26, 4.20, 5.21, 6.29 and 7.47 s) and two
@@ -1321,31 +1321,31 @@ are unknown.
 | 5 | Onset transient (PFC, amygdala) | smaller, later, longer (sparse DAT) | +0.9 nM at 1.4 s; +2.2 nM at 1.5 s |
 | 6 | Tonic rise during stimulation | +40–100 % in samples of several minutes; ~170 % by voltammetry; dorsal striatum smaller (Damsma et al. 1992; Mas et al. 1990; male rats) | NAcc core +29 / +35 / +42 / +45 / +46 % at 1 / 2 / 4 / 6 / 7 min; plateau mean core 1.46×, shell 1.41×, dorsal striatum 1.33×, PFC 1.41× (core 1.45–1.47× over 20 seeds) |
 | 7 | MPOA rise | present before and during copulation (Hull et al. 1995, male rats; magnitude not verified) | +43 % (2 min), +54 % (4 min), +61 % (7 min); plateau 1.61× |
-| 8 | Peak population rates | 12–20 Hz (population mean), never at the ceiling with defaults; SNc below the VTA | VTA-l 17.4, VTA-m 13.7, SNc 9.1 Hz (soft ceiling 20 Hz). T_pre ≤ 0.5 s: VTA-l 19.1–19.5 Hz; held repeated orgasms or the pulse-locked hypothesis: up to 19.9 Hz (SNc ≤ 14.0 Hz) |
+| 8 | Peak population rates | 12–20 Hz (population mean), never at the ceiling with defaults; SNc below the VTA | VTA-l 17.4, VTA-m 13.7, SNc 9.1 Hz (soft ceiling 20 Hz). T_pre ≤ 0.5 s: VTA-l 19.1–19.5 Hz; held repeated climaxes or the pulse-locked hypothesis: up to 19.9 Hz (SNc ≤ 14.0 Hz) |
 | 9 | Climax | no data in any species; peaks set by the equations, not by a ceiling | core 53.3 nM (3.55×) 0.7 s after ignition (52.2–53.0 nM over 20 seeds); shell 46.8; dorsal striatum 45.4 (2.27×); PFC 4.6; amygdala 11.1; train shoulder ≈ 34–40 nM from train time 0.5 to 4 s (peak 39.8 nM at 2 s, mean 37.4 nM over train time 1–4 s), ≈ 24 nM at the end of the regular train, ≈ 19–20 nM by 10 s; ripple at the contraction rhythm ≤ 2.9 nM (peak-to-peak of the linearly detrended NAcc core within one contraction interval). T_pre 2.5 s (emission setting): core 44.8 nM. Pulse-locked hypothesis: dorsal striatum 55 nM, core swinging 17–51 nM over the regular train, ripple 16–24 nM per contraction interval; lantern E (§8.1 mapping, τ_vis 0.3 s) would swing 0.10 (core) and 0.12 (dorsal striatum) within a contraction interval, against 0.021 / 0.016 by default, hence the τ_vis ≥ 2 s rule of §6.10 (0.016 / 0.017) |
-| 10 | Return after orgasm (per hypothesis) | unresolved: NAcc falls from its copulation level after ejaculation (Lorrain et al. 1999) and, in 15-min samples, stays above baseline across repeated ejaculations until satiety (Fiorino et al. 1997); a dip below rest is inferred (Lorrain et al. 1997, 1999); male rats; no human data | "sustained": 1.28× (+0.5 min), 1.25× (+1), 1.18× (+2), 1.11× (+5), 1.07× (+10), 1.04× (+20), 1.02× (+30); 10-min bins 1.13 / 1.05 / 1.03; never below rest (20 seeds: +10 min 1.08, 1.05–1.09). "dip": 1.10× (+0.5), 1.04× (+1), 0.98× (+2), 0.96× (+5), 1.00× (+10), 1.02× (+20); minimum 0.955× at +3.5 min (20 seeds: median 0.95, 0.92–0.96, at +2.7–4.1 min) |
-| 11 | MPOA after orgasm | — (no data) | 0.81–0.83× at +0.5–2 min; 0.88× at +5 min; 1.0× by ~20 min |
+| 10 | Return after climax (per hypothesis) | unresolved: NAcc falls from its copulation level after ejaculation (Lorrain et al. 1999) and, in 15-min samples, stays above baseline across repeated ejaculations until satiety (Fiorino et al. 1997); a dip below rest is inferred (Lorrain et al. 1997, 1999); male rats; no human data | "sustained": 1.28× (+0.5 min), 1.25× (+1), 1.18× (+2), 1.11× (+5), 1.07× (+10), 1.04× (+20), 1.02× (+30); 10-min bins 1.13 / 1.05 / 1.03; never below rest (20 seeds: +10 min 1.08, 1.05–1.09). "dip": 1.10× (+0.5), 1.04× (+1), 0.98× (+2), 0.96× (+5), 1.00× (+10), 1.02× (+20); minimum 0.955× at +3.5 min (20 seeds: median 0.95, 0.92–0.96, at +2.7–4.1 min) |
+| 11 | MPOA after climax | — (no data) | 0.81–0.83× at +0.5–2 min; 0.88× at +5 min; 1.0× by ~20 min |
 | 12 | Median eminence (TIDA) | consequence of R: brief dip (withdrawal hypothesis), then short-loop rebound (rodent) | 0.42× at +17 s after t_e (0.42–0.45 at +9–25 s over 20 seeds); 1.43–1.51× at 20–30 min (with the R plateau); 1.21× at 60 min; lactotroph D2 0.46 (trough) → 0.75 (20–30 min) against 0.67 at rest |
 | 13 | Spinal (A11; lumbosacral proxy) | — (rodent) | ×2.4 at the end of the train (2.3–2.4 over 20 seeds); baseline (< 1.02×) by ~20 min |
 | 14 | Distraction pause (negative RPE); X ← min(1, X + 0.6) once, 30 s after plateau entry | partial, short (Bayer & Glimcher 2005, Mk) | VTA-l 6.9 → 3.4 Hz; core 21.8 → 10.9 nM (0.72× rest) 0.4 s after the cue, below 0.8× for 0.8 s; D2 0.69 → 0.63; A 0.78 → 0.66 over 20 s; D 0.85 → 0.60 (open loop 0.87 → 0.84); next θ 5.1 min after the cue (open loop 4.7) |
 | 15 | Stimulation withdrawn 30 s into plateau (negative RPE) | bounded and brief | core 0.74× rest at +0.4 s, below 0.8× for ~1 s; 1.22× at +30 s, 1.14× at +2 min, 1.05× at +5 min |
-| 16 | Repeated orgasms, stimulation held (multiple profile, 2,000 s from stimulation start) | smaller consummatory error after learning; no runaway | 10 orgasms deterministic (12–17 over seeds 1–5); ŵ 0.50 → 0.79 (0.78–0.81); shoulder (mean core, train time 1–4 s) above the pre-ignition C̄ 16.5 → 8.9 nM (−46 %; −40 to −60 % over seeds), absolute shoulder 38.5 → 35.2 nM (−5 to −16 % over seeds); onset peak 53 → 55–57 nM; NAcc between peaks (t_e + 5 s to the next ignition) 1.52–1.79× (0.96–2.56× over seeds) |
-| 17 | Prolactin → mesolimbic opt-in (z_R = 0.2) | — (speculative) | NAcc 1.06 / 0.94 / 0.91 / 0.90 / 0.92 in 10-min bins after the orgasm; minimum 0.90× at +30 min |
+| 16 | Repeated climaxes, stimulation held (multiple profile, 2,000 s from stimulation start) | smaller consummatory error after learning; no runaway | 10 climaxes deterministic (12–17 over seeds 1–5); ŵ 0.50 → 0.79 (0.78–0.81); shoulder (mean core, train time 1–4 s) above the pre-ignition C̄ 16.5 → 8.9 nM (−46 %; −40 to −60 % over seeds), absolute shoulder 38.5 → 35.2 nM (−5 to −16 % over seeds); onset peak 53 → 55–57 nM; NAcc between peaks (t_e + 5 s to the next ignition) 1.52–1.79× (0.96–2.56× over seeds) |
+| 17 | Prolactin → mesolimbic opt-in (z_R = 0.2) | — (speculative) | NAcc 1.06 / 0.94 / 0.91 / 0.90 / 0.92 in 10-min bins after the climax; minimum 0.90× at +30 min |
 | 18 | κ-opioid brake | 5–10 % in plateau (hypothesis) | F_K = 0.943 in plateau (5.7 %), 6.8 % at most |
 | 19 | Bounds | positive, finite, no runaway | no NaN or negative value; C/C₀ in [0.42, 3.82] over the default, "dip", pulse-locked, distraction, withdrawal and held-stimulation runs (up to 4.0× with T_pre ≤ 0.5 s); max D2 0.83, max D1 0.054; returns to rest |
-| 20 | Response timeline with the closed loop | RESPONSE.md §7.4: θ median 7.4 min, deterministic 8.1 min; rebuild ≈ 8.8 min after T_ref; R < 0.2 at ≈ 95 min | θ median 7.37 min (10–90 %: 6.63–8.13; 300 seeds; deterministic 8.12); open loop with the same seeds ≈ 7.4 (6.70–8.19; deterministic 8.12; ten 300-seed batches: 10 % points 6.65–6.86, 90 % points 8.07–8.26); stimulation resumed at T_ref = 15 min: next θ 8.0 min later ("sustained") or 8.4 min ("dip"), against 8.8 min open loop; T_ref = 10 s with stimulation held: 7.6 / 7.8 min after t_e (open loop 8.8); baseline re-entered 94.4 min after the orgasm end; R(60 min) = 0.47 |
+| 20 | Response timeline with the closed loop | RESPONSE.md §7.4: θ median 7.4 min, deterministic 8.1 min; rebuild ≈ 8.8 min after T_ref; R < 0.2 at ≈ 95 min | θ median 7.37 min (10–90 %: 6.63–8.13; 300 seeds; deterministic 8.12); open loop with the same seeds ≈ 7.4 (6.70–8.19; deterministic 8.12; ten 300-seed batches: 10 % points 6.65–6.86, 90 % points 8.07–8.26); stimulation resumed at T_ref = 15 min: next θ 8.0 min later ("sustained") or 8.4 min ("dip"), against 8.8 min open loop; T_ref = 10 s with stimulation held: 7.6 / 7.8 min after t_e (open loop 8.8); baseline re-entered 94.4 min after the climax end; R(60 min) = 0.47 |
 | 21 | Frame-rate independence | onset peak identical at 10–240 fps | 38.30 nM at 10, 30, 60 and 240 fps (maximum over dopamine substeps, with interpolation and step cap) |
 
 **Expected ranges by profile and hypothesis** (demo mode, 60 fps, deterministic as above, 1-s clock
-ramps; NAcc core relative to rest; "late res." = mean from 5 to 30 min after the (last) orgasm end;
+ramps; NAcc core relative to rest; "late res." = mean from 5 to 30 min after the (last) climax end;
 the multiple profile runs the corrected demo script of §9.8, which releases stimulation when the
-second ORGASM phase begins; the extended profile uses q = 1, interval growth 1.04 and three tail
-pulses, an orgasm phase of 24 s):
+second PLEASURE phase begins; the extended profile uses q = 1, interval growth 1.04 and three tail
+pulses, a pleasure phase of 24 s):
 
 | Profile | First θ after stimulation start | Climax core peak | VTA-l / SNc max | Lowest NAcc after the climax or withdrawal: "sustained" / "dip" | Late res.: "sustained" / "dip" | Screen cycle |
 |---|---|---|---|---|---|---|
 | Single peak (default) | 8.1 min | 53.3 nM | 17.4 / 9.1 Hz | 1.00 / 0.955 (at +3.5 min) | 1.05 / 1.01 | 131 s |
-| Multiple peaks | 8.1 min; second peak 33.4 s of screen time later (2.7 human min); with stimulation held, a peak every ≈ 33 s (≈ 2.7 human min) | 53.3 nM first, 57.3 nM second ("dip" 57.1) | 19.5 / 9.6 Hz | between the peaks 1.52 / 1.47; after the second peak 1.00 / 1.00 (with I₀ = 0.05, I decays with τ_I = 20 s, so Z stays below 0.02 and there is no dip) | 1.13 / 1.08 | ≈ 165 s (two peaks; the demo releases stimulation at the second orgasm, §9.8) |
+| Multiple peaks | 8.1 min; second peak 33.4 s of screen time later (2.7 human min); with stimulation held, a peak every ≈ 33 s (≈ 2.7 human min) | 53.3 nM first, 57.3 nM second ("dip" 57.1) | 19.5 / 9.6 Hz | between the peaks 1.52 / 1.47; after the second peak 1.00 / 1.00 (with I₀ = 0.05, I decays with τ_I = 20 s, so Z stays below 0.02 and there is no dip) | 1.13 / 1.08 | ≈ 165 s (two peaks; the demo releases stimulation at the second climax, §9.8) |
 | Rapid rise | 2.45 min | 54.8 nM | 17.4 / 8.9 Hz | 1.00 / 0.965 (at +3.7 min) | 1.05 / 1.01 | 97 s |
 | Plateau without climax | no climax | — | 10.7 / 5.8 Hz | 0.73 / 0.73 (negative RPE at withdrawal, 1.3 s below 0.8×) | — | 112 s (no-climax clock max(60, remaining/30 s)) |
 | Extended | 8.1 min | 53.3 nM | 17.4 / 9.1 Hz | 1.00 / 0.99 (at +3.0 min) | 1.07 / 1.02 | 140 s |
@@ -1364,7 +1364,7 @@ maximum over all dopamine substeps, equal within ±0.5 nM at 10, 30, 60 and 240 
 ### 6.10. Hypothesis switches
 
 Exposed in a collapsed "Hypotheses" dropdown of the HUD with one control per row (§9.5). One rule
-covers every hypothesis channel (climax dopamine, post-orgasm course, TIDA withdrawal, A11,
+covers every hypothesis channel (climax dopamine, post-climax course, TIDA withdrawal, A11,
 prolactin → mesolimbic, κ feedback, session satiety; §9.5, §10 rule 9): its HUD badge is always
 shown; only when a switch is set away from its default are the visual elements it alone produces
 (for example the pulse-locked spark modulation) drawn at ≤ 70 % opacity with a dashed legend entry.
@@ -1372,12 +1372,12 @@ Default-on channels (the A11 beam, the TIDA withdrawal dip, κ feedback) are dra
 
 | Switch | Default | Alternative | Evidence |
 |---|---|---|---|
-| Climax dopamine | smooth onset ramp + consummatory envelope (alpha kernel, τ_r = 1 s) | pulse-locked bursts (τ_k = 0.3 s), drawn only on small points (somata embers, release sparks), never on lantern glows, ≤ ±15 % luminance. The switch replaces δ in the model, so the shared C_j follows the contractions (core 17–51 nM, §6.9 row 9); while it is on, lantern E and spread therefore use τ_vis ≥ 2 s during ORGASM, which brings the per-contraction swing of E from 0.10–0.12 back to the default level (0.016–0.017, against 0.021 / 0.016 for NAcc core / dorsal striatum in the default mode; tested at ≤ 0.025, §9.7); somata and release sparks read the unfiltered ν and C, capped at ±15 % luminance, and the HUD shows the unfiltered C | no data for either; nothing links dopamine to individual contractions |
+| Climax dopamine | smooth onset ramp + consummatory envelope (alpha kernel, τ_r = 1 s) | pulse-locked bursts (τ_k = 0.3 s), drawn only on small points (somata embers, release sparks), never on lantern glows, ≤ ±15 % luminance. The switch replaces δ in the model, so the shared C_j follows the contractions (core 17–51 nM, §6.9 row 9); while it is on, lantern E and spread therefore use τ_vis ≥ 2 s during PLEASURE, which brings the per-contraction swing of E from 0.10–0.12 back to the default level (0.016–0.017, against 0.021 / 0.016 for NAcc core / dorsal striatum in the default mode; tested at ≤ 0.025, §9.7); somata and release sparks read the unfiltered ν and C, capped at ±15 % luminance, and the HUD shows the unfiltered C | no data for either; nothing links dopamine to individual contractions |
 | Prolactin on mesolimbic DA | off (z_R = 0) | z_R = 0.2, labelled "speculative" | Krüger et al. 2002 (hypothesis) vs Valente, Marques & Lima 2021 (mice, against a causal role in refractoriness) |
-| Post-orgasm NAcc | **"Sustained above rest (default; model choice)"**: z_Z = 0.2, g_Ψ = 0.5 | "Serotonergic dip below rest (rat, inferred from Lorrain et al. 1997, 1999)": z_Z = 0.5, g_Ψ = 0.3 | both rest on male-rat data and both fall from the plateau: NAcc falls from its copulation level after ejaculation (Lorrain et al. 1999) and, in 15-min samples, stays above baseline across repeated ejaculations until satiety (Fiorino et al. 1997); whether it dips below rest is unknown. Neither reading is established, neither has sub-minute resolution or a human counterpart, and "sustained" is the default as a model choice. Prolactin is not part of either option |
+| Post-climax NAcc | **"Sustained above rest (default; model choice)"**: z_Z = 0.2, g_Ψ = 0.5 | "Serotonergic dip below rest (rat, inferred from Lorrain et al. 1997, 1999)": z_Z = 0.5, g_Ψ = 0.3 | both rest on male-rat data and both fall from the plateau: NAcc falls from its copulation level after ejaculation (Lorrain et al. 1999) and, in 15-min samples, stays above baseline across repeated ejaculations until satiety (Fiorino et al. 1997); whether it dips below rest is unknown. Neither reading is established, neither has sub-minute resolution or a human counterpart, and "sustained" is the default as a model choice. Prolactin is not part of either option |
 | κ-opioid feedback | g_K = 0.2 on the relative D1 excess | 0 | Spanagel et al. 1992 (direction only); hypothesis |
 | Session satiety | off | g_sat = 1/(1 + (n_eff/3)²), n_eff = Σ_k e^(−(t − t_e,k)/3 h), multiplies P_VTAl,m; a "novel stimulus" event halves n_eff (a partial reset) | rat only (Beach & Jordan 1956; Fiorino et al. 1997: renewed copulation with a novel female restored only part of the rise, +34 % against +95 %); off because the demo loops |
-| TIDA withdrawal share | s_T = 0.6 (assumption) | 0 (prolactin-releasing factors only) | unresolved; TIDA activity at orgasm never measured |
+| TIDA withdrawal share | s_T = 0.6 (assumption) | 0 (prolactin-releasing factors only) | unresolved; TIDA activity at climax never measured |
 | Onset window | T_pre = 1.5 s, interruptible | emission setting: u_pre on, T_pre ≈ 2.5 s, cannot be cancelled | RESPONSE.md §7.2, §7.4, §7.9; the emission setting applies to bodies with a prostate and seminal vesicles and is never a sex-coded preset |
 
 ---
@@ -1623,7 +1623,7 @@ mesocortical route (7, 48, 15) ≈ 70 mm, VTA → DLPFC ≈ 74 mm, SNc → putam
 | Release rate Σπν ρ | sparks at release sites (varicosity points) | spark phase advances ∝ release rate / tonic release (`uDA[j].z`) | each site ≤ 2 Hz visual, desynchronised |
 | ν_i/ν₀ (cell group) | DA somata ember and twinkle | level → `uDA[g].x`; spike phase advances ∝ ν (`uDA[g].y`) | individual spikes only at k_h ≤ 2; each soma ≤ 2 Hz visual |
 | ν history per pathway | faint amber flow along the tract from source to field | `pathHist` sampled every 0.125 s screen; 16 samples → 2 s travel (declared visual slowdown; real conduction 40–200 ms in the brain, 0.5–1 s for the spinal tract, §3.1) | flow amplitude ≤ 15 % of tract luminance |
-| τ_clear,j | persistence and halo size | τ_vis,j = max(0.3 s, 0.5·τ_clear,j / max(1, k_h)) screen, as in the code (`dopamine.js` `updateVisuals`, with τ_clear at the current C_j) and the README; during ONSET (k_h < 1, including k_h = 0 with T_pre = 0) the k_h = 1 values of §8.4 apply ("every large-area brightness change is low-passed, τ ≥ 0.3 s"); spread uses max(0.5 s, τ_vis,j); halo factor (τ_clear,j/τ_clear,dStr)^0.2. While the pulse-locked switch is on, lantern E and spread use τ_vis ≥ 2 s during ORGASM (§6.10); somata and release sparks read the unfiltered ν and C, capped at ±15 % luminance, and the HUD shows the unfiltered C | halo ≤ 10 mm and ≤ 1.5× field radius; the floor may be lowered (for example to 0.15 s) only after the large-area slew limiter of §10 rule 2 is implemented and tested (§9.7) |
+| τ_clear,j | persistence and halo size | τ_vis,j = max(0.3 s, 0.5·τ_clear,j / max(1, k_h)) screen, as in the code (`dopamine.js` `updateVisuals`, with τ_clear at the current C_j) and the README; during ONSET (k_h < 1, including k_h = 0 with T_pre = 0) the k_h = 1 values of §8.4 apply ("every large-area brightness change is low-passed, τ ≥ 0.3 s"); spread uses max(0.5 s, τ_vis,j); halo factor (τ_clear,j/τ_clear,dStr)^0.2. While the pulse-locked switch is on, lantern E and spread use τ_vis ≥ 2 s during PLEASURE (§6.10); somata and release sparks read the unfiltered ν and C, capped at ±15 % luminance, and the HUD shows the unfiltered C | halo ≤ 10 mm and ≤ 1.5× field radius; the floor may be lowered (for example to 0.15 s) only after the large-area slew limiter of §10 rule 2 is implemented and tested (§9.7) |
 | Median eminence C | warm glow at the median eminence, where TIDA axons end; the leg to the anterior lobe is drawn as a diffuse, non-fibrous wash down the stalk (portal blood), never as an axon | E_ME as above, on region `medianEminence` (ME, stalk, portal wash) | never tinted; the gland haze (`pituitaryGland`) carries no dopamine amber |
 | Spinal C (A11) | faint beam leaving the medulla through the frame bottom | E_cord as above | labelled "lumbosacral targets (proxy); rodent evidence" |
 | θ2, θ1 (NAcc) | HUD gauges | — | labelled "rat-calibrated model" |
@@ -1697,11 +1697,11 @@ attenuation e^(−L/λ) is neutral in colour: warm hue is reserved for dopamine.
 ### 8.4. Clock-dependent rendering
 
 The response model runs at k_h = 10 (baseline to plateau), T_pre/2.5 s (ONSET, 0.6 by default),
-1 (orgasm), 20 (early resolution), 60 or more (late resolution, recovery, no climax), ramping in log
+1 (pleasure), 20 (early resolution), 60 or more (late resolution, recovery, no climax), ramping in log
 space over 1 s at every phase change and switching instantly into ONSET (`response.js` CLOCK and
 `_enter`; §9.3).
 
-- **k_h ≤ 2** (ONSET, orgasm): phasic flares, soma spikes and pauses are rendered individually,
+- **k_h ≤ 2** (ONSET, pleasure): phasic flares, soma spikes and pauses are rendered individually,
   still subject to the photosensitivity limits. The contraction rhythm never modulates the
   lantern glows beyond the default per-contraction swing of E (≤ 0.025 peak-to-peak, §9.7), far
   below a visible or flash-relevant change (§6.10, §10).
@@ -1754,7 +1754,7 @@ evidence disclosures listed in §9.5.
 
 - `brain-system/src/dopamine.js`: `class DopamineModel { reset(); setHypothesis(id); setSwitch(name,
   value); novelStimulus(); step(h, model, prev); updateVisuals(dtScreen, model, kh); modulators(model);
-  readouts() }`. `setHypothesis(id)` keeps selecting the post-orgasm course (`sustained`/`dip`);
+  readouts() }`. `setHypothesis(id)` keeps selecting the post-climax course (`sustained`/`dip`);
   `setSwitch` sets the other §6.10 rows (`pulseLocked`, `zR`, `kappa`, `satiety`, `sT`), and
   `novelStimulus()` is the session-satiety "novel stimulus" event; the onset-window row is set on
   the response model with `ResponseModel.setOnset({ Tpre, uPre })`. `main.js` and `ui.js` get one
@@ -1780,7 +1780,7 @@ evidence disclosures listed in §9.5.
   `prev = this.snapshot()` before `_integrate` and call `this.onStep?.(h, prev)` after `_transitions`
   (`main.js`: `model.onStep = (h, prev) => dopamine.step(h, model, prev)`); `snapshot()` returns
   { tHuman, phase, St, Aeff, A, X, I, H, G, M, N, O, R, Psi, Omega, train.t }; cap the human step at
-  0.05 s while S̃ moves and in ONSET/ORGASM; on a transition into ONSET, stop the frame's human
+  0.05 s while S̃ moves and in ONSET/PLEASURE; on a transition into ONSET, stop the frame's human
   integration at the transition and spend the remaining screen time at the new k_h (§6.7 clock
   row); store the frame's k_h as `khNow` before the step loop; expose `tHuman` and `tIgnite`;
   export `Seff`; take the constructor options `{ rng = Math.random, deterministic = false }`, where
@@ -1812,9 +1812,9 @@ evidence disclosures listed in §9.5.
 ### 9.3. Timings and clocks
 
 - Human step ≤ 0.5 s, and ≤ 0.05 s while S and S̃ differ by more than 0.02 and during ONSET and
-  ORGASM; dopamine substep 0.02 s (k_h ≤ 20) or 0.1 s (k_h > 20); inputs interpolated inside each
+  PLEASURE; dopamine substep 0.02 s (k_h ≤ 20) or 0.1 s (k_h > 20); inputs interpolated inside each
   human step.
-- Clocks: k_h = 10 (baseline–plateau) / T_pre/2.5 s (ONSET; 2.5 s on screen) / 1 (orgasm) / 20
+- Clocks: k_h = 10 (baseline–plateau) / T_pre/2.5 s (ONSET; 2.5 s on screen) / 1 (pleasure) / 20
   (early resolution) / 60 (late resolution) / max(60, remaining/20 s) (recovery; remaining = time
   until I < 0.08 and R < 0.2) / max(60, remaining/30 s) (no climax; remaining = time until G < 0.1).
   `remaining` is computed once, at phase entry (as `_enter` does with `_recoveryRemaining()`), and
@@ -1827,7 +1827,7 @@ evidence disclosures listed in §9.5.
   would cost 1.69 s, and 8-s ramps grow the cycle from 131 to 143 s.
   On a transition into ONSET the rest of the frame runs at the new k_h (§6.7, §9.1). With
   T_pre = 0, no human time passes during ONSET (k_h = 0; physiology and Ω held), ONSET ends after
-  2.5 s of screen time, the clock switches instantly from 0 to 1 at ONSET → ORGASM (a log ramp
+  2.5 s of screen time, the clock switches instantly from 0 to 1 at ONSET → PLEASURE (a log ramp
   cannot start at log₁₀ 0), zero-length response steps call no `onStep`, and the dopamine layer runs
   no substep when Δ = 0 (the frame mean then keeps its previous value, §6.4 (10), §9.1).
 - `pathHist` advances every 0.125 s of screen time (2 s travel along any tract).
@@ -1858,7 +1858,7 @@ central release"; "D2 occupancy is a modelled high-affinity-state value"; "rose,
 tints on their source nuclei mark modulator activity (prolactin on the pituitary gland, serotonin on
 the raphe, GABA on the RMTg and VTA, opioids on the PAG and arcuate), not dopamine"; "the shapes of
 thalamus, putamen and pallidum are smaller than real (MNI-space ellipsoids)". Badges (short pills)
-always mark the hypothesis channels (climax dopamine, post-orgasm course, TIDA withdrawal, A11,
+always mark the hypothesis channels (climax dopamine, post-climax course, TIDA withdrawal, A11,
 prolactin → mesolimbic, κ feedback, session satiety); ≤ 70 % opacity and a dashed legend apply only
 to elements produced by a non-default setting (§6.10).
 
@@ -1878,14 +1878,14 @@ starts); deterministically at 51.7 s.
 | 3.0–37.7 s | 0.5–6.28 min | excitement (10) | NAcc ember ×1.3 at 10 s → ×1.45; MPOA → ×1.6; dorsal striatum → ×1.3; PFC wash → ×1.4; median eminence unchanged |
 | 37.7–51.7 s | 6.28–8.61 min | plateau (10) | NAcc ×1.46 (with the level noise ×1.0–1.9, VTA-l 4.5–9.4 Hz in slow waves); MPOA ×1.6 |
 | 51.7–54.2 s | 8.61–8.64 min | onset (0.6; 2.5 s on screen) | VTA-l 7.0 → 17.4 Hz; NAcc core 1.5 → 3.55× (peak 53.3 nM); PFC and amygdala rise slowly (×1.4 → ×2.2–2.3) |
-| 54.2–69.8 s | 8.64–8.89 min | orgasm (1) | smooth consummatory envelope (≈ 34–40 nM from train time 0.5 to 4 s, peak 39.8 nM at 2 s, mean 37.4 nM over train time 1–4 s, then decay); A11 beam ×2.4; median eminence starts to dim (0.55 at the end) |
+| 54.2–69.8 s | 8.64–8.89 min | pleasure (1) | smooth consummatory envelope (≈ 34–40 nM from train time 0.5 to 4 s, peak 39.8 nM at 2 s, mean 37.4 nM over train time 1–4 s, then decay); A11 beam ×2.4; median eminence starts to dim (0.55 at the end) |
 | 69.8–85.5 s | 8.89–13.90 min | early resolution (1 → 20) | NAcc 1.27 → 1.11×; MPOA 0.8×; median eminence trough 0.42× at ~71 s; Z gauge rises to ~0.72; with the default T_ref the refractory period is still running |
 | 85.5–110.9 s | 13.9–38.9 min | late resolution (60) | NAcc 1.11 → 1.02×; median eminence rebounds to ×1.5; MPOA back to 1.0; the refractory period ends (I < 0.08) at t_e + 15 min ≈ 23.9 min, ≈ 10 s into this phase (≈ 96 s on screen) |
 | 110.9–131.3 s | 38.9–103.3 min | recovery (60 → ~190, the target fixed at entry) | median eminence declines from ×1.5 toward ×1.1; all other fields at rest; stimulation is no longer gated (I ≈ 0.006) |
 | 131.3 s | 103.3 min | baseline | the demo restarts stimulation 3 s later |
 
 One full demo cycle lasts ≈ 131 s of screen time (deterministic; ≈ 119–134 s over 20 seeds with the
-level noise and the random train). With "dip", NAcc falls to 0.955× at ≈ 3.5 human min after the orgasm end
+level noise and the random train). With "dip", NAcc falls to 0.955× at ≈ 3.5 human min after the climax end
 (≈ 81 s on screen) instead of staying above rest. The multiple profile, with the corrected demo
 script (§9.8), runs two peaks 33.4 s of screen time apart and returns to baseline at ≈ 165 s:
 early resolution 103.2 s, late resolution 118.9 s, recovery 144.3 s, baseline 164.6 s (§6.9 profile
@@ -1929,7 +1929,7 @@ The code was written against an unsaved draft and diverges from this text. This 
 | β (VTA-l, VTA-m, SNc) | 35, 15, 18 s | 25, 10, 6 s | §6.5 |
 | Pause floor f_p | 0.35 | 0.5 | §6.5 |
 | Climax reward | pulse-locked kernel (τ 0.3 s) by default | alpha envelope τ_r = 1 s by default; pulse-locked only as an off-by-default switch on small points | §6.4 (4), §6.10 |
-| Value ramp at ignition | 2.5 s, hard-coded | T_φ = max(T_pre, 1.5 s); orgasm Φ = min(Φ_ramp, 1 − 𝒢) | §6.4 (4) |
+| Value ramp at ignition | 2.5 s, hard-coded | T_φ = max(T_pre, 1.5 s); pleasure Φ = min(Φ_ramp, 1 − 𝒢) | §6.4 (4) |
 | κ-opioid feedback | k_K·(θ1 − θ1_0), k_K = 1, τ_K = 120 s (< 1 % brake) | g_K·(θ1/θ1_0 − 1), g_K = 0.2, τ_K = 300 s (≈ 6 % brake) | §6.4 (9) |
 | Serotonin proxy Z | τ 30 s rising, 1 s falling | τ_Z = 60 s both ways | §6.4 (1) |
 | A13 drive | no Ω term | + 0.3·Ω | §6.4 (3) |
@@ -1950,7 +1950,7 @@ The code was written against an unsaved draft and diverges from this text. This 
 | Composite shader | mesopic band ends at l = 0.12 (displayed amber up to 0.79) | smoothstep(0.004, 0.2, l) (≤ 0.73) | §8.2 |
 | Twinkle rates (`shaders.js`) | soma spike rate min(3, 0.4·ν)·k with k = 0.6–1.4 (up to 4.2 Hz); release sparks up to ~3 Hz at C/C0 ≈ 3 and higher at the climax | cap k·rate at 2 Hz per point | §8.1, §10 |
 | Release-spark phase (`dopamine.js` `updateVisuals`) | advances by 6·C_j/C0_j per screen s (a concentration ratio) | ∝ Σπν ρ / tonic release (`uDA[j].z`), capped at 2 Hz per site | §8.1 |
-| Lantern mapping (`dopamine.js` `updateVisuals`) | tonicE = clamp(0.5 + 0.5·log₂), phasicE = clamp(log₂(C/C̄), 0, 1.5), E = w·(0.65·T + 0.8·F), spread 0.15 + 0.75·T + 0.35·F | T = clamp(0.3 + 0.5·log₂(C̄/C0)), F = clamp(0.5·log₂(C/C̄)), E = w_vis·clamp(T + 0.6·F, 0, 1.3), s = clamp(0.25 + 0.75·T + 0.3·F); τ_vis as in the code, max(0.3 s, 0.5·τ_clear/max(1, k_h)) (one symmetric filter for rise and fall, floor 0.3 s); a frame without substeps keeps the previous frame mean (§9.1); τ_vis ≥ 2 s for lantern E and spread during ORGASM while the pulse-locked switch is on | §6.10, §8.1 |
+| Lantern mapping (`dopamine.js` `updateVisuals`) | tonicE = clamp(0.5 + 0.5·log₂), phasicE = clamp(log₂(C/C̄), 0, 1.5), E = w·(0.65·T + 0.8·F), spread 0.15 + 0.75·T + 0.35·F | T = clamp(0.3 + 0.5·log₂(C̄/C0)), F = clamp(0.5·log₂(C/C̄)), E = w_vis·clamp(T + 0.6·F, 0, 1.3), s = clamp(0.25 + 0.75·T + 0.3·F); τ_vis as in the code, max(0.3 s, 0.5·τ_clear/max(1, k_h)) (one symmetric filter for rise and fall, floor 0.3 s); a frame without substeps keeps the previous frame mean (§9.1); τ_vis ≥ 2 s for lantern E and spread during PLEASURE while the pulse-locked switch is on | §6.10, §8.1 |
 | w_vis | core 0.85, shell 0.8, dorsal striatum 0.6, PFC 0.45, amygdala 0.4, MPOA 0.7, PVN 0.6, ME 0.6, cord 0.35; OFC drawn at × 0.8 of PFC | §8.3: dorsal striatum 1.0 / 0.89, core 0.92, shell 0.81, ME 0.77, amygdala 0.55, MPOA 0.55, PVN 0.50, cord 0.55, PFC / OFC 0.17, ACC 0.24 | §8.3 |
 | Flare channel | instantaneous C; one colour (`DOPAMINE_RGB`, 2,300 K) | frame-mean C when k_h > 2; 2,500–2,700 K flare core when F > 0.5 | §8.1, §8.2 |
 | Tracts (`shaders.js`, `main.js`) | amber threads: colour uFibre·0.25 + uAmber·0.55·rate on a 4,200 K fibre (≈ 52 % amber at rest, ≈ 87 % at the climax) | neutral 5,500–6,000 K fibre at 10–20 % of the median star flux; amber flow ≤ 15 % of tract luminance | §8.1, §8.2, §9.4 |
@@ -1966,7 +1966,7 @@ The code was written against an unsaved draft and diverges from this text. This 
 | Large-area slew limiter | absent | per field, when the projected glow exceeds the rule-1 area limit (21,824 CSS px²), clamp ΔE so that its rendered relative luminance changes by ≤ 0.1 of display white per ⅓ s screen; required before any persistence floor below 0.3 s | §10 rule 2, §9.7 |
 | Reduced motion | auto-orbit off only (`main.js`, `camera.js`; instant HUD fade) | also halve twinkle, flare and imaging amplitudes and stop the tract flow | §10 rule 6 |
 | Pathway flow sources (`dopamine.js` PATH_SOURCE) | `incertoMpoa` driven by A14; no slMFB pathway | both incertohypothalamic tracts from A13; slMFB → DLPFC from VTA-m (§7.6) | §7.6 |
-| Demo script, multiple profile (`response.js` `_demoStimulus`) | ends after two peaks only because the current A_res (0.35 + 0.4·(1 − 0.05) = 0.73) is below the 0.75 test of RESOLUTION_EARLY → PLATEAU, which reads A; after the port (A_res 0.78, test on A_obs) the same script keeps stimulation on: RESOLUTION_EARLY → PLATEAU fires at every t_e, peaks repeat every 33.4 s of screen time (2.7 human min) and the cycle never ends | release stimulation when the second ORGASM phase begins (demoPeaks ≥ 1 and phase = orgasm, and keep it off for the rest of the cycle; never during ONSET, where releasing cancels it), so S̃ ≈ 0 by t_e and the cycle runs RESOLUTION_EARLY → LATE → RECOVERY → BASELINE (≈ 165 s). Stopping only at demoPeaks ≥ 2 fails: demoPeaks rises at t_e, when S̃ ≈ 1 and S_eff ≈ 0.09 > 0.05, so RESOLUTION_EARLY → PLATEAU fires in the same step and the cycle ends through RESOLUTION_NO_CLIMAX (HUD: "ended without orgasm … no prolactin surge") with prolactin still ≈ 0.5 | §6.9, §9.6 |
+| Demo script, multiple profile (`response.js` `_demoStimulus`) | ends after two peaks only because the current A_res (0.35 + 0.4·(1 − 0.05) = 0.73) is below the 0.75 test of RESOLUTION_EARLY → PLATEAU, which reads A; after the port (A_res 0.78, test on A_obs) the same script keeps stimulation on: RESOLUTION_EARLY → PLATEAU fires at every t_e, peaks repeat every 33.4 s of screen time (2.7 human min) and the cycle never ends | release stimulation when the second PLEASURE phase begins (demoPeaks ≥ 1 and phase = pleasure, and keep it off for the rest of the cycle; never during ONSET, where releasing cancels it), so S̃ ≈ 0 by t_e and the cycle runs RESOLUTION_EARLY → LATE → RECOVERY → BASELINE (≈ 165 s). Stopping only at demoPeaks ≥ 2 fails: demoPeaks rises at t_e, when S̃ ≈ 1 and S_eff ≈ 0.09 > 0.05, so RESOLUTION_EARLY → PLATEAU fires in the same step and the cycle ends through RESOLUTION_NO_CLIMAX (HUD: "ended without climax … no prolactin surge") with prolactin still ≈ 0.5 | §6.9, §9.6 |
 | Construction details (`brain.js`, `anatomy.js`) | folia period 2.4 mm; groove points rejected (≤ 35 %) and dimmed (30 %), ≈ 55 % areal drop; sulcal dimming e^(−d/5); no Gaussian edge for the VTA and hypothalamic nuclei; nucleus flux 0.42× base; spinal label below z = −64, and the spinal TERMINALS tube [[3, −42, −66, 3], [3, −46, −86, 3]] starting in the medulla; `anatomy.js` comment "Volume ≈ 1,050 cm³" | folia 2.2 mm; combined groove drop and dim ≤ 30 % (e.g. reject ≤ 0.15, dim ≤ 0.18); e^(−d/6); Gaussian edges; 0.85×; z < −72 with the spinal TERMINALS tube [[2.5, −45.5, −74, 3], [2.5, −47.5, −88, 3]] (grey-matter proxy medial to the §7.6 route, ≈ 97 % inside the cord); "≈ 1,386 cm³ (MNI-sized)" | §7.2, §7.4, §7.6, §2.4 |
 | Geometry (`anatomy.js`, `brain.js`) | see §7.3 (SNc axis and centre and crus ellipsoids, A8 and midline column, A13 site and rostromedial ZI, posterior hypothalamic ellipsoid around A11, NUCLEI radii and thalamus rotation, hypothalamus, MPOA and A11 positions, amygdala and hippocampus, caudate head, insula ribbon, brainstem first point, periventricular groups, voids with the sloping third-ventricle floor, cerebellum, cortical notch rejection, pituitary split, DA_WEIGHT, splines) | §7.3 | §2.4, §7.2, §7.3, §7.6 |
 
@@ -1978,11 +1978,11 @@ The code was written against an unsaved draft and diverges from this text. This 
 | Excitement | Arousal builds. In male rats, accumbens dopamine rises when a receptive partner is presented and rises further during copulation (microdialysis, samples of several minutes); the model's opening transient stands in for that anticipatory cue signal. In the model, medial preoptic dopamine climbs with arousal, as it does in male rats before and during copulation (microdialysis); its role in humans is unknown. |
 | Plateau | High, fluctuating arousal. Model accumbens dopamine averages about 1.45 times rest, inside the 1.4–2-fold rise measured in male rats during copulation (microdialysis). |
 | Onset | A brief onset window; with the emission setting it cannot be stopped. In the model, midbrain firing ramps as the expected reward approaches (reward-prediction framework; not measured during sex). |
-| Orgasm | Rhythmic contractions begin about 0.6–0.8 s apart (human recordings, both sexes). Human imaging at the climax is not consistent: most studies report cerebellar increases, but prefrontal and orbitofrontal blood flow fell in PET studies (women; men on re-analysis), while an fMRI study of women found orbitofrontal increases and no region decreasing. A ventral-midbrain increase reported in one PET study of men was largely not confirmed by its re-analysis; fMRI in women shows a broad rise that includes the ventral tegmental region. None of these methods measures dopamine. Model dopamine follows a smooth reward envelope; no data link dopamine to individual contractions. Prolactin is released (human blood samples); a withdrawal of tuberoinfundibular dopamine is one proposed mechanism (hypothesis). |
-| Early resolution | What accumbens dopamine does now is unresolved. In male rats it falls from its copulation level after ejaculation but, in 15-min samples, stays above baseline across repeated ejaculations and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-orgasmic opioid contribution (rat place-preference studies; unmeasured in humans). |
-| Late resolution | Prolactin stays raised (men and women, blood samples after coitus; still raised 60 min after orgasm, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase. |
-| Recovery | Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. Orgasm is possible again once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none. |
-| No climax | The plateau ended without orgasm. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and arousal then decline slowly, with no prolactin surge. |
+| Pleasure | Rhythmic contractions begin about 0.6–0.8 s apart (human recordings, both sexes). Human imaging at the climax is not consistent: most studies report cerebellar increases, but prefrontal and orbitofrontal blood flow fell in PET studies (women; men on re-analysis), while an fMRI study of women found orbitofrontal increases and no region decreasing. A ventral-midbrain increase reported in one PET study of men was largely not confirmed by its re-analysis; fMRI in women shows a broad rise that includes the ventral tegmental region. None of these methods measures dopamine. Model dopamine follows a smooth reward envelope; no data link dopamine to individual contractions. Prolactin is released (human blood samples); a withdrawal of tuberoinfundibular dopamine is one proposed mechanism (hypothesis). |
+| Early resolution | What accumbens dopamine does now is unresolved. In male rats it falls from its copulation level after ejaculation but, in 15-min samples, stays above baseline across repeated ejaculations and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-climax opioid contribution (rat place-preference studies; unmeasured in humans). |
+| Late resolution | Prolactin stays raised (men and women, blood samples after coitus; still raised 60 min after climax, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase. |
+| Recovery | Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. Climax is possible again once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none. |
+| No climax | The plateau ended without climax. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and arousal then decline slowly, with no prolactin surge. |
 
 ---
 
@@ -2058,19 +2058,19 @@ The code was written against an unsaved draft and diverges from this text. This 
 **Species and uncertainty**
 
 8. Every concentration and kinetic number is rat-calibrated and labelled so in the HUD and the About
-   text; the About text states that human dopamine during sexual arousal and orgasm has never been
+   text; the About text states that human dopamine during sexual arousal and climax has never been
    measured and that the PET "VTA" activation at ejaculation (one study of men, largely not confirmed
    by its re-analysis, Georgiadis et al. 2007) is blood flow in a region that PET cannot separate
    from SN, zona incerta and thalamus.
-9. Hypothesis channels (climax dopamine, post-orgasm course, TIDA withdrawal, A11, prolactin →
+9. Hypothesis channels (climax dopamine, post-climax course, TIDA withdrawal, A11, prolactin →
    mesolimbic, κ feedback, session satiety) always carry a HUD badge; elements produced by a
    non-default setting are drawn at ≤ 70 % opacity with a dashed legend (§6.10, §9.5).
 10. Disputed findings are never presented as settled: prolactin as a cause of refractoriness, the
-    mechanism of the prolactin surge (TIDA withdrawal vs releasing factors), the post-orgasmic course
+    mechanism of the prolactin surge (TIDA withdrawal vs releasing factors), the post-climax course
     of NAcc dopamine (whether it stays above rest or dips below it; "sustained" is the default as a
     model choice, and neither reading is established), the PET ventral-midbrain ("VTA") activation
     at ejaculation (Holstege et al. 2003 vs Georgiadis et al. 2007), prefrontal/orbitofrontal
-    deactivation at orgasm (PET decreases, Georgiadis et al. 2006, 2007, vs fMRI increases, Komisaruk
+    deactivation at climax (PET decreases, Georgiadis et al. 2006, 2007, vs fMRI increases, Komisaruk
     et al. 2004; Wise, Frangos & Komisaruk 2017, who found no region decreasing), a pre-climax firing ramp,
     dopamine locked to contractions, the D1-phasic/D2-tonic split, the MPOA D1/D2 switch, the human
     relevance of MPOA dopamine (no preoptic or hypothalamic blood-flow increase at ejaculation in
@@ -2085,7 +2085,7 @@ The code was written against an unsaved draft and diverges from this text. This 
 
 **Avoid**
 
-- A pulsing "orgasm flash" across the brain; a nucleus or lantern pulsing at the contraction rhythm;
+- A pulsing "climax flash" across the brain; a nucleus or lantern pulsing at the contraction rhythm;
   dopamine bursts per contraction as fact; a whole-brain amber flood; amber in the cerebellum;
   saturated, glowing or amber modulator colours, or any modulator tint on a dopamine lantern, soma,
   release site, tract or any other point that carries dopamine amber (including the median eminence
@@ -2175,7 +2175,7 @@ Ventral tegmental area (no path).
   against the galaxy build table, θ, O, R and refractory intervals), `ref.mjs` and `rows.mjs` (§6.9
   rows), `seeds.mjs` (20-seed distributions), `theta.mjs` (θ timing over 300 seeds, refractory
   intervals, k_B fit), `exp2.mjs` (T_pre, pulse-locked, distraction, withdrawal, Ω reading, bounds),
-  `learn.mjs` (repeated orgasms), `demo.mjs`, `timeline.mjs`, `profiles.mjs` and `fps.mjs` (demo
+  `learn.mjs` (repeated climaxes), `demo.mjs`, `timeline.mjs`, `profiles.mjs` and `fps.mjs` (demo
   timeline, profile table, frame rates), `misc*.mjs` (prolactin opt-in, cost, τ_V sweep, faster
   autoreceptor, rapid profile, cerebellum overlap), `geo.mjs`, `geo2.mjs` and `routes.mjs` (nucleus
   radii and overlaps, amygdala–hippocampus and caudate tubes, tentorial overlap, tract routes). The
@@ -2228,7 +2228,7 @@ Ventral tegmental area (no path).
   Sescousse et al. 2013; Stoléru et al. 2012; Oei et al. 2012; Weintraub et al. 2010; Salimpoor et al.
   2011; Koepp et al. 1998; Breier et al. 1997; Berridge & Robinson 1998; Berridge & Kringelbach 2015;
   García Horsman & Paredes 2004; Exton et al. 1999 (Psychosom Med 61:280); Exton et al. 2001
-  (Psychoneuroendocrinology 26:287, coitus, 10 couples, sampling to 60 min after orgasm).
+  (Psychoneuroendocrinology 26:287, coitus, 10 couples, sampling to 60 min after climax).
 - **Modulators:** Johnson & North 1992; Jalabert et al. 2011; Margolis et al. 2003; Spanagel, Herz &
   Shippenberg 1992; Di Chiara & Imperato 1988; Di Matteo et al. 1999; Hung et al. 2017; Lyons,
   Horjales-Araujo & Broberger 2010; Lyons, Hellysaz & Broberger 2012; Freeman et al. 2000;

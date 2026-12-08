@@ -8,7 +8,7 @@ brain, cord, ganglia and receptors, the heart, vessels and breathing, the gut, h
 cytokines, each on its own fixed time step. Signals travel along the nerves as population volleys
 at human conduction velocities, slowed only by the clock shown on screen.
 
-The orgasm scenario keeps the dopamine model of the first build: seven dopaminergic cell groups,
+The pleasure scenario keeps the dopamine model of the first build: seven dopaminergic cell groups,
 nine terminal fields, Michaelis–Menten uptake, D1/D2 receptor binding, autoreceptors, release
 plasticity and a reward-prediction-error signal, with prolactin, GABA, endogenous opioids,
 serotonin and oxytocin acting as modulators of dopamine. Released dopamine is warm amber lantern
@@ -35,7 +35,7 @@ python3 -m http.server 8768 --bind 127.0.0.1
 
 Requires WebGL2 (Chrome, Edge, Firefox). The brain appears first; the body follows in short slices
 and fades in within about two seconds. The app opens in whole-body mode with every network on, playing
-the orgasm scenario in demo mode on the Dopamine system view, so the dopamine system is active from the
+the pleasure scenario in demo mode on the Dopamine system view, so the dopamine system is active from the
 first frame. `?scenario=none` opens at rest (no scenario) on the Upper body view.
 
 Optional URL parameters:
@@ -44,14 +44,14 @@ Optional URL parameters:
 |---|---|---|
 | `body` | `0`, `1` | `?body=0` starts brain only and generates the body only when Whole body is first chosen |
 | `nets` | comma list of `somatic`, `autonomic`, `enteric`, `neuroendocrine`, `neuroimmune`; `all`; `none` | the networks that start on |
-| `scenario` | `hotObject`, `loudSound`, `brightLight`, `kneeJerk`, `standUp`, `meal`, `stressor`, `infection`, `orgasm`, `none` | selected at load (default `orgasm`); the orgasm scenario starts at once, the others play when available; `none` opens at rest |
-| `seed` | integer | seed of the model streams (default 1 for the orgasm scenario, each scenario's own seed otherwise) |
+| `scenario` | `hotObject`, `loudSound`, `brightLight`, `kneeJerk`, `standUp`, `meal`, `stressor`, `infection`, `pleasure`, `none` | selected at load (default `pleasure`); the pleasure scenario starts at once, the others play when available; `none` opens at rest |
+| `seed` | integer | seed of the model streams (default 1 for the pleasure scenario, each scenario's own seed otherwise) |
 | `time` | `reflex`, `pain`, `autonomic`, `gut`, `endocrine`, `immune`, `circadian`, or a clock rate | locks the clock |
 | `view` | `whole`, `cutaway`, `dopamine`, `wholeBody`, `upperBody`, `headNeck`, `thorax`, `abdomen`, `torso`, `spine`, `rightArm`, `rightLeg` | start view; it also overrides the fly-to when a scenario is chosen |
 | `quality` | `low`, `medium`, `high`, `ultra` | fixes the quality tier |
 | `safetyMonitor` | `1` | reads back the composited luminance for the photosensitivity audit |
 
-`?body=0&scenario=orgasm` runs the orgasm scenario in brain-only mode (its central form: the
+`?body=0&scenario=pleasure` runs the pleasure scenario in brain-only mode (its central form: the
 coupling of arousal to peripheral vasocongestion is removed, and the vitals read "—").
 
 ## Features
@@ -67,7 +67,7 @@ coupling of arousal to peripheral vasocongestion is removed, and the vitals read
   only the special senses are offered. No sound is ever played, and a light stimulus is a local glow
   in the eye, never a screen flash.
 - **Scenarios.** Touching a hot object, sudden loud sound, bright light, knee jerk, standing up,
-  eating a meal, acute stressor, infection and fever, and orgasm – dopamine. Play, stop, restart,
+  eating a meal, acute stressor, infection and fever, and pleasure – dopamine. Play, stop, restart,
   repeat (habituation kept) and seek on a log-time scrubber; scenarios that need the body are greyed
   in brain-only mode.
 - **Time.** One clock sets the rate (human seconds per screen second, ×1/200 to ×3,600). It slows
@@ -99,7 +99,7 @@ changes the emotion.
   - **Stress** plays the acute stressor. The brain's stress circuit (amygdala, hypothalamus,
     brainstem alarm centres, insula and cingulate) turns blue and brightens as adrenaline rises,
     while the rest of the brain dims.
-  - **Pleasure** plays the orgasm scenario, the model's strongest dopamine release, which peaks
+  - **Pleasure** plays the pleasure scenario, the model's strongest dopamine release, which peaks
     about 45 s after the start. At the climax a bright wave leaves the core dopamine system in the
     midbrain. It runs out along the dopamine fibres and through the whole brain, widening and
     pushing the stars it crosses outward. A smaller wave follows each contraction.
@@ -205,7 +205,7 @@ update, reload with Cmd+Shift+R (Ctrl+Shift+R on Windows), so that the browser d
 scripts.
 
 Every other control — interventions, the full stimulus panel, the clock, brain systems, vitals,
-dopamine and modulator readouts, performance, and the orgasm scenario's settings and hypotheses —
+dopamine and modulator readouts, performance, and the pleasure scenario's settings and hypotheses —
 is in the **full HUD**: open the page with `?advanced=1`. The rest of this section describes the
 full HUD.
 
@@ -213,11 +213,11 @@ full HUD.
 - `B` — brain only or whole body · `L` — lock the clock · `[` `]` — clock one decade slower or faster
 - `Enter` — apply the stimulus (focus in Stimulus) · `Esc` — cancel picking, close a dropdown or dialog
 - `P` — pause · `V` — next view · `H` — hide the HUD · `F` — fullscreen · `I` — About
-- Orgasm scenario only: **Demo** mode (default) plays a scripted stimulation and repeats the cycle
+- Pleasure scenario only: **Demo** mode (default) plays a scripted stimulation and repeats the cycle
   (about 2 minutes); **Manual** mode: hold **Stimulate** or Space, or set a steady level with the
   slider (pressing Stimulate during Demo switches to Manual with the slider at zero). **Distract** or
   `D` is an inhibitory cue (it pauses midbrain dopamine neurons through the GABA brake). The
-  scenario block also holds the response profile, refractory duration and post-orgasm hypothesis.
+  scenario block also holds the response profile, refractory duration and post-climax hypothesis.
 
 ## Network switches
 An edge runs only while the body is shown and **every** network it lists is on, so switches compose
@@ -250,7 +250,7 @@ the current switch set.
 | Body stars | Tissue, not cells: skin, organs, muscle, cord, ganglia, the enteric mesh, vessels; nerves are fibre bundles, not axon counts |
 | Packets | Population volleys at modelled human conduction velocities along schematic routes; afferent packets always have the coolest colour |
 | Grey ghosts | Networks switched off (8 % brightness, desaturated) |
-| Amber lanterns | Extracellular dopamine in a terminal field (orgasm scenario); the glow spreads outward from the field centre as the concentration rises |
+| Amber lanterns | Extracellular dopamine in a terminal field (pleasure scenario); the glow spreads outward from the field centre as the concentration rises |
 | Amber sparks and threads | Release sites and dopamine pathways (travel slowed for visibility) |
 | Ember clusters | Dopamine cell bodies (VTA, substantia nigra, A11–A14) |
 | Faint tints | Modulators on their source nuclei: prolactin (pituitary), serotonin (raphe), GABA (RMTg), opioids (periaqueductal grey and arcuate) |
@@ -275,7 +275,7 @@ npm run typecheck
 ```
 
 `typecheck` runs `tsc -p .` and needs TypeScript's `tsc` on PATH (it is not an npm dependency).
-`test/runtime.test.mjs` drives the app's frame loop headless (`src/sim/runtime.js`): the orgasm
+`test/runtime.test.mjs` drives the app's frame loop headless (`src/sim/runtime.js`): the pleasure
 scenario through the integrated loop equals the stand-alone adapter loop at every frame, and the
 HUD actions reach the kernel.
 
@@ -283,14 +283,14 @@ HUD actions reach the kernel.
 | File | Purpose |
 |---|---|
 | `src/main.js` | Entry point: generation, the frame loop, picking, views and HUD wiring |
-| `src/sim/runtime.js` | The DOM-free frame loop: clock, orgasm adapter, kernel and scenario player, and the HUD actions |
+| `src/sim/runtime.js` | The DOM-free frame loop: clock, pleasure adapter, kernel and scenario player, and the HUD actions |
 | `src/clock.js` | `SimClock`: the one owner of the clock rate (user lock › scenario delegate › keyframes › adaptive) |
 | `src/sim/kernel.js`, `src/sim/graph.js` | Multi-rate simulation kernel on fixed human-time grids; graph schema and plugin contract |
 | `src/sim/brainnet.js`, `sensory.js`, `somatic.js`, `autonomic.js`, `enteric.js`, `endocrine.js`, `immune.js` | The network modules (kernel plugins) |
-| `src/sim/stimuli.js`, `scenarios.js`, `interventions.js`, `orgasm-adapter.js` | Stimulus records and sites, the scenario player, intervention presets, the orgasm adapter |
+| `src/sim/stimuli.js`, `scenarios.js`, `interventions.js`, `pleasure-adapter.js` | Stimulus records and sites, the scenario player, intervention presets, the pleasure adapter |
 | `src/anatomy.js`, `src/brain.js` | MNI coordinates of every structure; brain point populations and the new-nuclei buffer |
 | `src/body/frame.js`, `geometry.js`, `generate.js`, `picking.js` | Body frame, figure geometry and nerve routes, body point generation, site picking |
-| `src/dopamine.js`, `src/response.js` | The dopamine model and the sexual-response driver of the orgasm scenario |
+| `src/dopamine.js`, `src/response.js` | The dopamine model and the sexual-response driver of the pleasure scenario |
 | `src/shaders.js`, `src/renderer.js`, `src/statetex.js` | Star, body, dopamine and lantern shaders; HDR, bloom and tonemapping; model state as data textures |
 | `src/wiring.js` | Kernel packets onto body paths, network ghosts, limb pose, overlay members |
 | `src/safety.js` | Photosensitivity limiter and display-rate rules |
@@ -309,7 +309,7 @@ HUD actions reach the kernel.
 | `src/heart-ui.js` | Heart close-up interface: the structure name under the mouse (`pickHeartLabel`) and the section button |
 
 Rendering assets (HDR pipeline, bloom, star point-spread function, adaptive quality, HUD style)
-come from the Orgasm Galaxy project (removed on 2026-11-02; its response-model analysis lives on as
+come from the Pleasure Galaxy project (removed on 2026-11-02; its response-model analysis lives on as
 [research/RESPONSE.md](research/RESPONSE.md)).
 
 ## Safety
