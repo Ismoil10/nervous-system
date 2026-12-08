@@ -1,12 +1,16 @@
-// Orgasm scenario regression (research/ANALYSIS.md A.8 #21, §11.14, §12.13, B.13, B.14).
+// Pleasure scenario regression (research/ANALYSIS.md A.8 #21, §11.14, §12.13, B.13, B.14).
 //
 // 1. Golden traces: the legacy ResponseModel.update(dt) path, with its seeded stream, reproduces
-//    test/golden/orgasm-legacy.json bit for bit. Phase 0a (B.15) re-recorded the file from the
+//    test/golden/pleasure-legacy.<arch>.json bit for bit. Phase 0a (B.15) re-recorded the file from the
 //    post-port legacy path (response.js after the DOPAMINE.md §9.8 port: 0.05-s grid, ONSET,
 //    closed-loop dopamine with onStep(h, prev)), so it now guards the ported model against
 //    unintended change. After an intentional change re-record with
-//    UPDATE_GOLDEN=1 node --test test/orgasm-regression.test.mjs
-// 2. Legacy vs adapter: SimClock (delegate) + OrgasmAdapter against update(dt), same frame-time
+//    UPDATE_GOLDEN=1 node --test test/pleasure-regression.test.mjs
+//    There is one golden file per CPU architecture, chosen by process.arch (arm64 on the Mac, x64 on
+//    Windows), because the two produce different floating-point bits for the same code
+//    (.handoff/STATE-AT-PAUSE.md, decision 24). The command above records the file for the machine it
+//    runs on; if that file is missing, the golden tests fail and name it.
+// 2. Legacy vs adapter: SimClock (delegate) + PleasureAdapter against update(dt), same frame-time
 //    sequence and seed, identical ResponseModel and DopamineModel state at every human substep. The
 //    frame that enters ONSET ends at the scenario's own tH and kh (SimClock.settleDelegate).
 // 3. Adapter semantics: command ring, climax flag, dormancy, stop(), vitals pass-through, the
@@ -14,14 +18,17 @@
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { mulberry32 } from '../src/anatomy.js';
 import { ResponseModel, PROFILES } from '../src/response.js';
 import { DopamineModel } from '../src/dopamine.js';
 import { SimClock } from '../src/clock.js';
-import { OrgasmAdapter } from '../src/sim/orgasm-adapter.js';
+import { PleasureAdapter } from '../src/sim/pleasure-adapter.js';
 
-const GOLDEN = new URL('./golden/orgasm-legacy.json', import.meta.url);
+const GOLDEN_NAME = `pleasure-legacy.${process.arch}.json`;
+const GOLDEN = new URL(`./golden/${GOLDEN_NAME}`, import.meta.url);
+const GOLDEN_MISSING = `test/golden/${GOLDEN_NAME} is missing: record it on this ${process.arch} machine with `
+  + 'UPDATE_GOLDEN=1 node --test test/pleasure-regression.test.mjs (run in brain-system/)';
 
 // --- Trace harness (the recorder of the golden file used the same code) ---
 
@@ -175,7 +182,7 @@ function diffSnap(a, b) {
 
 describe('legacy update(dt) reproduces the pre-refactor golden traces bit for bit', () => {
   if (process.env.UPDATE_GOLDEN === '1') {
-    test('re-record test/golden/orgasm-legacy.json from the current update(dt)', () => {
+    test(`re-record test/golden/${GOLDEN_NAME} from the current update(dt)`, () => {
       const out = { format: 1, recordedFrom: `current src/response.js update(dt), re-recorded ${new Date().toISOString().slice(0, 10)}`, windowS: WINDOW_S, runs: [] };
       for (const run of RUNS) {
         const { model, dopamine } = legacyModels(run);
@@ -185,9 +192,10 @@ describe('legacy update(dt) reproduces the pre-refactor golden traces bit for bi
     });
     return;
   }
-  const golden = JSON.parse(readFileSync(GOLDEN, 'utf8'));
+  const golden = existsSync(GOLDEN) ? JSON.parse(readFileSync(GOLDEN, 'utf8')) : null;
   for (const run of RUNS) {
     test(run.id, () => {
+      assert.ok(golden, GOLDEN_MISSING);
       const g = golden.runs.find((r) => r.id === run.id);
       assert.ok(g, `golden run ${run.id} missing`);
       const { model, dopamine } = legacyModels(run);
@@ -206,6 +214,7 @@ describe('legacy update(dt) reproduces the pre-refactor golden traces bit for bi
   }
   test('negative control: another seed diverges from the golden trace', () => {
     const run = { ...RUNS[0], seconds: 10 };
+    assert.ok(golden, GOLDEN_MISSING);
     const g = golden.runs.find((r) => r.id === run.id);
     const { model, dopamine } = legacyModels({ ...run, seed: run.seed + 1 });
     const tr = traceLegacy(run, model, dopamine);
@@ -235,7 +244,7 @@ describe('adapter path equals the legacy path at every human substep (A.8 #21, B
       // Constructed with another seed and the default profile: start() must reseed and reconfigure.
       const mA = new ResponseModel({ seed: 987 });
       const dA = new DopamineModel();
-      const adapter = new OrgasmAdapter(mA, dA);
+      const adapter = new PleasureAdapter(mA, dA);
       const clock = new SimClock({ tH: 1234.5 });
       let subA = [];
       adapter.onSubstep = () => subA.push(humanState(mA, dA));
@@ -277,7 +286,7 @@ describe('adapter path equals the legacy path at every human substep (A.8 #21, B
 function makeAdapter(opts = {}) {
   const response = new ResponseModel();
   const dopamine = new DopamineModel();
-  const adapter = new OrgasmAdapter(response, dopamine);
+  const adapter = new PleasureAdapter(response, dopamine);
   const clock = new SimClock({ tH: 100 });
   adapter.start({ mode: 'demo', profile: 'single', seed: 1, ...opts });
   clock.delegate(adapter.clock);
@@ -291,7 +300,7 @@ function makeAdapter(opts = {}) {
   return { response, dopamine, adapter, clock, frame };
 }
 
-describe('OrgasmAdapter semantics (§11.14, B.4, B.13)', () => {
+describe('PleasureAdapter semantics (§11.14, B.4, B.13)', () => {
   test('command ring: one record per substep, tH monotone, last record at t1H, zero-order hold', () => {
     const { adapter, response, frame } = makeAdapter();
     let prevWritten = 0;
@@ -328,16 +337,16 @@ describe('OrgasmAdapter semantics (§11.14, B.4, B.13)', () => {
     for (let i = 1; i < ring.size; i++) assert.ok(ring.get(i).tH >= ring.get(i - 1).tH);
   });
 
-  test('climax is true only in onset and orgasm while active', () => {
+  test('climax is true only in onset and pleasure while active', () => {
     const { adapter, response, frame } = makeAdapter();
     const seen = new Set();
     for (let f = 0; f < 80 * 60; f++) {
       frame();
-      const inClimax = response.phase === 'onset' || response.phase === 'orgasm';
+      const inClimax = response.phase === 'onset' || response.phase === 'pleasure';
       assert.equal(adapter.climax, inClimax);
       if (inClimax) seen.add(response.phase);
     }
-    assert.deepEqual([...seen].sort(), ['onset', 'orgasm']);
+    assert.deepEqual([...seen].sort(), ['onset', 'pleasure']);
     adapter.stop();
     assert.equal(adapter.climax, false);
   });

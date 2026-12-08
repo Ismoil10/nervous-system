@@ -56,7 +56,7 @@ test('three states, each running a scenario the model has', () => {
     if (s.scenario) assert.ok(SIM_SCENARIOS[s.scenario], `${s.id}: scenario ${s.scenario}`);
   }
   assert.equal(simple.stateForScenario('stressor'), 'stress');
-  assert.equal(simple.stateForScenario('orgasm'), 'dopamine');
+  assert.equal(simple.stateForScenario('pleasure'), 'dopamine');
   assert.equal(simple.stateForScenario('kneeJerk'), 'calm');
   assert.equal(simple.stateForScenario(null), 'calm');
 });
@@ -86,7 +86,7 @@ test('the stress circuit names real brain regions and areas', () => {
 test('plain stage texts match the stages of the two scenarios behind Stress and Dopamine', () => {
   const real = new Set();
   for (const st of SIM_SCENARIOS.stressor.stages) real.add(`stressor:${st.name}`);
-  for (const ph of Object.values(PHASES)) real.add(`orgasm:${ph.name}`);
+  for (const ph of Object.values(PHASES)) real.add(`pleasure:${ph.name}`);
   for (const key of Object.keys(simple.PLAIN_STAGES)) assert.ok(real.has(key), `${key} is a real stage`);
   for (const key of real) assert.ok(simple.PLAIN_STAGES[key], `${key} has a plain text`);
   for (const [title, text] of Object.values(simple.PLAIN_STAGES)) {

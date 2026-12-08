@@ -49,7 +49,7 @@ export const NETWORKS = [                                                      /
 ];
 
 // A.3.5 core scenarios, then the §12.16 optional ones. repeat: offered for Repeat (§12.18);
-// seek: false for the orgasm scenario, which has only Restart (§12.2); needs: networks without
+// seek: false for the pleasure scenario, which has only Restart (§12.2); needs: networks without
 // which the scenario cannot run (§12.16).
 export const SCENARIOS = [
   { id: 'hotObject', label: 'Touching a hot object', brainOnly: 'unavailable' },
@@ -60,7 +60,7 @@ export const SCENARIOS = [
   { id: 'meal', label: 'Eating a meal', brainOnly: 'unavailable' },
   { id: 'stressor', label: 'Acute stressor', brainOnly: 'central' },
   { id: 'infection', label: 'Infection and fever', brainOnly: 'unavailable' },
-  { id: 'orgasm', label: 'Orgasm – dopamine', brainOnly: 'central', seek: false },
+  { id: 'pleasure', label: 'Pleasure – dopamine', brainOnly: 'central', seek: false },
   { id: 'valsalva', label: 'Valsalva manoeuvre', brainOnly: 'unavailable', needs: ['somatic'], optional: true },
   { id: 'coldFace', label: 'Cold face immersion', brainOnly: 'unavailable', needs: ['somatic', 'autonomic'], optional: true },
   { id: 'sleepSound', label: 'Sound during sleep', brainOnly: 'central', repeat: true, optional: true },
@@ -456,11 +456,11 @@ export class BodyHud {
     };
 
     // The A.7 defaults apply once main.js handles the body; before that the app is brain only and
-    // the orgasm scenario is the one that runs.
+    // the pleasure scenario is the one that runs.
     this.bodyMode = this.caps.body ? 'body' : 'brain';
     this.nets = Object.fromEntries(NETWORKS.map((n) => [n.id, true]));
     this.intervention = 'none';
-    this.scenarioId = this.caps.scenario ? null : 'orgasm';
+    this.scenarioId = this.caps.scenario ? null : 'pleasure';
     this.scnBlocked = {};          // id → reason, for scenarios the simulation does not provide (syncSettings)
     this.scn = { active: !this.caps.scenario, tH: 0, spanH: 0, stage: '', ticksKey: '', fillK: -1 };
     this.paused = false;
@@ -496,7 +496,7 @@ export class BodyHud {
       scnChip: $('scn-chip'), radios: Object.fromEntries(SCENARIOS.map((s) => [s.id, $(`scenario-${s.id}`)])),
       play: $('scn-play'), stop: $('scn-stop'), restart: $('scn-restart'), repeatBtn: $('scn-repeat'),
       scrub: $('scn-scrub'), progress: $('scn-progress'), fill: $('scn-fill'), ticks: $('scn-ticks'),
-      stage: $('scn-stage'), scnTime: $('scn-time'), seed: $('scn-seed'), orgasm: $('scn-orgasm'),
+      stage: $('scn-stage'), scnTime: $('scn-time'), seed: $('scn-seed'), pleasure: $('scn-pleasure'),
       timeReadout: $('time-readout'), timeHuman: $('time-human'), presets: q('#time-preset button[data-preset]'),
       rate: $('time-rate'), rateVal: $('time-rate-val'), auto: $('time-auto-auto'), lock: $('time-auto-lock'),
       timePause: $('time-pause'),
@@ -1048,7 +1048,7 @@ export class BodyHud {
       if (r.checked !== (sc.id === this.scenarioId)) r.checked = sc.id === this.scenarioId;
     }
     const sc = scenarioById(this.scenarioId);
-    e.orgasm.hidden = this.scenarioId !== 'orgasm';
+    e.pleasure.hidden = this.scenarioId !== 'pleasure';
     e.repeatBtn.hidden = !(sc && sc.repeat);
     this._applyScenarioAvailability();
     this._showScenarioControls();
@@ -1359,8 +1359,8 @@ export class BodyHud {
     btn.title = ok ? '' : why;
   }
 
-  get scenarioIsOrgasm() {
-    return this.scenarioId === 'orgasm';
+  get scenarioIsPleasure() {
+    return this.scenarioId === 'pleasure';
   }
 
   // Head chips and state echoes run every update; dropdown bodies only while open.

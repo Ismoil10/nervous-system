@@ -1,14 +1,14 @@
 // Brain System runtime (research/ANALYSIS.md B.6, B.9–B.13, §11.7, §11.10, §11.14): the DOM-free part
-// of the frame loop. One Runtime owns the clock, the orgasm adapter with its two legacy models, the
+// of the frame loop. One Runtime owns the clock, the pleasure adapter with its two legacy models, the
 // kernel with all seven network plugins and the scenario player, and turns HUD actions into model
 // actions. main.js adds rendering, the camera and the HUD; the headless tests drive the same object.
 //
-// Frame (B.6 steps 1–6). The first three calls are the per-tick contract of the orgasm scenario and
-// keep the order of the post-port app (orgasm-regression.test.mjs): the clock proposes [t0H, t0H + h],
+// Frame (B.6 steps 1–6). The first three calls are the per-tick contract of the pleasure scenario and
+// keep the order of the post-port app (pleasure-regression.test.mjs): the clock proposes [t0H, t0H + h],
 // the adapter runs the legacy substeps over it and settles the delegate, the dopamine layer filters in
 // screen time. The kernel then follows on the same tH axis through the scenario player (snapshot
 // marks, run end), within its CPU budget (§11.7 time slicing), and the clock commits the tH reached.
-// While the orgasm delegate holds the clock the kernel carries any unfinished remainder into the next
+// While the pleasure delegate holds the clock the kernel carries any unfinished remainder into the next
 // frame; once that backlog exceeds one frame it runs past its budget instead of falling further
 // behind (§11.14, B.6 step 5).
 //
@@ -27,14 +27,14 @@ import { plugin as enteric } from './enteric.js';
 import { plugin as endocrine } from './endocrine.js';
 import { plugin as immune } from './immune.js';
 import { ScenarioPlayer, SCENARIOS, SCENARIO_IDS } from './scenarios.js';
-import { OrgasmAdapter } from './orgasm-adapter.js';
+import { PleasureAdapter } from './pleasure-adapter.js';
 import * as interventions from './interventions.js';
 import { makeStimulus, resolveSite } from './stimuli.js';
 import { SimClock, PARAMS as CLOCK, PRESETS, descentH } from '../clock.js';
 import { ResponseModel, PHASES } from '../response.js';
 import { DopamineModel } from '../dopamine.js';
 
-// Plugin order as test/orgasm-switched.test.mjs (the kernel sorts by each plugin's `order`).
+// Plugin order as test/pleasure-switched.test.mjs (the kernel sorts by each plugin's `order`).
 export const PLUGINS = [brainnet, sensory, somatic, autonomic, enteric, endocrine, immune];
 
 export const PARAMS = {
@@ -61,7 +61,7 @@ const STATES = ['wakeAlert', 'wakeRelaxed', 'n1', 'n2', 'n3', 'rem'];   // Brain
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
-// §11.14 HUD vitals (as test/orgasm-switched.test.mjs hudVitals): pass-through from vitals() with every
+// §11.14 HUD vitals (as test/pleasure-switched.test.mjs hudVitals): pass-through from vitals() with every
 // network on, the kernel's CV readouts with a network off, null in brain-only mode.
 export function hudVitals(adapter, k) {
   if (!k.bodyOn || adapter.bodyMode === 'brain') return null;
@@ -85,7 +85,7 @@ export class Runtime {
 
     this.model = new ResponseModel({ seed: s });
     this.dopamine = new DopamineModel();
-    this.adapter = new OrgasmAdapter(this.model, this.dopamine);
+    this.adapter = new PleasureAdapter(this.model, this.dopamine);
     this.adapter.setBodyMode(this.bodyMode);
     for (const n of NET_IDS) this.adapter.setNet(n, this.nets[n]);
     k.setExternalCommands(this.adapter);
@@ -94,7 +94,7 @@ export class Runtime {
     this.brainnet = k.plugin('brainnet');
 
     this.scenarioId = null;
-    this.orgasmMode = this.model.mode;   // the scn-orgasm mode chosen in the HUD (restored on start, B.13)
+    this.pleasureMode = this.model.mode;   // the scn-pleasure mode chosen in the HUD (restored on start, B.13)
     this.intervention = null;            // HUD preset payload or null
     this.kernelMs = 0;
     this.overBudget = false;
@@ -135,7 +135,7 @@ export class Runtime {
   }
 
   // ---- Scenarios (B.12, B.13) ------------------------------------------------------------------------
-  get orgasmActive() { return this.adapter.active; }
+  get pleasureActive() { return this.adapter.active; }
   get playing() { return this.adapter.active || this.player.active; }
 
   select(id) {
@@ -144,14 +144,14 @@ export class Runtime {
     this.stop();
     this.scenarioId = next;
     this.player.select(next);
-    if (next === 'orgasm') this._startOrgasm();   // choosing the orgasm scenario starts it (B.13)
+    if (next === 'pleasure') this._startPleasure();   // choosing the pleasure scenario starts it (B.13)
     return true;
   }
 
   play(id = this.scenarioId) {
     if (id !== this.scenarioId) this.select(id);
     if (!this.scenarioId) return false;
-    if (this.scenarioId === 'orgasm') { this._startOrgasm(); return true; }
+    if (this.scenarioId === 'pleasure') { this._startPleasure(); return true; }
     if (!this.player.play()) return false;
     this._afterReset();
     return true;
@@ -159,7 +159,7 @@ export class Runtime {
 
   restart() { return this.play(); }
 
-  repeat() { return this.scenarioId && this.scenarioId !== 'orgasm' ? this.player.repeat() : false; }
+  repeat() { return this.scenarioId && this.scenarioId !== 'pleasure' ? this.player.repeat() : false; }
 
   stop() {
     if (this.adapter.active) {
@@ -170,16 +170,16 @@ export class Runtime {
   }
 
   seek(tH) {
-    if (!this.scenarioId || this.scenarioId === 'orgasm') return false;
+    if (!this.scenarioId || this.scenarioId === 'pleasure') return false;
     const ok = this.player.seek(tH);
     if (ok) { this._resetLog(); this.clearTrace(); }
     return ok;
   }
 
-  _startOrgasm() {
+  _startPleasure() {
     this.player.stop();
     const { model, dopamine } = this;
-    this.adapter.start({ mode: this.orgasmMode, profile: model.profileId, hypothesis: dopamine.hypothesis, seed: this.seed });
+    this.adapter.start({ mode: this.pleasureMode, profile: model.profileId, hypothesis: dopamine.hypothesis, seed: this.seed });
     this.clock.delegate(this.adapter.clock);
     this.clock.markEpoch();
   }
@@ -228,8 +228,8 @@ export class Runtime {
   scenarioHud() {
     const id = this.scenarioId;
     if (!id) return null;
-    if (id === 'orgasm') {
-      return { id, label: SCENARIOS.orgasm.label, active: this.adapter.active, tH: this.clock.tH - this.clock.epochH, spanH: 0,
+    if (id === 'pleasure') {
+      return { id, label: SCENARIOS.pleasure.label, active: this.adapter.active, tH: this.clock.tH - this.clock.epochH, spanH: 0,
         stage: this.adapter.active ? PHASES[this.model.phase].name : '', stages: [], checkpoints: [], seed: this.seed, adapter: true, seek: false, repeat: false };
     }
     return this.player.hud();

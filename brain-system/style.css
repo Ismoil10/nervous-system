@@ -408,7 +408,7 @@ dd { margin: 0; flex: none; font-variant-numeric: tabular-nums; text-align: righ
   border-color: rgba(188, 205, 255, 0.45);
   color: #eef2ff;
 }
-/* Fire is a cool neutral: amber stays reserved for dopamine and the orgasm scenario's Stimulate. */
+/* Fire is a cool neutral: amber stays reserved for dopamine and the pleasure scenario's Stimulate. */
 .primary { background: rgba(188, 205, 255, 0.14); border-color: rgba(188, 205, 255, 0.4); color: #eef2ff; }
 .primary:hover { background: rgba(188, 205, 255, 0.22); }
 .readout:not([hidden]) { margin-top: -4px; }
@@ -420,7 +420,7 @@ dd { margin: 0; flex: none; font-variant-numeric: tabular-nums; text-align: righ
 .pill.burst.pause { color: var(--soft); border-color: currentColor; }
 .btn-row.quad { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
 .time-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-.orgasm-block { display: grid; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.pleasure-block { display: grid; gap: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 
 /* Disabled and greyed controls (aria-disabled keeps a remembered state readable). */
 button:disabled, select:disabled, input:disabled,

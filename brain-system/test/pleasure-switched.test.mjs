@@ -1,6 +1,6 @@
-// Orgasm scenario, switched-mode vitals (research/ANALYSIS.md §11.14, §12.14 orgasm row, A.8 #21,
-// B.13, B.14 orgasm-regression row, phase 5).
-// The OrgasmAdapter runs the legacy ResponseModel/DopamineModel on the scenario clock and writes one
+// Pleasure scenario, switched-mode vitals (research/ANALYSIS.md §11.14, §12.14 pleasure row, A.8 #21,
+// B.13, B.14 pleasure-regression row, phase 5).
+// The PleasureAdapter runs the legacy ResponseModel/DopamineModel on the scenario clock and writes one
 // command record per substep; the kernel (all seven plugins) advances to the same tH and reads the
 // record zero-order hold (k.command). The HUD vitals follow the §11.14 rule, `hudVitals` below:
 //   all networks on        hr, rr, sbp, dbp pass through from vitals() — the regression is exact
@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { ResponseModel } from '../src/response.js';
 import { DopamineModel } from '../src/dopamine.js';
 import { SimClock } from '../src/clock.js';
-import { OrgasmAdapter } from '../src/sim/orgasm-adapter.js';
+import { PleasureAdapter } from '../src/sim/pleasure-adapter.js';
 import { Kernel } from '../src/sim/kernel.js';
 import { buildGraph, NET_IDS } from '../src/sim/graph.js';
 import { plugin as brainnet } from '../src/sim/brainnet.js';
@@ -44,7 +44,7 @@ function rig({ off = [], brain = false, commands = true } = {}) {
   if (brain) k.set('bodyMode', 0);
   k.settle({});
   const response = new ResponseModel(), dopamine = new DopamineModel();
-  const adapter = new OrgasmAdapter(response, dopamine);
+  const adapter = new PleasureAdapter(response, dopamine);
   for (const n of off) adapter.setNet(n, false);
   if (brain) adapter.setBodyMode('brain');
   const clock = new SimClock({ tH: k.t });
@@ -74,7 +74,7 @@ function play(r, names, frames = FRAMES) {
   return { peak, low, phases };
 }
 
-describe('switched-mode vitals of the orgasm scenario (§11.14, §12.14)', () => {
+describe('switched-mode vitals of the pleasure scenario (§11.14, §12.14)', () => {
   test('all networks on: HUD vitals equal the legacy vitals() at every frame, and the command record leaves the kernel untouched', () => {
     const r = rig(), r0 = rig({ commands: false });
     // The legacy update(dt) path, same seed and frame times.

@@ -22,7 +22,7 @@ When this file disagrees with older notes in `.handoff/`, this file wins. `RESUM
 the resume prompt. `HANDOFF-PROMPT.md` and `RESUME-ON-WINDOWS.md` are superseded.
 
 The specification is `brain-system/research/ANALYSIS.md`. Appendix A is the binding contract; Appendix B
-is the implementation plan. The orgasm scenario's internals are in `brain-system/research/DOPAMINE.md`.
+is the implementation plan. The pleasure scenario's internals are in `brain-system/research/DOPAMINE.md`.
 
 ---
 
@@ -30,8 +30,8 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
 
 | # | Stage | Status | "Done" was checked against |
 |---|---|---|---|
-| 1 | Phase 0a, tests green, goldens from the post-port legacy path | **Done** (Mac) | `dopamine.test.mjs`, `orgasm-regression.test.mjs` |
-| 2 | App driven through `OrgasmAdapter` and `SimClock` | **Done** (Mac) | Browser check; regression test |
+| 1 | Phase 0a, tests green, goldens from the post-port legacy path | **Done** (Mac) | `dopamine.test.mjs`, `pleasure-regression.test.mjs` |
+| 2 | App driven through `PleasureAdapter` and `SimClock` | **Done** (Mac) | Browser check; regression test |
 | 3 | Phase 2–3 modules and the B.14 tests | **Done** (Mac) | Their tests |
 | 3b | TypeScript contracts through JSDoc | **Done** (Mac) | `npm run typecheck` exit 0 |
 | 4 | Five network modules and interventions as `graph.js` plugins | **Done** (Mac) | Workflow, two skeptics, fixer, suite |
@@ -45,16 +45,16 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
 - a touch on the right palm reached `s1.hand` at 22 ms with 163 packets, and the clock descended to
   ×1/200;
 - `hotObject` and `loudSound` ran through their stages on their keyframed clocks;
-- `?body=0&scenario=orgasm` passed Baseline → Orgasm with vitals "—", HUD dimming and auto-spin stop at
+- `?body=0&scenario=pleasure` passed Baseline → Pleasure with vitals "—", HUD dimming and auto-spin stop at
   the climax;
 - after the fixes: the body is clearly visible from Whole body to Thorax; zoom-to-cursor and pan were
-  checked numerically; the default load plays the orgasm demo, and `?scenario=none` opens at rest.
+  checked numerically; the default load plays the pleasure demo, and `?scenario=none` opens at rest.
 
 ## 2. What was built on Windows
 
 **Stage 5 integration** (commit `2d6e9aa`):
-- `src/sim/runtime.js` (new) is the DOM-free frame loop. It holds SimClock, the OrgasmAdapter, the Kernel
-  with all seven plugins (the adapter's command ring is its orgasm command source) and the
+- `src/sim/runtime.js` (new) is the DOM-free frame loop. It holds SimClock, the PleasureAdapter, the Kernel
+  with all seven plugins (the adapter's command ring is its pleasure command source) and the
   ScenarioPlayer, plus the HUD actions. The per-tick contract is kept:
   ```js
   clock.setAdaptiveTarget(isFinite(k.khTarget()) ? k.khTarget() : khIdle);
@@ -80,7 +80,7 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
   overlay members.
 - `src/renderer.js`: a Skeleton toggle.
 - `src/ui-body.js`: `setToggleAvailable`, which greys toggles the renderer cannot draw.
-- `test/runtime.test.mjs` (6 tests): the orgasm run through the runtime is bit-identical to the old loop.
+- `test/runtime.test.mjs` (6 tests): the pleasure run through the runtime is bit-identical to the old loop.
 - README rewritten.
 
 **Fixes from the user's first browser review** (same commit):
@@ -90,7 +90,7 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
   - a right or middle drag, a Shift/Ctrl drag or a two-finger drag pans;
   - a double click flies halfway in;
   - a camera test was added to `test/shaders.test.mjs`.
-- Dopamine waves at load: the app opens playing the orgasm scenario again (§3).
+- Dopamine waves at load: the app opens playing the pleasure scenario again (§3).
 
 **Stage 6 fact-check** (workflow, 9 agents, script `.handoff/workflows/brain-system-analysis-factcheck-r2.js`):
 - Four lenses (sonnet, high): anatomy/rendering/safety, neural physiology, visceral physiology, and
@@ -106,15 +106,15 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
 ## 3. Decisions of the user
 
 **Made on Windows (4–5 November 2026):**
-1. **Golden traces are platform-specific.** `test/golden/orgasm-legacy.json` was re-recorded on Windows
+1. **Golden traces are platform-specific.** `test/golden/pleasure-legacy.x64.json` was re-recorded on Windows
    x64 (Node 26.13) with the user's approval, before any stage-5 change. The Mac (arm64) golden differed only
    in the last bits of floating-point state, with one snapshot value off by 1 ulp. The legacy-vs-adapter
    identity tests passed throughout. On another CPU architecture the four golden tests may fail the same
    way: tell the user and ask before re-recording. Never re-record to make a code change pass.
-2. **Brain-only orgasm = the §11.14 central form.** With `?body=0` the κ coupling is removed, so onset comes
+2. **Brain-only climax = the §11.14 central form.** With `?body=0` the κ coupling is removed, so onset comes
    later (55.2 s vs 43.1 s screen time at 60 fps) and the vitals read "—". With every network on in
    whole-body mode, the traces equal the legacy path. ANALYSIS.md B.5 was amended to match.
-3. **The app opens playing the orgasm scenario** in demo mode on the Dopamine system view, as it did before
+3. **The app opens playing the pleasure scenario** in demo mode on the Dopamine system view, as it did before
    the whole-body build. `?scenario=none` opens at rest on the Upper body view. ANALYSIS.md §1, §13, A.7 and
    B.9 were amended to match (`DEFAULT_SCENARIO` in `main.js`).
 4. **Body brightness** `tune.body` = 6 [model, browser check].
@@ -140,7 +140,7 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
      an overlay ×2.2 on the circuit and ×0.45 elsewhere, plus a blue BrainNet tint, scaled by the
      adrenaline meter. Without it the stressor changed only hormones and the heart rate; the scene
      stayed almost unchanged (`kernel.display` is empty and `setOrgans` is never called).
-   - Dopamine plays the orgasm demo.
+   - Dopamine plays the pleasure demo.
    - The full HUD stays behind `?advanced=1`, with nothing deleted.
    - `<body>` carries no HUD class in the markup: main.js adds `hud-simple`. A browser that keeps an
      old cached `main.js` then still shows a working full HUD instead of a dead simple one. This was
@@ -447,6 +447,63 @@ is the implementation plan. The orgasm scenario's internals are in `brain-system
     Next decision for the user: whether the lungs now read crisply on 8768, and whether × 3 and the
     particles suit them.
 
+**Made on the Mac on 8 December 2026:**
+
+24. **The scenario is renamed "pleasure".** The user asked that the word for the climax phase be
+    removed from the whole system, and that the simulation and its animations stay as they are.
+    Their choices:
+    - **Names become `pleasure`:**
+      - the scenario id and the `?scenario=` value;
+      - the climax phase's id and its display name, 'Pleasure';
+      - `PleasureAdapter` in `src/sim/pleasure-adapter.js`;
+      - the DOM ids `scenario-pleasure` and `scn-pleasure`, and the CSS class `.pleasure-block`;
+      - the test files `test/pleasure-regression.test.mjs` and `test/pleasure-switched.test.mjs`;
+      - the HUD label 'Pleasure – dopamine'.
+    - **Text that means the physiological event** says "climax". "Climax", "arousal" and the other
+      phase names are unchanged.
+    - **Captures:**
+      - the Wikipedia capture of the article on the climax phase is deleted. Its ten citations in
+        `RESPONSE.md` now point to other captures, or are marked "claim not re-sourced";
+      - in six other captures the word is replaced in square brackets, and every line keeps its
+        number (`brain-system/raw/REDACTIONS.md`).
+    - **Everywhere else** the same rules apply:
+      - `ANALYSIS.md` (Appendix A revised), `DOPAMINE.md`, `RESPONSE.md`, `LUNGS.md` and `HEART.md`;
+      - `README.md` and `.handoff/`;
+      - the three files in `docs/` on this Mac. The folder is not tracked by git, so a copy on
+        another computer is not changed;
+      - the graph-scout agent and `graphify-out/`.
+      The git-ignored graph snapshots, backups and AST cache are deleted.
+    - **No alias.** An old link with the former scenario value now opens at rest.
+    - **Git history** is not rewritten.
+
+    **Nothing in the simulation changed.** A script compared the code before the rename (`73c6b2e`)
+    with the code after it, on arm64 and on x64 (Node under Rosetta). Only the names differ; every
+    number is the same bit for bit:
+    - at all 42,790 human substeps of the four golden runs;
+    - over 150 s of the whole Runtime, in whole-body and brain-only modes;
+    - for the kernel state every frame, and its full snapshot every 5 s.
+
+    **Golden traces, one file per architecture** (the user's choice; it replaces the plan in §6):
+    - The test reads `test/golden/pleasure-legacy.<process.arch>.json`.
+    - `UPDATE_GOLDEN=1 node --test test/pleasure-regression.test.mjs` records the file for the
+      machine it runs on.
+    - The hash includes key names and strings, so the rename needed new files.
+
+    The two files:
+    - **`pleasure-legacy.arm64.json`** was recorded on the Mac after the proof. It matches the arm64
+      golden at `71e27cd`: the screen-time hashes of all 208 windows are equal, and so are its 46
+      readable snapshots. Only the hashes that include names differ. All 17 regression tests pass on
+      the Mac, and the whole suite has no failure there.
+    - **`pleasure-legacy.x64.json`** is the former Windows file, with its phase names renamed. Its
+      hashes predate the rename, so its four golden runs fail on x64 until it is re-recorded.
+      **On the Windows x64 machine, re-record it once:**
+      1. run the command above;
+      2. check that its 46 snapshots equal those of the previous file;
+      3. commit it.
+
+      x64 Node under Rosetta on the Mac reproduces only two of the four Windows runs, so it cannot
+      stand in for Windows.
+
 **Carried over from the Mac session (still binding):**
 - **Types:** JSDoc only, through `// @ts-check` per file, `src/sim/contracts.d.ts` and `tsc -p .` with
   noEmit. No React, no `.ts`, no build step, no typescript dependency in `package.json` (`tsc` 7.0.2 must be
@@ -508,6 +565,7 @@ the code of `2d6e9aa` plus the stage-6 ANALYSIS.md edits:
 | Mac, lungs and respiratory system (decision 22; `airway-tree` 14, `breath` 10, `lungs` 9, respiration 7, monitor 2 new tests) | 653 | 621 | 4 (golden, platform bits) | 28 |
 | Mac, lungs second pass: upper airway, sharpness, visible breathing (decision 23; `lungs` 10, `breath` 9) | 654 | 622 | 4 (golden, platform bits) | 28 |
 | Mac, lungs: breathing gate (seg == 0) and the airway head fade fixed (decision 23; `lungs` 12) | 656 | 624 | 4 (golden, platform bits) | 28 |
+| Mac, the rename to "pleasure" and the arm64 golden (decision 24) | 656 | 628 | 0 | 28 |
 
 The last row was checked on the Mac on 5 November, after the merge, with graphify 0.9.95. On that run,
 `npm run typecheck` exited 0 and the graph gate tests passed 103 of 103. The rebuilt `graph.json` was
@@ -573,16 +631,11 @@ verified as a whole. Its last action was recording the simulated IL-10 peak (§1
 - **Two refuted issues** (§6.10 contact-heat timing; §11.11 cortisol brake on immune cells) need no
   change.
 
-**Golden traces per architecture** (the user's decision, under decision 1):
-- The arm64 golden from `71e27cd` (`test/golden/orgasm-legacy.json` there) passed all 17
-  orgasm-regression tests against this code on the Mac. It was checked on 5 November, in a throwaway
-  worktree.
-- One golden per architecture would end the four failures on either machine with no re-recording and no
-  looser tolerance:
-  - `orgasm-legacy.arm64.json`, taken from `71e27cd`;
-  - `orgasm-legacy.x64.json`, today's file;
-  - the test picks one by `process.arch`.
-- Ask the user before doing it.
+**Golden traces per architecture:** done on 8 December 2026 (decision 24).
+- The earlier plan was to reuse the single golden file at `71e27cd` (since renamed). It could not
+  survive the rename, because the hash includes key names and strings.
+- The Mac now has its own file, `pleasure-legacy.arm64.json`, recorded after a bit-for-bit proof.
+- **Open:** re-record `pleasure-legacy.x64.json` once on the Windows x64 machine.
 
 **From the stage 5 integration** (for the stage 8 review and browser check):
 - **Model cost:**
@@ -663,7 +716,7 @@ Time estimates assume a working session at Opus high, without usage-limit pauses
    - Merge with graphify's `--update` flow, as `graphify-body-sources.js` does.
    - Run `/graph-usage` afterwards.
 5. **Stage 8a, code review** (1–1.5 h, **workflow**):
-   - Adapt `.handoff/workflows/orgasm-brain-review.js` to the whole Brain System and both specs.
+   - Adapt `.handoff/workflows/pleasure-brain-review.js` to the whole Brain System and both specs.
    - Lenses: model fidelity, render correctness, anatomy/safety/content, performance/robustness (start from
      the §6 stage-5 list), switch semantics.
    - Two skeptics per finding; a fixer re-runs `npm test` and `npm run typecheck`.
@@ -673,7 +726,7 @@ Time estimates assume a working session at Opus high, without usage-limit pauses
    - Check brain only vs whole body.
    - Check every network switch on and off with a probe stimulus, and the stimulus panel.
    - Run every scenario (hotObject, kneeJerk, loudSound, brightLight, standUp, stressor, meal, infection,
-     orgasm) and `?body=0&scenario=orgasm`.
+     pleasure) and `?body=0&scenario=pleasure`.
    - Check the 375-px layout, reduced motion, and that there are no console errors.
    - Save screenshots to `brain-system/screenshots/`.
 7. **Wrap-up** (15 min): `graphify update .`, `/graph-usage`, and a report of what is verified and what is
@@ -687,7 +740,7 @@ Total: about 4–6 hours, plus any approved re-calibrations.
 |---|---|---|
 | `.handoff/workflows/brain-system-analysis-factcheck-r2.js` | Stage 6 (four lenses → one skeptic per lens → editor; ≤ 9 agents) | Ran on Windows as `wf_af6b84e2-a38`. Its SCRATCH path is the Windows session scratchpad; change it before reuse |
 | `.handoff/workflows/graphify-project-docs.js`, `graphify-body-sources.js` | Stage 7 | Paths stale (old `galaxy` folder) |
-| `.handoff/workflows/orgasm-brain-review.js` | Stage 8a | Paths stale; widen the scope to the whole Brain System |
+| `.handoff/workflows/pleasure-brain-review.js` | Stage 8a | Paths stale; widen the scope to the whole Brain System |
 | `.handoff/workflows/brain-system-networks.js` | Stage 4 | Mac `ROOT`; reference only |
 | `.handoff/workflows/brain-system-build.js`, `brain-system-analysis-verify.js`, `brain-system-dopamine-verify.js`, `brain-system-research.js` | Earlier work | Reference only |
 

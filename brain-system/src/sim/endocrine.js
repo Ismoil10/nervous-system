@@ -17,7 +17,7 @@
 //     stand-in cmd = 1 + G_adr·u_stress reproduces the §12.11 input profile (×4.12 peak).
 //   Posterior pituitary (§9.7): avpRel relaxes (t½ 15 min) toward g_ne·(1 + g_aut·K_baro·max(0, fall − 0.10)/0.10)
 //     + (1 − g_ne), fall = (MAP_rest − map)/MAP_rest (baroreceptor-driven AVP, autonomic ∧ neuroendocrine);
-//     oxytocinRel (t½ 3 min) holds its basal command (no driver in §12; DOPAMINE.md owns the orgasm case).
+//     oxytocinRel (t½ 3 min) holds its basal command (no driver in §12; DOPAMINE.md owns the pleasure case).
 //   RAAS (§9.7): raas relaxes (τ 2 min rising, 15 min falling) toward g_ne·cmd + (1 − g_ne),
 //     cmd = 1 + k_P·max(0, fall) + k_sym·g_aut·(tone.symSpl / rest − 1): renal perfusion plus a renal
 //     sympathetic share (§11.13).

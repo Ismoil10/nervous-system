@@ -15,7 +15,7 @@ import { R, REGION_COUNT } from '../src/anatomy.js';
 const F = Object.fromEntries(FIELDS.map((f, i) => [f.id, i]));
 const P = Object.fromEntries(POPS.map((p, i) => [p.id, i]));
 const DELTA = 0.05;                     // §9.7: human-time step of the Node suite (s)
-const STIM_ON = 60;                     // §6.9 reference: S = 1 from 60 s until the orgasm end
+const STIM_ON = 60;                     // §6.9 reference: S = 1 from 60 s until the climax end
 const near = (x, target, rel = 0.2) => Math.abs(x - target) <= rel * Math.abs(target);
 const fmt = (x, n = 3) => Number(x).toFixed(n);
 
@@ -49,7 +49,7 @@ const at = (tr, t) => tr.find((s) => s.t >= t - 1e-9);
 const argmax = (arr, fn) => arr.reduce((a, s) => (fn(s) > fn(a) ? s : a));
 const argmin = (arr, fn) => arr.reduce((a, s) => (fn(s) < fn(a) ? s : a));
 
-// §6.9 reference stimulus: S = 1 from 60 s until the orgasm end, then 0. Runs to baseline re-entry.
+// §6.9 reference stimulus: S = 1 from 60 s until the climax end, then 0. Runs to baseline re-entry.
 const refStim = (t, m, mk) => (t >= STIM_ON && !mk.resolutionEarly ? 1 : 0);
 const memo = new Map();
 function reference(hypothesis = 'sustained') {
@@ -187,7 +187,7 @@ describe('DOPAMINE.md §6.9 rows (deterministic reference, human time, Δ = 0.05
     assert.ok(near(Math.max(...cl.map((s) => s.C[F.dStriatum])), 45.4), 'dorsal striatum');
     assert.ok(near(Math.max(...cl.map((s) => s.C[F.naccShell])), 46.8), 'shell');
     // Ripple: detrended peak-to-peak of the core within each regular contraction interval.
-    const t0 = ref.marks.orgasm[0];
+    const t0 = ref.marks.pleasure[0];
     const times = [0, 0.80, 1.60, 2.40, 3.26, 4.20, 5.21, 6.29, 7.47];
     for (let k = 0; k + 1 < times.length; k++) {
       const seg = ref.tr.filter((s) => s.t >= t0 + times[k] && s.t < t0 + times[k + 1]);
@@ -202,7 +202,7 @@ describe('DOPAMINE.md §6.9 rows (deterministic reference, human time, Δ = 0.05
     dip: { 0.5: 1.10, 1: 1.04, 2: 0.98, 5: 0.96, 10: 1.00, 20: 1.02 },
   };
   for (const hyp of ['sustained', 'dip']) {
-    test(`row 10 (${hyp}): NAcc falls from its plateau level after the orgasm, on the §6.9 course`, () => {
+    test(`row 10 (${hyp}): NAcc falls from its plateau level after the climax, on the §6.9 course`, () => {
       const ref = reference(hyp);
       const te = ref.marks.resolutionEarly[0];
       const plat = mean(plateauOf(ref), (s) => ratio(s, 'naccCore'));
@@ -221,7 +221,7 @@ describe('DOPAMINE.md §6.9 rows (deterministic reference, human time, Δ = 0.05
     });
   }
 
-  test('row 11: MPOA after the orgasm (0.81–0.83× at +0.5–2 min, 0.88× at +5 min, 1.0× by ~20 min)', () => {
+  test('row 11: MPOA after the climax (0.81–0.83× at +0.5–2 min, 0.88× at +5 min, 1.0× by ~20 min)', () => {
     const ref = reference();
     const te = ref.marks.resolutionEarly[0];
     for (const [min, x] of [[0.5, 0.82], [2, 0.82], [5, 0.88], [20, 1.0]]) {
@@ -278,9 +278,9 @@ describe('DOPAMINE.md §6.9 rows (deterministic reference, human time, Δ = 0.05
     assert.ok(near(ratio(at(tr, tOff + 300), 'naccCore'), 1.05), '+5 min');
   });
 
-  test('row 16: repeated orgasms with stimulation held (multiple profile): 10 orgasms in 2,000 s, ŵ 0.50 → 0.79, no runaway', () => {
+  test('row 16: repeated climaxes with stimulation held (multiple profile): 10 climaxes in 2,000 s, ŵ 0.50 → 0.79, no runaway', () => {
     const { marks, d, tr } = humanRun({ profile: 'multiple', T: STIM_ON + 2000, S: (t) => (t >= STIM_ON ? 1 : 0) });
-    assert.equal(marks.orgasm.length, 10);
+    assert.equal(marks.pleasure.length, 10);
     assert.ok(near(d.w, 0.79, 0.05), `ŵ ${fmt(d.w)}`);
     assert.ok(Math.max(...tr.map((s) => ratio(s, 'naccCore'))) < 4.0, 'no runaway');
   });
@@ -308,7 +308,7 @@ describe('DOPAMINE.md §6.9 rows (deterministic reference, human time, Δ = 0.05
     FIELDS.forEach((f, j) => assert.ok(Math.abs(d.C[j] / f.C0 - 1) < 0.15, `${f.id} ${fmt(d.C[j] / f.C0)}× at baseline re-entry`));
   });
 
-  test('row 20: deterministic θ 8.12 min; baseline re-entered 94.4 min after the orgasm end; R(60 min) = 0.47', () => {
+  test('row 20: deterministic θ 8.12 min; baseline re-entered 94.4 min after the climax end; R(60 min) = 0.47', () => {
     const ref = reference();
     const te = ref.marks.resolutionEarly[0];
     assert.ok(near((ref.marks.onset[0] - STIM_ON) / 60, 8.12, 0.02), `θ ${fmt((ref.marks.onset[0] - STIM_ON) / 60)} min`);
@@ -357,7 +357,7 @@ describe('DOPAMINE.md §9.7 demo mode in screen time at 10, 30, 60 and 240 fps',
   test('ONSET lasts exactly 2.5 s on screen at every frame rate', () => {
     for (const fps of [10, 30, 60, 240]) {
       const { phases } = demo(fps);
-      const a = phases.find((p) => p.phase === 'onset'), b = phases.find((p) => p.phase === 'orgasm');
+      const a = phases.find((p) => p.phase === 'onset'), b = phases.find((p) => p.phase === 'pleasure');
       assert.ok(a && b, `${fps} fps: no climax`);
       assert.ok(Math.abs(b.tS - a.tS - 2.5) <= 1 / fps + 1e-9, `${fps} fps: ${fmt(b.tS - a.tS, 4)} s`);
     }
@@ -370,7 +370,7 @@ describe('DOPAMINE.md §9.7 demo mode in screen time at 10, 30, 60 and 240 fps',
     }
   });
 
-  test('§9.6 timeline at 60 fps: ignition at 51.7 s, orgasm end at 69.8 s, baseline at 131.3 s of screen time', () => {
+  test('§9.6 timeline at 60 fps: ignition at 51.7 s, climax end at 69.8 s, baseline at 131.3 s of screen time', () => {
     const { phases } = demo(60);
     const tOf = (ph) => phases.find((p) => p.phase === ph).tS;
     assert.ok(Math.abs(tOf('excitement') - 3.0) < 0.1);
@@ -387,7 +387,7 @@ describe('DOPAMINE.md §9.7 demo mode in screen time at 10, 30, 60 and 240 fps',
       const E = [];
       const { m } = demoRun({
         fps: 60, seconds: 75, pulseLocked,
-        perFrame: (tS, mm, d) => { if (mm.phase === 'orgasm') E.push({ t: mm.train.t, core: d.vis.E[F.naccCore], ds: d.vis.E[F.dStriatum] }); },
+        perFrame: (tS, mm, d) => { if (mm.phase === 'pleasure') E.push({ t: mm.train.t, core: d.vis.E[F.naccCore], ds: d.vis.E[F.dStriatum] }); },
       });
       const times = m.train.times;
       for (let k = 0; k + 1 < times.length && k < 8; k++) {
@@ -442,10 +442,10 @@ describe('DOPAMINE.md §9.7 demo mode in screen time at 10, 30, 60 and 240 fps',
 describe('DOPAMINE.md §9.7 multiple profile in demo mode', () => {
   test('after the second peak the cycle passes RESOLUTION_EARLY → LATE → RECOVERY → BASELINE (≈ 165 s)', () => {
     const { phases } = demoRun({ fps: 60, seconds: 200, profile: 'multiple' });
-    const orgasms = phases.map((p, i) => (p.phase === 'orgasm' ? i : -1)).filter((i) => i >= 0);
-    assert.ok(orgasms.length >= 2, 'two peaks');
-    assert.ok(Math.abs(phases[orgasms[1]].tS - phases[orgasms[0]].tS - 33.4) < 0.5, 'second peak 33.4 s later');
-    const after = phases.slice(orgasms[1] + 1);
+    const pleasures = phases.map((p, i) => (p.phase === 'pleasure' ? i : -1)).filter((i) => i >= 0);
+    assert.ok(pleasures.length >= 2, 'two peaks');
+    assert.ok(Math.abs(phases[pleasures[1]].tS - phases[pleasures[0]].tS - 33.4) < 0.5, 'second peak 33.4 s later');
+    const after = phases.slice(pleasures[1] + 1);
     assert.deepEqual(after.slice(0, 4).map((p) => p.phase), ['resolutionEarly', 'resolutionLate', 'recovery', 'baseline']);
     assert.ok(Math.abs(after[3].tS - 164.6) < 1, `baseline at ${fmt(after[3].tS, 1)} s`);
   });

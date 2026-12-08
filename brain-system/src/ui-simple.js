@@ -14,12 +14,12 @@
 const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 
 // The three emotional states and the model run behind each: Calm stops every scenario; Stress plays
-// the acute psychosocial stressor (scenarios.js `stressor`); Pleasure plays the orgasm scenario in
+// the acute psychosocial stressor (scenarios.js `stressor`); Pleasure plays the pleasure scenario in
 // demo mode, the model's strongest dopamine release (DOPAMINE.md).
 export const STATES = [
   { id: 'calm', label: 'Calm', hint: 'At rest', scenario: null },
   { id: 'stress', label: 'Stress', hint: 'Anxiety', scenario: 'stressor' },
-  { id: 'dopamine', label: 'Pleasure', hint: 'Dopamine', scenario: 'orgasm' },
+  { id: 'dopamine', label: 'Pleasure', hint: 'Dopamine', scenario: 'pleasure' },
 ];
 export const stateOf = (id) => STATES.find((s) => s.id === id) ?? null;
 export const stateForScenario = (scenarioId) => STATES.find((s) => s.scenario === scenarioId)?.id ?? 'calm';
@@ -86,15 +86,15 @@ export const CALM_STORY = { scenario: '', stage: 'Calm', text: 'Brain and body a
 // Plain stage titles and one sentence each (the full HUD keeps the sourced texts of scenarios.js
 // and response.js PHASES). Key: `<scenario id>:<stage name>`.
 export const PLAIN_STAGES = {
-  'orgasm:Baseline': ['Rest', 'The reward system is at rest.'],
-  'orgasm:Excitement': ['Arousal builds', 'Dopamine begins to rise in the reward system.'],
-  'orgasm:Plateau': ['High arousal', 'Dopamine stays above its resting level.'],
-  'orgasm:Onset': ['Onset', 'Dopamine neurons in the midbrain fire faster.'],
-  'orgasm:Orgasm': ['Climax', 'Rhythmic muscle contractions. Dopamine peaks in the reward system.'],
-  'orgasm:Early resolution': ['Afterwards', 'Arousal falls and dopamine starts to come down.'],
-  'orgasm:Late resolution': ['Settling', 'The hormone prolactin stays raised for a while.'],
-  'orgasm:Recovery': ['Recovery', 'The body returns to its resting state.'],
-  'orgasm:No climax': ['No climax', 'Arousal fades without a climax.'],
+  'pleasure:Baseline': ['Rest', 'The reward system is at rest.'],
+  'pleasure:Excitement': ['Arousal builds', 'Dopamine begins to rise in the reward system.'],
+  'pleasure:Plateau': ['High arousal', 'Dopamine stays above its resting level.'],
+  'pleasure:Onset': ['Onset', 'Dopamine neurons in the midbrain fire faster.'],
+  'pleasure:Pleasure': ['Climax', 'Rhythmic muscle contractions. Dopamine peaks in the reward system.'],
+  'pleasure:Early resolution': ['Afterwards', 'Arousal falls and dopamine starts to come down.'],
+  'pleasure:Late resolution': ['Settling', 'The hormone prolactin stays raised for a while.'],
+  'pleasure:Recovery': ['Recovery', 'The body returns to its resting state.'],
+  'pleasure:No climax': ['No climax', 'Arousal fades without a climax.'],
   'stressor:Stressor': ['Stress begins', 'The alarm circuit of the brain switches on.'],
   'stressor:Sympatho-adrenal channel': ['Adrenaline', 'Nerves tell the adrenal glands to release adrenaline. The heart speeds up.'],
   'stressor:HPA channel': ['Cortisol', 'The hypothalamus signals the pituitary, and cortisol follows more slowly.'],

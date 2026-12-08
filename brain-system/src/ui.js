@@ -243,7 +243,7 @@ export class Hud {
     this.refRemaining = null;
     this.rpeState = 0;
     this.pillState = 0;          // 1 burst, -1 pause, 0 hidden
-    this.orgasm = null;          // the orgasm scenario is active: Stimulate, Distract, meters, Space and D
+    this.pleasure = null;          // the pleasure scenario is active: Stimulate, Distract, meters, Space and D
     this.paused = false;
     this.tintsKey = '';
     this.eventKey = '';
@@ -255,7 +255,7 @@ export class Hud {
     this.body = new BodyHud(this, KIT);
     this._bind();
     this._showView(this.el.view.value);
-    this._setOrgasm(this.body.scenarioIsOrgasm);
+    this._setPleasure(this.body.scenarioIsPleasure);
   }
 
   // ---- Dropdowns ------------------------------------------------------------------------
@@ -420,7 +420,7 @@ export class Hud {
       h.onTref?.(s);
     });
     e.reset.addEventListener('click', () => h.onReset?.());
-    e.distract.addEventListener('click', () => { if (this.orgasm) h.onDistract?.(); });
+    e.distract.addEventListener('click', () => { if (this.pleasure) h.onDistract?.(); });
     e.pause.addEventListener('click', () => h.onPause?.());
     e.viewBtn.addEventListener('click', () => this._cycleView());
     e.vitalsVar.addEventListener('change', () => { if (this.last) this._updateVitals(this.last); });
@@ -429,7 +429,7 @@ export class Hud {
     // released at once: sliding a finger off the button ends the hold, just like the mouse.
     const btn = e.stimulate;
     btn.addEventListener('pointerdown', (ev) => {
-      if (ev.button !== 0 || !this.orgasm) return;
+      if (ev.button !== 0 || !this.pleasure) return;
       if (btn.hasPointerCapture?.(ev.pointerId)) btn.releasePointerCapture(ev.pointerId);
       this._setStim('pointer', true);
     });
@@ -505,16 +505,16 @@ export class Hud {
       // The focused Stimulate button is held with Space or Enter, like a pointer.
       if (t === btn && (ev.key === ' ' || ev.key === 'Enter')) {
         ev.preventDefault();
-        if (!ev.repeat && !modal && this.orgasm && this.stim.key === null) this._setStim('key', ev.key);
+        if (!ev.repeat && !modal && this.pleasure && this.stim.key === null) this._setStim('key', ev.key);
         return;
       }
 
       // Enter fires the stimulus while focus is inside the Stimulus dropdown.
       if (ev.key === 'Enter' && !modal && !ev.repeat && this.body.handleEnter(ev)) return;
 
-      // Space stimulates only inside the orgasm scenario.
+      // Space stimulates only inside the pleasure scenario.
       if (ev.key === ' ') {
-        if (spaceIsNative(t) || !this.orgasm) return;
+        if (spaceIsNative(t) || !this.pleasure) return;
         ev.preventDefault();
         if (!ev.repeat && !modal && this.stim.key === null) this._setStim('key', ' ');
         return;
@@ -522,7 +522,7 @@ export class Hud {
 
       if (ev.repeat || isTyping(t)) return;
       const k = ev.key.toLowerCase();
-      if (k === 'd') { if (!modal && this.orgasm) h.onDistract?.(); }
+      if (k === 'd') { if (!modal && this.pleasure) h.onDistract?.(); }
       else if (k === 'p') h.onPause?.();
       else if (k === 'v') { if (!modal) this._cycleView(); }
       else if (k === 'h') {
@@ -563,11 +563,11 @@ export class Hud {
     this.h.onStimulate?.(held);
   }
 
-  // Stimulate, Distract, the arousal meter and the contractions row exist only in the orgasm scenario.
-  _setOrgasm(on) {
+  // Stimulate, Distract, the arousal meter and the contractions row exist only in the pleasure scenario.
+  _setPleasure(on) {
     on = !!on;
-    if (on === this.orgasm) return;
-    this.orgasm = on;
+    if (on === this.pleasure) return;
+    this.pleasure = on;
     const e = this.el;
     e.stimulate.hidden = !on;
     e.distract.hidden = !on;
@@ -580,11 +580,11 @@ export class Hud {
   }
 
   // The payload names the active scenario (B.10); a build without the scenario player runs the
-  // orgasm scenario only.
-  _orgasmActive(s) {
-    if (typeof s.orgasm === 'boolean') return s.orgasm;
-    if (s.scenario !== undefined) return !!(s.scenario && s.scenario.id === 'orgasm' && s.scenario.active);
-    return this.body.scenarioIsOrgasm;
+  // pleasure scenario only.
+  _pleasureActive(s) {
+    if (typeof s.pleasure === 'boolean') return s.pleasure;
+    if (s.scenario !== undefined) return !!(s.scenario && s.scenario.id === 'pleasure' && s.scenario.active);
+    return this.body.scenarioIsPleasure;
   }
 
   _showMode(mode) {
@@ -666,8 +666,8 @@ export class Hud {
     }
     this.body.syncSettings(o);
     if (view != null) this._showView(String(view));
-    // Before the first payload, a scenario chosen at load (e.g. ?scenario=orgasm) sets the controls.
-    if (o.scenario !== undefined && !this.last) this._setOrgasm(this.body.scenarioIsOrgasm);
+    // Before the first payload, a scenario chosen at load (e.g. ?scenario=pleasure) sets the controls.
+    if (o.scenario !== undefined && !this.last) this._setPleasure(this.body.scenarioIsPleasure);
   }
 
   setPaused(paused) {
@@ -684,7 +684,7 @@ export class Hud {
   }
 
   // During the climax the HUD fades to 25 % opacity over 0.6 s (instantly with reduced motion)
-  // and back; the controls stay usable. main.js calls it only inside the orgasm scenario.
+  // and back; the controls stay usable. main.js calls it only inside the pleasure scenario.
   setDimmed(dimmed) {
     this.el.hud.classList.toggle('dimmed', !!dimmed);
   }
@@ -710,7 +710,7 @@ export class Hud {
     this.last = s;
     const d = this.drops;
     this.body.update(s);
-    this._setOrgasm(this._orgasmActive(s));
+    this._setPleasure(this._pleasureActive(s));
     this._updateStatus(s);
     this._updateVitalsChip(s);
     if (d.dopamine.open) this._updateDopamine(s);
@@ -741,7 +741,7 @@ export class Hud {
       e.phaseName.classList.add('flash');
     }
     setText(e.clock, s.clock || DASH);
-    if (!this.orgasm) return;
+    if (!this.pleasure) return;
 
     const a = clamp01(Number(s.arousal) || 0);
     const ak = Math.round(a * 100);
@@ -892,7 +892,7 @@ export class Hud {
       this._updateSickness(v, has('sickness'), tags.sickness);
     }
     const p = s.pulses;
-    const showPulses = this.orgasm && p !== undefined;
+    const showPulses = this.pleasure && p !== undefined;
     if (this.el.pulsesRow.hidden === showPulses) this.el.pulsesRow.hidden = !showPulses;
     if (showPulses) {
       const total = p ? nonNeg(p.total) : null;

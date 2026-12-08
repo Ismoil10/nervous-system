@@ -2,8 +2,8 @@
 // tH samples is identical (max |Δ| = 0) whatever the frame rate (10, 23.7, 30, 60, 144, 240 fps) and
 // whether the SimClock is adaptive or locked, through stimuli of every brain-only sense, network
 // switch ramps (including a reversal mid-ramp), the master switch both ways and arousal-state changes.
-// The kernel runs the brain plugins (brainnet, sensory). The orgasm scenario is excluded (B.13: its
-// legacy clock is tested by orgasm-regression.test.mjs).
+// The kernel runs the brain plugins (brainnet, sensory). The pleasure scenario is excluded (B.13: its
+// legacy clock is tested by pleasure-regression.test.mjs).
 
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';

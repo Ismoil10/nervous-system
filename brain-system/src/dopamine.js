@@ -84,7 +84,7 @@ export const PARAMS = {
   pulseLocked: false, satiety: false, imaging: false, // §6.10, §8.1 switches
 };
 
-// What happens to accumbens dopamine after orgasm is unresolved (§4.5, §6.10): both readings rest on
+// What happens to accumbens dopamine after climax is unresolved (§4.5, §6.10): both readings rest on
 // male-rat data and neither is established. Prolactin is not part of either option.
 export const HYPOTHESES = {
   sustained: { zZ: 0.2, gPsi: 0.5 },
@@ -202,8 +202,8 @@ export class DopamineModel {
     if (!(dt > 0)) return;   // no substep when Δ = 0: the frame mean keeps its value (§9.1)
     const phase = m.phase;
     if (phase === 'onset' && this.prevPhase !== 'onset') this.phiIg = this.Phi;
-    if (this.prevPhase === 'orgasm' && phase !== 'orgasm') {
-      // Incomplete learning: the next orgasm is predicted better, never perfectly (§6.4 (4)).
+    if (this.prevPhase === 'pleasure' && phase !== 'pleasure') {
+      // Incomplete learning: the next climax is predicted better, never perfectly (§6.4 (4)).
       const Robt = p.r0 + p.rq * (m.train ? m.train.q : 0.5);
       this.w += p.alphaW * (p.cW * Robt - this.w);
       this.nEff += 1;
@@ -216,8 +216,8 @@ export class DopamineModel {
     const hMax = kh <= p.khFine ? p.hFine : kh <= p.khTonic ? p.hCoarse : p.hTonic;
     const n = Math.max(1, Math.ceil(dt / hMax));
     const h = dt / n;
-    const inOrgasm = phase === 'orgasm' && m.train;
-    const Robt = inOrgasm ? p.r0 + p.rq * m.train.q : 0;
+    const inPleasure = phase === 'pleasure' && m.train;
+    const Robt = inPleasure ? p.r0 + p.rq * m.train.q : 0;
     const Tphi = Math.max(m.p ? m.p.Tpre : 1.5, p.TphiMin);
     const nPops = POPS.length;
     const tonic = this._tonic || (this._tonic = new Float64Array(nPops));
@@ -232,9 +232,9 @@ export class DopamineModel {
       const Seff = St * (1 - I) * (1 - 0.9 * H);
 
       // Value feature Φ and prediction error δ (§6.4 (4)).
-      const tTr = inOrgasm ? Math.max(0, m.train.t - (1 - f) * dt) : 0;
+      const tTr = inPleasure ? Math.max(0, m.train.t - (1 - f) * dt) : 0;
       let g = 0, cum = 0, locked = 0;
-      if (inOrgasm) {
+      if (inPleasure) {
         const tr = m.train, sum = tr.sumA;
         for (let k = 0; k < tr.times.length; k++) {
           const u = tTr - tr.times[k];
@@ -246,7 +246,7 @@ export class DopamineModel {
         }
       }
       let Phi;
-      if (phase === 'onset' || inOrgasm) {
+      if (phase === 'onset' || inPleasure) {
         const ramp = this.phiIg + (1 - this.phiIg) * Math.min(1, Math.max(0, t - m.tIgnite) / Tphi);
         if (phase === 'onset') Phi = ramp;
         else if (p.pulseLocked) {
@@ -260,14 +260,14 @@ export class DopamineModel {
       this.Phi = Phi;
       let delta;
       const V = this.w * Phi;
-      if (inOrgasm && p.pulseLocked) {
+      if (inPleasure && p.pulseLocked) {
         delta = (Robt - this.w) * locked;
         this.Vhat = V;
       } else if (this.resetPending > 0) {
         delta = 0; this.Vhat = V;
       } else {
         const Vnew = V + (this.Vhat - V) * Math.exp(-h / p.tauV);
-        delta = (Vnew - this.Vhat) / h + (inOrgasm ? Robt * g : 0);
+        delta = (Vnew - this.Vhat) / h + (inPleasure ? Robt * g : 0);
         this.Vhat = Vnew;
       }
       this.delta = delta;
@@ -354,7 +354,7 @@ export class DopamineModel {
       for (let j = 0; j < FIELDS.length; j++) { this.Cmean[j] = this.Csum[j] / this.Cn; this.Csum[j] = 0; }
       this.Cn = 0;
     }
-    const lockedOrgasm = p.pulseLocked && m.phase === 'orgasm';
+    const lockedPleasure = p.pulseLocked && m.phase === 'pleasure';
     const sparkMax = p.hzMax / p.sparkKMax;
     for (let j = 0; j < FIELDS.length; j++) {
       const f = FIELDS[j];
@@ -363,7 +363,7 @@ export class DopamineModel {
       const Fl = flareGain * clamp(0.5 * Math.log2(Cflare / this.Cslow[j]));
       const tauClear = 1 / (f.Vmax / (KM + this.C[j]) + f.kl);
       let tau = Math.max(p.tauVisFloor, 0.5 * tauClear / Math.max(1, kh));
-      if (lockedOrgasm) tau = Math.max(tau, p.tauVisLocked);
+      if (lockedPleasure) tau = Math.max(tau, p.tauVisLocked);
       v.E[j] = relax(v.E[j], clamp(T + 0.6 * Fl, 0, 1.3), dts, tau);
       v.spread[j] = relax(v.spread[j], clamp(0.25 + 0.75 * T + 0.3 * Fl), dts, Math.max(p.tauSpreadFloor, tau));
       // Release sparks: phase advances with release relative to tonic, ≤ 2 Hz per site.
@@ -421,7 +421,7 @@ export class DopamineModel {
   }
 
   // Optional imaging-based overlay, off by default: small ±10–20 % flux changes of cool stars, labelled
-  // "blood flow, not dopamine" in the HUD (§8.1). Disputed human PET and fMRI findings of orgasm.
+  // "blood flow, not dopamine" in the HUD (§8.1). Disputed human PET and fMRI findings of climax.
   _activity(dts, m) {
     const v = this.vis, p = this.p;
     v.omega = relax(v.omega, m.Omega, dts, m.Omega > v.omega ? 0.6 : 4);

@@ -371,7 +371,7 @@ export class Kernel {
   rand(layer) { return rngNext(this.rng, LIDX[layer]); }
   command(t = this.t) {
     const c = this._cmd?.commands; if (!c) return null;
-    // OrgasmAdapter's CommandRing (zero-order hold by tH, §11.14), or a plain array of records.
+    // PleasureAdapter's CommandRing (zero-order hold by tH, §11.14), or a plain array of records.
     if (typeof c.sample === 'function') return c.sample(t, this._cmdOut || (this._cmdOut = {}));
     if (!c.length) return null;
     let lo = 0, hi = c.length - 1; if (c[0].tH > t) return null;
