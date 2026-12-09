@@ -1,17 +1,17 @@
 # Graph Report - nervous-system  (2026-12-09)
 
 ## Corpus Check
-- 249 files · ~750,091 words
+- 250 files · ~750,325 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .css 1)
 
 ## Summary
-- 6354 nodes · 11662 edges · 275 communities (255 shown, 20 thin omitted)
+- 6380 nodes · 11687 edges · 282 communities (260 shown, 22 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1025 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6dae7f43`
+- Built from commit: `43dd1d33`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,31 +40,31 @@
 - Brain System HUD
 - Brachial plexus
 - KernelApi
-- heart-detail.test.mjs
+- heart-form.js
 - Autonomic
 - Sexual Arousal
 - Basal ganglia
 - ResponseModel
-- start
+- Runtime
 - ui-body.js
 - BreathClock
 - Acetylcholine
 - contracts.d.ts
 - Hippocampus
-- autonomic.js
+- autonomic.test.mjs
 - Motor Cortex
 - wiring.js
 - Cranial nerves
 - anatomy.js
 - i18n.js
-- graph.js
+- runtime.js
 - BrainNet
 - 6. Somatic nervous system
 - Hypothalamus
 - renderer.js
 - Hud
 - somatic.test.mjs
-- CameraControls
+- scenarios.test.mjs
 - Paraventricular nucleus (PVN)
 - Cortisol
 - Golgi Tendon Organ
@@ -73,7 +73,7 @@
 - Lateral Inhibition Circuits
 - Sympathetic nervous system
 - Medial preoptic nucleus (mPOA)
-- makeBrain
+- steps
 - Myenteric plexus
 - Kernel
 - safety.test.mjs
@@ -82,7 +82,7 @@
 - Pleasure Model Equations
 - Pleasure Galaxy Targets
 - ._bindStimulus
-- DopamineModel
+- 9. Implementation targets
 - Sickness Behavior
 - Thermoreceptor
 - .kh
@@ -100,14 +100,14 @@
 - Type Ia Sensory Fiber
 - Thermoregulatory Set Points
 - 7. Autonomic nervous system
-- runtime.js
+- ref_node_assert
 - Dorsal column–medial lemniscus pathway
 - Cerebral cortex
 - Climax Brain Imaging
 - BrainRenderer
 - Central nervous system
 - Enteric Nervous System
-- Climax Source Captures
+- Sex Flush
 - Pleasure Analysis Sources
 - Reflex Arc
 - clock.js
@@ -133,7 +133,7 @@
 - Refractory Period
 - 8. Enteric nervous system and gut–brain axis
 - Cytokine Classes
-- Hypothalamus
+- PhotoLimiter
 - Interstitial Cells of Cajal
 - pleasure-regression.test.mjs
 - Sympathetic nervous system
@@ -143,15 +143,15 @@
 - Central Pattern Generators
 - LogRamp
 - hud-static.test.mjs
-- Neuron
+- StateTextures
 - Trace amine-associated receptor 1 (TAAR1)
 - Internal medullary lamina (Y-shaped)
-- heart-form.js
+- Sacral plexus
 - compilerOptions
 - Somatic nervous system
-- camera.test.mjs
+- Dopamine system
 - Submucosal plexus
-- generateHeartCloseUpChunks
+- Close-up clarity of the body
 - Enteric nervous system
 - Stevens's power law
 - Dopamine
@@ -191,16 +191,16 @@
 - Spinothalamic Tract
 - Inflammatory reflex
 - Commonly identified networks
-- camera-controls.js
+- Body form: analysis of the human shape for the skin field
 - Olfactory System
-- Chemical synapse
+- Postcentral Gyrus
 - Cutaneous Mechanoreceptors
 - Hirschsprung's Disease
 - Visual Cortex
 - Insular cortex
 - Lumbar plexus
 - Adrenaline
-- 10. Neuroimmune network
+- 8. Close-up detail (third pass)
 - Basic Tastes
 - Receptive Field Theory
 - Brain System
@@ -222,7 +222,7 @@
 - Hodgkin-Huxley Model
 - Large-scale brain network
 - Anterior insula
-- Cervical nerves
+- Human brain
 - Myelin and White Matter
 - Developer prompt for Brain System
 - Retina Structure
@@ -235,20 +235,20 @@
 - Cardiovascular centre
 - Appendix B. Implementation plan and integration with the current code
 - Proinflammatory cytokines (IL-1, IL-6, TNF)
-- Prefrontal Cortex
+- Hypothalamus
 - ._resp
 - Spinal Cord Injury
 - Corticotropin-releasing hormone
-- Baroreflex
+- Baroreceptor
 - 7. Display options and the photosensitivity rules
 - Thalamus Anatomy
 - immune.test.mjs
-- 4. Camera navigation specification
+- 4. Dopamine across the sexual response cycle and climax
 - Motor Neuron Development
 - generateBrain
 - PluginInstance
-- Adrenal Medulla
-- Health effects
+- Cholinergic Anti-Inflammatory Pathway
+- Salience (midcingulo-insular)
 - Superior Olivary Complex
 - Vasopressin Hormone
 - 3. Brain systems
@@ -272,22 +272,29 @@
 - 9. Neuroendocrine network
 - Reinforcement learning
 - Scenario
-- kernel.js
+- Two-streams Hypothesis
 - Addictive Drugs (Cocaine, Amphetamine, Alcohol, Nicotine, Opiates)
 - Penile Erection
 - 2. Anatomy (adult, upright, neutral)
-- Exteroreceptor
-- mulberry32
+- 8. Visual mapping
+- Fight-or-Flight Response
 - Spinal nerve
 - Structure
 - 8. Mapping: physiology → galaxy → animation parameter
 - Lateral geniculate nucleus
 - 3. Mechanics of breathing
-- 5. Control
+- Gyrification (cortical folding)
 - Motor maps and coding
-- ._baro
+- Sex Flush (Wikipedia, resolves to Human Sexual Response Cycle)
+- Function
 - package.json
 - Dopamine receptor
+- 14. Second pass: the upper airway, sharpness and visible breathing (6 November 2026)
+- Structure
+- Sensory inhibition
+- Auditory Adaptation
+- Ventral nuclear group
+- 4. Gas exchange
 - Brain System — the whole-body sexual response model: analysis and design rationale
 - Biofeedback Blip
 - John Newport Langley
@@ -307,14 +314,14 @@
 ## Surprising Connections (you probably didn't know these)
 - `11.20. Sources` --references--> `mulberry32()`  [INFERRED]
   brain-system/research/ANALYSIS.md → brain-system/src/anatomy.js
+- `3.4. Cortical hierarchy and areas` --references--> `corticalRegion()`  [INFERRED]
+  brain-system/research/ANALYSIS.md → brain-system/src/anatomy.js
 - `14.1 Upper airway (`airway-tree.js` `UPPER_AIRWAY`, `upperAirwaySegments`)` --references--> `upperAirwaySegments()`  [INFERRED]
   brain-system/research/LUNGS.md → brain-system/src/body/airway-tree.js
 - `8.2 Fine anatomy` --references--> `heartEntries()`  [INFERRED]
   brain-system/research/HEART.md → brain-system/src/body/generate.js
 - `2.3. Release work (to do)` --references--> `generateBodyChunks()`  [INFERRED]
   brain-system/docs/IMPLEMENTATION.md → brain-system/src/body/generate.js
-- `13.7 Result (as built)` --references--> `buildDetail()`  [INFERRED]
-  brain-system/research/PULSE.md → brain-system/src/body/vessel-tree.js
 
 ## Import Cycles
 - None detected.
@@ -393,23 +400,23 @@
 - **Retinal Center-Surround Contrast Circuit** — brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_receptive_field_retinal_ganglion_cells, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_receptive_field_center_surround_organization, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_lateral_inhibition_horizontal_cells, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_lateral_inhibition_amacrine_cells, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_lateral_inhibition_lateral_inhibition, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_receptive_field_edge_detection [INFERRED 0.85]
 - **Striatal microcircuit: MSNs, interneurons and dopamine modulation** — brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_medium_spiny_neurons, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_d1_type_msn, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_d2_type_msn, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_cholinergic_interneurons, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_parvalbumin_fast_spiking_interneurons, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_neuropeptide_y_interneurons, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_dopamine, brain_system_raw_en_wikipedia_org_api_rest_v1_page_html_striatum_dopamine_receptor_d5 [INFERRED 0.85]
 
-## Communities (275 total, 20 thin omitted)
+## Communities (282 total, 22 thin omitted)
 
 ### Community 0 - "ScenarioPlayer"
-Cohesion: 0.07
-Nodes (19): availability(), clamp(), DEFAULTS, grid(), LIGHT, LOUD, MODULES, now() (+11 more)
+Cohesion: 0.11
+Nodes (9): 12.2. Scenario format, grid(), now(), runGroup(), ScenarioPlayer, run(), withStress(), mealTo() (+1 more)
 
 ### Community 1 - "enteric.js"
 Cohesion: 0.06
 Nodes (32): ANTRUM, CELLS, cellTable(), DUOD, EEC, fragment(), FX_DEFAULTS, GUT_CELLS (+24 more)
 
 ### Community 2 - "geometry-body.test.mjs"
-Cohesion: 0.08
-Nodes (44): 2.2. Passes after the plan, FLOATS, generateBody(), BODY_BOUNDS, bodyNormal(), inPerineum(), NEVER_PICKABLE, NODE_IDS (+36 more)
+Cohesion: 0.09
+Nodes (40): 2.2. Passes after the plan, generateBody(), BODY_BOUNDS, inPerineum(), NEVER_PICKABLE, NODE_IDS, PELVIC_FLOOR, sdEllipsoid() (+32 more)
 
 ### Community 3 - "dopamine.test.mjs"
 Cohesion: 0.09
-Nodes (16): REGION_COUNT, F, FIELDS, HYPOTHESES, MODULATORS, P, PARAMS, PATH_SOURCE (+8 more)
+Nodes (15): F, FIELDS, HYPOTHESES, MODULATORS, P, PARAMS, PATH_SOURCE, POPS (+7 more)
 
 ### Community 4 - "Sympathetic trunk"
 Cohesion: 0.10
@@ -417,123 +424,115 @@ Nodes (21): General Visceral Afferent (GVA) Fibers, Additional images, Autonomic
 
 ### Community 5 - "airway-tree.js"
 Cohesion: 0.06
-Nodes (57): AIRWAY, along(), buildAirwayTree(), cache, centroid(), clearAirwayTreeCache(), cross(), dot() (+49 more)
+Nodes (64): 13.2 Display, AIRWAY, along(), buildAirwayTree(), cache, centroid(), clearAirwayTreeCache(), cross() (+56 more)
 
 ### Community 6 - "Reward system"
 Cohesion: 0.05
-Nodes (67): Basolateral complex, Intercalated cell clusters, Left amygdala, Addictive drugs (cocaine, amphetamine, nicotine), Limbic sector of the basal ganglia, Reward learning, Substantia nigra (SNc, SNr), Dopaminergic pathways (+59 more)
+Nodes (54): Addictive drugs (cocaine, amphetamine, nicotine), Limbic sector of the basal ganglia, Reward learning, Olds and Milner self-stimulation experiment (1954), Ascorbic acid (vitamin C), Graham and Pfaus (2013) Ascorbic acid infusions into mPOA facilitate appetitive sexual behavior, Addiction, Amygdala (+46 more)
 
 ### Community 7 - "stimuli.js"
 Cohesion: 0.06
-Nodes (41): B.11. Switches, interventions and the stimulus panel, B.4. New modules and interfaces, BODY_BIT, erfc(), NERVE_V, PARAMS, Sensory, clamp() (+33 more)
+Nodes (43): B.11. Switches, interventions and the stimulus panel, B.4. New modules and interfaces, mirror(), erfc(), fragment(), NERVE_V, PARAMS, plugin (+35 more)
 
 ### Community 8 - "Endocrine"
 Cohesion: 0.24
 Nodes (3): clamp(), Endocrine, restS()
 
 ### Community 9 - "Reticular formation"
-Cohesion: 0.08
-Nodes (29): Brainstem, Dorsal column-medial lemniscus pathway, Medulla oblongata, Midbrain, Midbrain nuclei, Periaqueductal gray, Pons, Pontine respiratory group (+21 more)
+Cohesion: 0.07
+Nodes (34): Brainstem, Dorsal column-medial lemniscus pathway, Medulla oblongata, Midbrain, Midbrain nuclei, Periaqueductal gray, Pons, Pontine respiratory group (+26 more)
 
 ### Community 10 - "Lungs and the respiratory system: anatomy, breathing and its response to emotion"
 Cohesion: 0.15
-Nodes (12): 10. "All the systems and organs": proposed order, 11. Questions put to the user before building, 12. Tests (planned), 4.1 Values (sea level, healthy young adult), 4.2 Oxygen saturation (computable from the model), 4.3 CO₂ and the capnogram (computable from the model), 4. Gas exchange, 6. Response to emotion and arousal (+4 more)
+Nodes (12): 10. "All the systems and organs": proposed order, 11. Questions put to the user before building, 12. Tests (planned), 5.1 The brainstem rhythm and its outputs, 5.2 Chemoreflexes and stretch reflexes, 5.3 Behavioural and emotional drive, 5. Control, 6. Response to emotion and arousal (+4 more)
 
 ### Community 11 - "generate.js"
-Cohesion: 0.06
-Nodes (94): fissureSurfacePoint(), cordRadiiAtArc(), apportion(), boxFar(), clamp(), CORD_PATH(), cordSegAtArc(), cross() (+86 more)
+Cohesion: 0.05
+Nodes (100): cordRadiiAtArc(), apportion(), boxFar(), build(), clamp(), CORD_PATH(), cordSegAtArc(), cross() (+92 more)
 
 ### Community 12 - "Neuron"
-Cohesion: 0.12
-Nodes (16): Action potential, Afterhyperpolarization, Excitable cell, Overview, Pancreatic beta cell, Process in a typical neuron, Corpus callosum, Axon (+8 more)
+Cohesion: 0.08
+Nodes (29): Action potential, Afterhyperpolarization, Excitable cell, Overview, Pancreatic beta cell, Process in a typical neuron, Glutamate, Glutamatergic neuromuscular junction (crayfish, fruit flies) (+21 more)
 
 ### Community 13 - "pulse.test.mjs"
-Cohesion: 0.12
-Nodes (32): 12. Result (as built), earlierPulse(), arcs(), ARTERIES, arteryAt(), buildDetail(), buildNamed(), cross() (+24 more)
+Cohesion: 0.13
+Nodes (30): 12. Result (as built), earlierPulse(), arcs(), ARTERIES, arteryAt(), buildDetail(), buildNamed(), cross() (+22 more)
 
 ### Community 14 - "somatic.js"
-Cohesion: 0.06
-Nodes (53): TRACT_V, afferentRoute(), ANTIGRAVITY, arcOf(), ARM_SEGS, buildFragment(), canalUp(), clamp() (+45 more)
+Cohesion: 0.07
+Nodes (49): afferentRoute(), ANTIGRAVITY, arcOf(), ARM_SEGS, buildFragment(), canalUp(), clamp(), cordPos() (+41 more)
 
 ### Community 15 - "SimClock"
 Cohesion: 0.11
-Nodes (7): 8. The frame, clampKh(), SimClock, PleasureAdapter, run(), makeAdapter(), rig()
+Nodes (9): 8. The frame, Architecture in brief, clampKh(), SimClock, PleasureAdapter, run(), makeAdapter(), hudVitals() (+1 more)
 
 ### Community 16 - "geometry.js"
 Cohesion: 0.03
-Nodes (130): 1. Data and method, 2. Targets, 3. Form, region by region (surface anatomy), 4. Defects of the current skin, 5. Modelling method, 6. Constraints and acceptance, 7. Result (as built), 8.1 Targets (+122 more)
+Nodes (113): genSkin(), skinGrid(), add(), armJoin(), BLADDER, bodyNormal(), bodySDF(), BOUNDS (+105 more)
 
 ### Community 17 - "Locus coeruleus"
-Cohesion: 0.11
-Nodes (19): Sympathetic nervous system, Anatomy, Connections, Corticotropin-releasing factor, Function, Hypothalamic-pituitary-adrenal axis, In stress, Inputs (+11 more)
+Cohesion: 0.13
+Nodes (14): Anatomy, Connections, Function, In stress, Inputs, Locus coeruleus, Medial prefrontal cortex, Noradrenergic reuptake inhibitors (NRIs, SNRIs, NDRIs) (+6 more)
 
 ### Community 18 - "BodyHud"
 Cohesion: 0.11
-Nodes (8): BodyHud, clampKh(), clockLabel(), formatClockTime(), fractionFromTH(), scenarioAvailability(), scenarioById(), sourceLabel()
+Nodes (5): BodyHud, clampKh(), scenarioAvailability(), scenarioById(), sensesFor()
 
 ### Community 19 - "Excitement Phase"
-Cohesion: 0.10
-Nodes (26): Alternative Sexual Response Models, Heart Rate, Breathing and Blood Pressure Rise, Climactic Platform, Climax Phase, Edging, Ejaculation, Erotic Stimuli, Excitement Phase (+18 more)
+Cohesion: 0.14
+Nodes (21): Alternative Sexual Response Models, Heart Rate, Breathing and Blood Pressure Rise, Climactic Platform, Climax Phase, Edging, Excitement Phase, Human Sexual Response (1966), Human Sexual Response Cycle (+13 more)
 
 ### Community 20 - "Basal forebrain"
 Cohesion: 0.13
 Nodes (20): Basal forebrain, Clinical significance, Deep brain stimulation of the nucleus basalis, Dementia (Alzheimer's and Parkinson's disease dementia), Diagonal band of Broca, Function, Glutamatergic (vGluT2) neurons, Goard and Dan (2009) Basal forebrain activation enhances cortical coding of natural scenes (+12 more)
 
 ### Community 21 - "Brain System HUD"
-Cohesion: 0.07
-Nodes (47): sourceAttr(), readParams(), TAG_TITLES, vitalTags(), clamp01(), DA_FIELDS, DASHED, DEFAULT_TINTS (+39 more)
+Cohesion: 0.06
+Nodes (55): sourceAttr(), readParams(), TAG_TITLES, viewOrder(), vitalTags(), clamp01(), DA_FIELDS, DASHED (+47 more)
 
 ### Community 22 - "Brachial plexus"
 Cohesion: 0.12
-Nodes (28): Axillary artery, Axillary nerve, Branches, Cords, Diagram, Divisions, Dorsal scapular nerve, Lateral cord (+20 more)
+Nodes (29): Axillary artery, Axillary nerve, Brachial plexus, Branches, Cords, Diagram, Divisions, Dorsal scapular nerve (+21 more)
 
-### Community 24 - "heart-detail.test.mjs"
-Cohesion: 0.16
-Nodes (14): closeUpRank(), closeUpWeight(), HEART_DEPTH, HEART_FORM, HEART_SECTION, LABEL, labelOf(), HEART_PICK (+6 more)
-
-### Community 25 - "Autonomic"
-Cohesion: 0.20
-Nodes (3): alphaFn(), Autonomic, clamp()
+### Community 24 - "heart-form.js"
+Cohesion: 0.08
+Nodes (39): 8.1 Close-up level of detail, ANT, APEX, axialOf(), BASE, closeUpRank(), closeUpWeight(), cross() (+31 more)
 
 ### Community 26 - "Sexual Arousal"
-Cohesion: 0.11
-Nodes (20): Vaginal Lubrication, Clitoral Tumescence and Erection, Cremaster Reflex, Erogenous Zone, Hormonal Fluctuation, Hypersexuality, Hypoactive Sexual Desire Disorder, Persistent Genital Arousal Disorder (+12 more)
+Cohesion: 0.12
+Nodes (18): Erotic Stimuli, Vaginal Lubrication, Cremaster Reflex, Erogenous Zone, Erotic Stimuli, Hormonal Fluctuation, Hypersexuality, Hypoactive Sexual Desire Disorder (+10 more)
 
 ### Community 27 - "Basal ganglia"
 Cohesion: 0.07
-Nodes (38): Basal ganglia, Dystonia, Ganglionic eminences, Hemiballismus, Huntington's disease, Obsessive-compulsive disorder, Structure, Tourette syndrome (+30 more)
+Nodes (44): Basal ganglia, Dystonia, Ganglionic eminences, Hemiballismus, Huntington's disease, Obsessive-compulsive disorder, Structure, Substantia nigra (SNc, SNr) (+36 more)
 
 ### Community 28 - "ResponseModel"
-Cohesion: 0.09
-Nodes (8): 11.14. Pleasure scenario adapter, 12.23. Sources, B.15. Phased build order, 9.3. Timings and clocks, clamp(), relax(), ResponseModel, smoothstep()
-
-### Community 29 - "start"
 Cohesion: 0.07
-Nodes (16): 11.18. Reconciliation with `src/` and DOPAMINE.md, HeartUi, fmtClock(), nextFrame(), start(), frame(), limit(), resize() (+8 more)
+Nodes (14): 12.23. Sources, 9.1. Files and interfaces, 9.3. Timings and clocks, 9.8. Reconciliation with the current code, clamp(), DopamineModel, relax(), clamp() (+6 more)
 
 ### Community 30 - "ui-body.js"
 Cohesion: 0.06
-Nodes (41): AROUSAL_STATES, BODY_MODES, BOTH_LR, clamp(), fibreLabel(), FIBRES, fmtThousands(), formatDurationMs() (+33 more)
+Nodes (46): AROUSAL_STATES, BODY_MODES, BOTH_LR, clamp(), clockLabel(), fibreLabel(), FIBRES, fmtThousands() (+38 more)
 
 ### Community 31 - "BreathClock"
 Cohesion: 0.14
 Nodes (10): 9.7. Tests, 14.3 Visible breathing, BREATH, BreathClock, clamp(), excursion(), ribExpansion(), rng() (+2 more)
 
 ### Community 32 - "Acetylcholine"
-Cohesion: 0.18
-Nodes (11): Anterior communicating artery aneurysm, Amnesia and confabulation, Acetylcholine, Alpha-7 Nicotinic Receptor, Nicotinic Cholinergic Receptors, Acetylcholinesterase, Lower motor neuron (alpha motor neuron), Nicotinic acetylcholine receptor (+3 more)
+Cohesion: 0.22
+Nodes (10): Anterior communicating artery aneurysm, Amnesia and confabulation, Acetylcholine, Alpha-7 Nicotinic Receptor, Nicotinic Cholinergic Receptors, Lower motor neuron (alpha motor neuron), Nicotinic acetylcholine receptor, Skeletal muscle (+2 more)
 
 ### Community 33 - "contracts.d.ts"
 Cohesion: 0.05
 Nodes (37): BodyMode, Checkpoint, ClockKey, CommandRecord, CommandSource, DeclareOptions, EdgeKind, EdgeSpec (+29 more)
 
 ### Community 34 - "Hippocampus"
-Cohesion: 0.05
-Nodes (52): Amygdala, Amygdala sex differences, Central nucleus of the amygdala, Connections, Cortical and medial nuclei, Development and sex distinction, Episodic memory, Fear conditioning (+44 more)
+Cohesion: 0.08
+Nodes (32): Alzheimer's disease, Anatomy, Anterograde amnesia, Cornu Ammonis (CA1-CA4 subfields), Dentate gyrus, Great Hippocampus Question, Grid cells, Head direction cells (+24 more)
 
-### Community 35 - "autonomic.js"
-Cohesion: 0.05
-Nodes (45): CH, CI, E_1000, E_REST, fragment(), INTERVENTIONS, mir(), PARAMS (+37 more)
+### Community 35 - "autonomic.test.mjs"
+Cohesion: 0.06
+Nodes (34): alphaFn(), CH, CI, E_1000, E_REST, fragment(), ihr(), INTERVENTIONS (+26 more)
 
 ### Community 36 - "Motor Cortex"
 Cohesion: 0.07
@@ -541,107 +540,107 @@ Nodes (34): Anatomy, Anterior Corticospinal Tract, Betz Cells, Corticobulbar Tra
 
 ### Community 37 - "wiring.js"
 Cohesion: 0.13
-Nodes (17): nearestOnPolyline(), PATHS, pathSamples(), RIGID, segDist(), clamp(), dist(), JOINT_DRIVE (+9 more)
+Nodes (14): PATHS, RIGID, PLUGINS, JOINT_DRIVE, jointPose(), NetGhost, overlayMembers(), OVERLAYS (+6 more)
 
 ### Community 38 - "Cranial nerves"
-Cohesion: 0.09
-Nodes (33): Aortic arch, Baroreceptor, Carotid sinus, Glossopharyngeal nerve (CN IX), PIEZO1, Vagus nerve (CN X), Abducens nerve (CN VI), Anatomy (+25 more)
+Cohesion: 0.12
+Nodes (26): Reflex, Abducens nerve (CN VI), Accessory nerve (CN XI), Anatomy, Cranial nerves, Hypoglossal nerve (CN XII), Oculomotor nerve (CN III), Olfactory nerve (CN I) (+18 more)
 
 ### Community 39 - "anatomy.js"
 Cohesion: 0.07
-Nodes (36): 3.4. Cortical hierarchy and areas, AREA, bandAxes(), BRAINSTEM, capCentroidY(), CHIASM_EXTENT, clamp(), corticalRegion() (+28 more)
+Nodes (35): AREA, bandAxes(), BRAIN_PARAMS, BRAIN_TRACTS, capCentroidY(), CHIASM_EXTENT, clamp(), CN_ATTACH (+27 more)
 
 ### Community 40 - "i18n.js"
-Cohesion: 0.08
-Nodes (39): attrOut, ATTRS, attrSrc, CODE_KEYS, compile(), ctxTemplates, detectLang(), esc() (+31 more)
+Cohesion: 0.10
+Nodes (36): attrOut, ATTRS, attrSrc, CODE_KEYS, compile(), ctxTemplates, detectLang(), esc() (+28 more)
 
-### Community 41 - "graph.js"
-Cohesion: 0.06
-Nodes (42): 6.1. The graph and the plugin contract (`sim/graph.js`), brainFragment(), DRIVEN, edgeTable(), LOGGED_AREAS, N, PARAMS, POOL_IDS (+34 more)
+### Community 41 - "runtime.js"
+Cohesion: 0.04
+Nodes (66): plugin, GLANDS, HPA_SETS, INTERVENTIONS, PARAMS, plugin, plugin, BODY_BIT (+58 more)
 
 ### Community 42 - "BrainNet"
-Cohesion: 0.17
-Nodes (3): BrainNet, clamp(), logit()
+Cohesion: 0.16
+Nodes (4): B.5. Changes to existing files, BrainNet, clamp(), logit()
 
 ### Community 43 - "6. Somatic nervous system"
 Cohesion: 0.10
-Nodes (26): 12.5. Touching a hot object (`hotObject`), 2.12. Nerve routes, 4.4. Conduction, 5.5. Pain and itch, 5.6. Temperature, 6.10. Reflex circuits, 6.11. Reflex latencies, thresholds and gain, 6.12. Voluntary command and central motor conduction (+18 more)
+Nodes (26): 12.5. Touching a hot object (`hotObject`), 2.12. Nerve routes, 4.11. Latency method and model-vs-target table, 5.5. Pain and itch, 5.6. Temperature, 6.10. Reflex circuits, 6.11. Reflex latencies, thresholds and gain, 6.12. Voluntary command and central motor conduction (+18 more)
 
 ### Community 44 - "Hypothalamus"
-Cohesion: 0.06
-Nodes (40): Amygdalofugal tract, Amygdala, Pituitary gland, Connections, Corticotropin-releasing hormone, Dorsomedial hypothalamic nucleus, Hypothalamus, Nuclei (+32 more)
+Cohesion: 0.07
+Nodes (32): Amygdala, Amygdala sex differences, Amygdalofugal tract, Basolateral complex, Central nucleus of the amygdala, Connections, Cortical and medial nuclei, Development and sex distinction (+24 more)
 
 ### Community 45 - "renderer.js"
-Cohesion: 0.09
-Nodes (20): B.5. Changes to existing files, HEART_LOD, ATTR_TYPES, bindAttributes(), compileShader(), createContext(), createInterleavedVAO(), createProgram() (+12 more)
+Cohesion: 0.14
+Nodes (15): ATTR_TYPES, bindAttributes(), compileShader(), createContext(), createInterleavedVAO(), createProgram(), deleteVAO(), readPixelsAsync() (+7 more)
 
 ### Community 46 - "Hud"
-Cohesion: 0.09
-Nodes (14): isBodyView(), viewLabel(), viewOrder(), formatDuration(), Hud, isTyping(), meter(), readOpen() (+6 more)
+Cohesion: 0.14
+Nodes (6): sourceText(), viewLabel(), formatDuration(), Hud, roundDuration(), setText()
 
 ### Community 47 - "somatic.test.mjs"
-Cohesion: 0.06
-Nodes (34): 6.6. Scenarios, interventions and stimuli, checkpointSkip(), evaluate(), reduce(), dorsalRhizotomy(), INTERVENTIONS, makePreset(), NERVE_SECTIONS (+26 more)
+Cohesion: 0.07
+Nodes (35): 6.6. Scenarios, interventions and stimuli, vns(), apply(), compose(), INTERVENTION_IDS, INTERVENTIONS, KERNEL_ROW, META (+27 more)
 
-### Community 48 - "CameraControls"
-Cohesion: 0.21
-Nodes (3): CameraControls, now(), stop()
+### Community 48 - "scenarios.test.mjs"
+Cohesion: 0.07
+Nodes (26): availability(), checkpointSkip(), clamp(), DEFAULTS, evaluate(), LIGHT, LOUD, MODULES (+18 more)
 
 ### Community 49 - "Paraventricular nucleus (PVN)"
 Cohesion: 0.09
-Nodes (23): Hypothalamus (Autonomic Integrator), Amygdala, Brandao and Coimbra (2019) Role of dopamine in conditioned and unconditioned fear, Fear modulation, Giuliano and Allard (2001) Dopamine and sexual function, Incertohypothalamic pathway, Lookingland and Moore (2005) Functional neuroanatomy of hypothalamic dopaminergic neuroendocrine systems, References (+15 more)
+Nodes (24): Brandao and Coimbra (2019) Role of dopamine in conditioned and unconditioned fear, Fear modulation, Giuliano and Allard (2001) Dopamine and sexual function, Incertohypothalamic pathway, Lookingland and Moore (2005) Functional neuroanatomy of hypothalamic dopaminergic neuroendocrine systems, References, See also, Autonomic and neuroendocrine integration during sexual behaviour (+16 more)
 
 ### Community 50 - "Cortisol"
-Cohesion: 0.11
-Nodes (20): Adrenaline, Biological activity, Bone formation, Cortisol, Cortisone (metabolite of cortisol), GABA-A receptor biphasic modulation, Glucagon, Gluconeogenesis (+12 more)
+Cohesion: 0.08
+Nodes (28): L-DOPA, Adrenaline, Biological activity, Bone formation, Catecholamines, Cortisol, Cortisone (metabolite of cortisol), GABA-A receptor biphasic modulation (+20 more)
 
 ### Community 51 - "Golgi Tendon Organ"
 Cohesion: 0.08
 Nodes (25): Camillo Golgi, Clasp-Knife Reflex, Encapsulated Collagen Strands (Intrafusal Fasciculi), Footnotes, Function, Golgi Tendon Organ, History, Houk and Henneman 1967 (+17 more)
 
 ### Community 52 - "Lower motor neuron"
-Cohesion: 0.08
-Nodes (25): Anatomy and physiology, Betz cell, Corticomotorneuron, Descending motor tracts of the spinal cord, Development, Gamma motor neuron, General visceral motor neuron, Lower motor neuron (+17 more)
+Cohesion: 0.09
+Nodes (23): Anatomy and physiology, Betz cell, Corticomotorneuron, Descending motor tracts of the spinal cord, Development, Gamma motor neuron, General visceral motor neuron, Lower motor neuron (+15 more)
 
 ### Community 53 - "statetex.js"
-Cohesion: 0.06
-Nodes (23): 11.15. Rendering hand-off: state texture, 13.7. Brain, organ and effector display, B.6. Frame loop and data flow, createDataTexture(), deleteDataTexture(), PARAMS, PROGRAMS, BODY_TEX_W (+15 more)
+Cohesion: 0.09
+Nodes (17): createDataTexture(), PARAMS, PROGRAMS, BODY_TEX_W, EDGE_TEX_W, FIBRES, GUT_TEX_W, PACKET_CAP (+9 more)
 
 ### Community 54 - "Lateral Inhibition Circuits"
-Cohesion: 0.09
-Nodes (25): Amacrine Cells, Auditory inhibition, Cortical Homunculus, Ernst Mach, Georg von Bekesy, Hermann Grid Illusion, History, Horizontal Cells (+17 more)
+Cohesion: 0.11
+Nodes (21): Amacrine Cells, Cortical Homunculus, Ernst Mach, Georg von Bekesy, Hermann Grid Illusion, History, Horizontal Cells, Lateral Inhibition (+13 more)
 
 ### Community 55 - "Sympathetic nervous system"
-Cohesion: 0.12
-Nodes (17): Cardiac output, Total peripheral resistance, Parasympathetic nervous system, Sympathetic nervous system, Craniosacral Outflow (Parasympathetic), Oculomotor Nerve, Endoscopic Thoracic Sympathectomy, Ganglionectomy (+9 more)
+Cohesion: 0.17
+Nodes (11): Endoscopic Thoracic Sympathectomy, Ganglionectomy, Johns Hopkins Medicine - Sympathectomy, Hyperhidrosis, Indications, Lumbar Sympathectomy, Occlusive Arterial Disease, Raynaud Syndrome (+3 more)
 
 ### Community 56 - "Medial preoptic nucleus (mPOA)"
-Cohesion: 0.11
-Nodes (21): Aromatase, Bed nucleus of the stria terminalis (BNST), Bosch et al. (2010) Maternal behaviour and vasopressin release in mPOA and BNST, c-fos immediate early gene, Dopamine transmission in the mPOA, Ejaculation latency, Estradiol receptors, Female appetitive (precopulatory) sexual behavior (+13 more)
+Cohesion: 0.07
+Nodes (32): Aromatase, Bed nucleus of the stria terminalis (BNST), Bosch et al. (2010) Maternal behaviour and vasopressin release in mPOA and BNST, c-fos immediate early gene, Dopamine transmission in the mPOA, Ejaculation latency, Estradiol receptors, Female appetitive (precopulatory) sexual behavior (+24 more)
 
-### Community 57 - "makeBrain"
-Cohesion: 0.40
-Nodes (5): applyRelabel(), areaIds(), compileRule(), daBudget(), makeBrain()
+### Community 57 - "steps"
+Cohesion: 0.08
+Nodes (25): concurrency, cancel-in-progress, group, environment, runs-on, steps, name, url (+17 more)
 
 ### Community 58 - "Myenteric plexus"
-Cohesion: 0.11
-Nodes (23): Neural Crest, 5-HT4 Receptor, Achalasia, Additional images, Clinical significance, Anatomy and Physiology of the Enteric Nervous System (Costa et al., 2000), Enteric Sensory Neurons, Function (+15 more)
+Cohesion: 0.09
+Nodes (28): Myenteric plexus, Neural Crest, 5-HT4 Receptor, Achalasia, Additional images, Basal Electrical Rhythm (Slow Waves), Clinical significance, Anatomy and Physiology of the Enteric Nervous System (Costa et al., 2000) (+20 more)
 
 ### Community 59 - "Kernel"
 Cohesion: 0.04
-Nodes (20): 11.6. Kernel layers, striding and determinism, B.12. Scenario player and scenario UI, clamp(), Kernel, now(), RateNet, reader(), makeKernel() (+12 more)
+Nodes (22): 11.6. Kernel layers, striding and determinism, clamp(), Kernel, now(), RateNet, rngNext(), reader(), makeKernel() (+14 more)
 
 ### Community 60 - "safety.test.mjs"
-Cohesion: 0.08
-Nodes (21): redRatio(), fadeTime(), flashAreaPx(), heartbeat(), History, isRedFlash(), lanternK(), PARAMS (+13 more)
+Cohesion: 0.14
+Nodes (18): redRatio(), fadeTime(), flashAreaPx(), heartbeat(), isRedFlash(), lanternK(), PARAMS, RateGate (+10 more)
 
 ### Community 61 - "Respiratory center"
-Cohesion: 0.14
-Nodes (18): Nucleus ambiguus, Apneustic center, Chemoreceptors, Clinical significance, Dorsal respiratory group, Eupnea, Mechanical ventilation, Pneumotaxic center (+10 more)
+Cohesion: 0.15
+Nodes (17): Nucleus ambiguus, Apneustic center, Chemoreceptors, Clinical significance, Dorsal respiratory group, Eupnea, Mechanical ventilation, Pneumotaxic center (+9 more)
 
 ### Community 62 - "frame.js"
 Cohesion: 0.05
-Nodes (51): 12.17. Manual-stimulus default behaviour per sense, CANAL, CANAL_ARC, CANAL_LENGTH, canalAt(), canalAtArc(), canalRadiusAt(), CORD (+43 more)
+Nodes (54): 12.17. Manual-stimulus default behaviour per sense, CANAL, CANAL_ARC, CANAL_LENGTH, canalAt(), canalAtArc(), canalRadiusAt(), CORD (+46 more)
 
 ### Community 63 - "Pleasure Model Equations"
 Cohesion: 0.20
@@ -652,12 +651,12 @@ Cohesion: 0.20
 Nodes (10): 9.1. Galaxy geometry and dynamics (model units: radius 1 = 15 kpc, time 1 = 60 Myr, V0 = 1 ≈ 244 km/s), 9.2. Clocks and durations, 9.3. Pulse train and jet, 9.4. Nucleus, cones and echoes, 9.5. Colour, 9.6. Brightness and HDR, 9.7. Vitals in the HUD, 9.8. HUD and controls (+2 more)
 
 ### Community 65 - "._bindStimulus"
-Cohesion: 0.12
-Nodes (8): formatQuantity(), modeOf(), senseById(), sensesFor(), siteById(), sitesFor(), sliderFromValue(), valueFromSlider()
+Cohesion: 0.15
+Nodes (6): formatQuantity(), modeOf(), senseById(), siteById(), sitesFor(), sliderFromValue()
 
-### Community 66 - "DopamineModel"
-Cohesion: 0.13
-Nodes (15): B.3. Current code baseline, 9.1. Files and interfaces, 9.2. Point counts, 9.4. Glow radii and colours, 9.5. HUD fields and disclosures, 9.6. Default timeline (demo cycle), 9.8. Reconciliation with the current code, 9.9. Phase texts (user-facing, neutral, species-tagged) (+7 more)
+### Community 66 - "9. Implementation targets"
+Cohesion: 0.33
+Nodes (6): 9.2. Point counts, 9.4. Glow radii and colours, 9.5. HUD fields and disclosures, 9.6. Default timeline (demo cycle), 9.9. Phase texts (user-facing, neutral, species-tagged), 9. Implementation targets
 
 ### Community 67 - "Sickness Behavior"
 Cohesion: 0.08
@@ -668,15 +667,15 @@ Cohesion: 0.07
 Nodes (25): Substantia gelatinosa, Wide dynamic range neuron, Spinomesencephalic Pathway, Spinothalamic Tract, Ventral Posterolateral Nucleus (VPL) of Thalamus, TRP Ion Channels in Proprioception, C-fibres, Cold Receptor (+17 more)
 
 ### Community 69 - ".kh"
-Cohesion: 0.08
-Nodes (32): 11.11. Cross-network AND edges, 11.13. Cross-network coupling, 11.16. Files, interfaces and tests, 11.17. CPU budget and prototype results, 11.19. Open questions, 11.1. Scope and ownership, 11.20. Sources, 11.2. Architecture (+24 more)
+Cohesion: 0.07
+Nodes (34): 11.11. Cross-network AND edges, 11.13. Cross-network coupling, 11.16. Files, interfaces and tests, 11.17. CPU budget and prototype results, 11.19. Open questions, 11.1. Scope and ownership, 11.20. Sources, 11.2. Architecture (+26 more)
 
 ### Community 70 - "4. Signal processing"
 Cohesion: 0.13
-Nodes (15): 4.11. Latency method and model-vs-target table, 4.12. Delayed-loop stability, 4.13. Three-fidelity formalism and node-class time constants, 4.14. Analytic arrival-time overlay, 4.15. Open questions, 4.16. Sources, 4.1. Scope and conventions, 4.2. Membrane potential, spike and single-cell models (+7 more)
+Nodes (15): 4.12. Delayed-loop stability, 4.13. Three-fidelity formalism and node-class time constants, 4.14. Analytic arrival-time overlay, 4.15. Open questions, 4.16. Sources, 4.1. Scope and conventions, 4.2. Membrane potential, spike and single-cell models, 4.3. Synaptic transmission (+7 more)
 
 ### Community 71 - "Thermoregulation"
-Cohesion: 0.11
+Cohesion: 0.09
 Nodes (19): Antifreeze proteins, Blubber, Classification of animals by thermal characteristics, Ectothermic cooling, Ectothermic heating (or minimizing heat loss), Ectotherms, Ectothermy, Endothermy (+11 more)
 
 ### Community 72 - "3. The sexual response cycle"
@@ -684,20 +683,20 @@ Cohesion: 0.40
 Nodes (5): 3.1. Models, 3.2. Response patterns, 3.3. Typical quantitative timeline (adult, effective stimulation), 3.4. Sources of variability the model must allow, 3. The sexual response cycle
 
 ### Community 73 - "heart.test.mjs"
-Cohesion: 0.15
-Nodes (18): 8.5 Stars style, 1. What existed (before this pass), CONDUCTION, PART, arterialWave(), clamp(), ecgBeat(), ejectionFraction() (+10 more)
+Cohesion: 0.16
+Nodes (17): 1. What existed (before this pass), CONDUCTION, PART, arterialWave(), clamp(), ecgBeat(), ejectionFraction(), gauss() (+9 more)
 
 ### Community 74 - "Periaqueductal Gray (PAG)"
 Cohesion: 0.06
-Nodes (39): Motivation, Rewarding Experiences (Sex, Music, Exercise), Atosiban (Oxytocin Antagonist), Henry Hallett Dale, Maternal Bonding, Oxytocin Nonapeptide Structure (CYIQNCPLG-NH2), OXT Gene, Oxytocin (+31 more)
+Nodes (35): Rewarding Experiences (Sex, Music, Exercise), Atosiban (Oxytocin Antagonist), Henry Hallett Dale, Maternal Bonding, Oxytocin Nonapeptide Structure (CYIQNCPLG-NH2), OXT Gene, Oxytocin, Oxytocin Receptor (+27 more)
 
 ### Community 75 - "Appendix A. Framework contract"
-Cohesion: 0.20
-Nodes (10): A.10 Working rules for writers, A.1 Conventions, A.2 Coordinate frames, A.4 Clocks and time scales, A.5 Network switch semantics, A.6 Sensory modalities and stimulus parameters, A.7 Outline: contents, owned numbers, cross-references, A.8 Decisions on disputed points (+2 more)
+Cohesion: 0.22
+Nodes (9): A.10 Working rules for writers, A.1 Conventions, A.2 Coordinate frames, A.5 Network switch semantics, A.6 Sensory modalities and stimulus parameters, A.7 Outline: contents, owned numbers, cross-references, A.8 Decisions on disputed points, A.9 Shared reference values (defaults fixed now; the owner section defines and sources them) (+1 more)
 
 ### Community 76 - "Pudendal Nerve"
-Cohesion: 0.09
-Nodes (24): Erection, Anesthesia, Anocutaneous Reflex (Anal Wink), Benjamin Alcock, Bulbospongiosus Muscle, Clinical significance, Dorsal Nerve of the Clitoris, Dorsal Nerve of the Penis (+16 more)
+Cohesion: 0.10
+Nodes (20): Anesthesia, Anocutaneous Reflex (Anal Wink), Benjamin Alcock, Bulbospongiosus Muscle, Clinical significance, External Anal Sphincter, Fecal Incontinence, Function (+12 more)
 
 ### Community 77 - "Nerve conduction velocity"
 Cohesion: 0.12
@@ -708,16 +707,16 @@ Cohesion: 0.25
 Nodes (8): 4.1. Cardiovascular and respiratory, 4.2. Vasocongestion, 4.3. Myotonia, 4.4. Sex flush, 4.5. Rhythmic contractions, 4.6. Other signs, 4.7. Autonomic sequence, 4. Peripheral physiology during arousal, climax and resolution
 
 ### Community 79 - "Synapse"
-Cohesion: 0.11
-Nodes (19): Gliosis, Golgi stain, Nissl stain, Santiago Ramon y Cajal, Arthur Woollgar Verrall, Astrocyte, Autapse, Charles Sherrington (+11 more)
+Cohesion: 0.14
+Nodes (17): Axon terminal, Synaptic bouton, Arthur Woollgar Verrall, Autapse, Charles Sherrington, Definition, Electrical synapse, Electron microscope (+9 more)
 
 ### Community 80 - "Ventral tegmental area"
-Cohesion: 0.07
-Nodes (29): Mesolimbic pathway, Pleasure (liking) response, Tyrosine hydroxylase, Orexin, Associative learning, Classical conditioning, Extrinsic rewards, Intrinsic rewards (+21 more)
+Cohesion: 0.05
+Nodes (50): Antipsychotics (dopamine antagonists), Schizophrenia, Addiction (substance use disorder), Attention deficit hyperactivity disorder (ADHD), Executive functions, Function, Mesocortical pathway, Mesocorticolimbic system (+42 more)
 
 ### Community 81 - "Type Ia Sensory Fiber"
-Cohesion: 0.11
-Nodes (17): Conway, Hultborn and Kiehn 1987 - Proprioceptive input resets central locomotor rhythm in the spinal cat, Prochazka, Gillard and Bennett 1997 - Positive Force Feedback Control of Muscles, Stretch-Sensitive Cation Channels, Beta motor neuron, Extrafusal Muscle Fiber, Gamma Motor Neuron (Fusimotor Neuron), Intrafusal Muscle Fiber, Nuclear Bag Fiber (Dynamic Bag1, Static Bag2) (+9 more)
+Cohesion: 0.10
+Nodes (18): Conway, Hultborn and Kiehn 1987 - Proprioceptive input resets central locomotor rhythm in the spinal cat, Prochazka, Gillard and Bennett 1997 - Positive Force Feedback Control of Muscles, Stretch-Sensitive Cation Channels, Alpha motor neuron, Beta motor neuron, Extrafusal Muscle Fiber, Gamma Motor Neuron (Fusimotor Neuron), Intrafusal Muscle Fiber (+10 more)
 
 ### Community 82 - "Thermoregulatory Set Points"
 Cohesion: 0.18
@@ -727,77 +726,77 @@ Nodes (5): Autonomic heat effector mechanisms, Norepinephrine-driven brown adipo
 Cohesion: 0.12
 Nodes (16): 7.10. Thermoregulation, 7.11. Interventions, 7.12. Switch-off behaviour, 7.13. Scenario contributions and validation targets, 7.15. Open questions, 7.16. Sources, 7.1. Definition, scope and ownership, 7.2. Anatomy of the outflow and the visceral afferents (+8 more)
 
-### Community 84 - "runtime.js"
+### Community 84 - "ref_node_assert"
 Cohesion: 0.06
-Nodes (37): ihr(), plugin, plugin, plugin, NET_IDS, PARAMS, PLUGINS, SICKNESS (+29 more)
+Nodes (29): FORM, LANDMARKS, brainFragment(), DRIVEN, edgeTable(), LOGGED_AREAS, N, PARAMS (+21 more)
 
 ### Community 85 - "Dorsal column–medial lemniscus pathway"
 Cohesion: 0.06
-Nodes (38): Cuneate Fasciculus, Dorsal column–medial lemniscus pathway, Dorsal Column Nuclei (Gracile and Cuneate Nuclei), Dorsal Columns (Posterior Funiculi), First-order neurons, Gracile Fasciculus, Internal Arcuate Fibers, Periphery and spinal cord (+30 more)
+Nodes (40): Cuneate Fasciculus, Dorsal column–medial lemniscus pathway, Dorsal Column Nuclei (Gracile and Cuneate Nuclei), Dorsal Columns (Posterior Funiculi), First-order neurons, Gracile Fasciculus, Internal Arcuate Fibers, Periphery and spinal cord (+32 more)
 
 ### Community 86 - "Cerebral cortex"
-Cohesion: 0.13
-Nodes (12): Magnetic resonance imaging of the brain, Cerebral cortex, Cortical columns and minicolumns, Folds, Layers of neocortex, Neocortex (six-layered), Structure, Thickness (+4 more)
+Cohesion: 0.14
+Nodes (11): Magnetic resonance imaging of the brain, Cerebral cortex, Cortical columns and minicolumns, Folds, Golgi stain, Layers of neocortex, Neocortex (six-layered), Nissl stain (+3 more)
 
 ### Community 87 - "Climax Brain Imaging"
 Cohesion: 0.29
 Nodes (7): 5.1. Method caveat, 5.2. Activations and deactivations, 5.3. Time course, 5.4. Spinal cord, 5.5. What this means for the model, 5.6. Open questions, 5. Brain and spinal cord
 
 ### Community 88 - "BrainRenderer"
-Cohesion: 0.09
-Nodes (4): createTarget(), deleteTarget(), BrainRenderer, toward()
+Cohesion: 0.08
+Nodes (5): createTarget(), deleteTarget(), BrainRenderer, smoothstep(), toward()
 
 ### Community 89 - "Central nervous system"
-Cohesion: 0.10
-Nodes (21): Cranial nerves, Central nervous system, Cranial nerves, Gray matter, Optic nerve (cranial nerve II), Overview, Reflex, Retina (+13 more)
+Cohesion: 0.11
+Nodes (20): Cranial nerves, Central nervous system, Cranial nerves, Gray matter, Optic nerve (cranial nerve II), Overview, Retina, Spinal cord (+12 more)
 
 ### Community 90 - "Enteric Nervous System"
-Cohesion: 0.13
-Nodes (18): Carabotti et al. 2015 Review of Gut-Brain Interactions, Cephalic Phase of Digestion, Cryan et al. 2019 Review of the Microbiota-Gut-Brain Axis, Enteric Nervous System, Gut-Brain Axis, Gut Microbiota, Ivan Pavlov, Mayer et al. 2014 Review of the Gut-Brain Axis (+10 more)
+Cohesion: 0.14
+Nodes (15): Carabotti et al. 2015 Review of Gut-Brain Interactions, Cephalic Phase of Digestion, Gut-Brain Axis, Gut Microbiota, Ivan Pavlov, Mayer et al. 2014 Review of the Gut-Brain Axis, Neuroendocrine System, Neuroimmune System (+7 more)
 
-### Community 91 - "Climax Source Captures"
-Cohesion: 0.33
-Nodes (10): Human Sexual Response Cycle (Wikipedia), Refractory Period (sex) (Wikipedia), Sex Flush (Wikipedia, resolves to Human Sexual Response Cycle), Climax Phase, Excitement Phase, Post-Climax Flush Fading, Human Sexual Response Cycle, Masters and Johnson (+2 more)
+### Community 91 - "Sex Flush"
+Cohesion: 0.20
+Nodes (12): Climax Phase, Excitement Phase, Female Sex Flush Spread Pattern, Post-Climax Flush Fading, Flushing (physiology), Human Sexual Response Cycle, Male Sex Flush Spread Pattern, Masters and Johnson (+4 more)
 
 ### Community 92 - "Pleasure Analysis Sources"
 Cohesion: 0.33
 Nodes (6): 11.1. Raw captures used (located with `graphify query` / `explain` / `path`), 11.2. Literature: human sexual response, physiology and neuroscience, 11.3. Literature: astrophysics, 11.4. Standards, 11.5. Textbook knowledge (lower confidence), 11. Sources
 
 ### Community 93 - "Reflex Arc"
-Cohesion: 0.07
-Nodes (29): Autonomic Reflex Arc, External links, Integrating Center, Lateral Giant Neuron (Crayfish), Monosynaptic vs. polysynaptic, Polysynaptic Reflex, References, Reflex Arc (+21 more)
+Cohesion: 0.08
+Nodes (23): Autonomic Reflex Arc, External links, Integrating Center, Monosynaptic vs. polysynaptic, Polysynaptic Reflex, References, Reflex Arc, Saladin (2015) Anatomy & Physiology: The Unity of Form and Function (+15 more)
 
 ### Community 94 - "clock.js"
-Cohesion: 0.15
-Nodes (15): approachS(), descentH(), fmtNum(), formatRate(), formatTime(), group(), PARAMS, PRESETS (+7 more)
+Cohesion: 0.24
+Nodes (9): B.10. HUD dropdowns, fields and controls, approachS(), descentH(), fmtNum(), formatRate(), formatTime(), group(), PARAMS (+1 more)
 
 ### Community 95 - "Pelvic splanchnic nerves"
 Cohesion: 0.11
 Nodes (17): Autonomic and Somatic Systems to the Anorectum and Pelvic Floor (Bharucha & Klingele, 2005), Clinical significance, External links, Function, Gray's Anatomy for Students (Drake et al., 2005), Inferior Hypogastric Plexus, Internal Urethral Sphincter, Neurogenic Bladder Dysfunction (+9 more)
 
 ### Community 96 - "Brain System: implementation guide"
-Cohesion: 0.07
-Nodes (26): 10. Open questions, 11. Corrections to the earlier plan, 1. Environment and repository setup, 2.1. Original plan (ANALYSIS.md B.15, summarised), 2.3. Release work (to do), 2. Build order, 3. Definition of done for every change, 5.1. Depth under the cursor (`src/view-pick.js`) (+18 more)
+Cohesion: 0.06
+Nodes (31): 10. Open questions, 11. Corrections to the earlier plan, 1. Environment and repository setup, 2.1. Original plan (ANALYSIS.md B.15, summarised), 2.3. Release work (to do), 2. Build order, 3. Definition of done for every change, 4.1. Frame and state (+23 more)
 
 ### Community 97 - "main.js"
-Cohesion: 0.05
-Nodes (46): CENTER, BODY, BRAIN_SHADE, CAMERA, canvas, CLASSIC_DA, DETAILED_NEURON, fatal() (+38 more)
+Cohesion: 0.04
+Nodes (66): 7.1. Procedural generation, 11.18. Reconciliation with `src/` and DOPAMINE.md, CENTER, generateBodyChunks(), keyAction(), GpuTimer, HeartUi, flush() (+58 more)
 
 ### Community 98 - "Brain System: design, technology stack and architecture"
 Cohesion: 0.07
-Nodes (27): 10. Safety and accessibility, 11. Build, run and deploy, 12. Testing strategy, 13. Extending the project, 14. Code conventions, 15. Known limitations and technical debt, 16. Document map, 1. What the project is (+19 more)
+Nodes (26): 10. Safety and accessibility, 11. Build, run and deploy, 12. Testing strategy, 13. Extending the project, 14. Code conventions, 15. Known limitations and technical debt, 16. Document map, 1. What the project is (+18 more)
 
 ### Community 99 - "Nigrostriatal pathway"
 Cohesion: 0.10
-Nodes (22): Primary brain vesicles (prosencephalon, mesencephalon, rhombencephalon), Telencephalon, Dopaminergic cell groups, Anatomy, Basal ganglia motor loop, Calbindin-D28K, Caudate nucleus, Dopaminergic axons (+14 more)
+Nodes (21): Primary brain vesicles (prosencephalon, mesencephalon, rhombencephalon), Telencephalon, Dopaminergic cell groups, Anatomy, Calbindin-D28K, Caudate nucleus, Dopaminergic axons, Dopaminergic cell group A9 (+13 more)
 
 ### Community 100 - "Proprioception"
 Cohesion: 0.17
 Nodes (11): [Central pattern generators](./Central_pattern_generator "Central pattern generator"), Conscious and nonconscious, Golgi tendon organs, Hair Plate, Kinesthesia-Based Haptic Perception, Joint Receptors (Ruffini Endings and Pacinian Corpuscles), Muscle spindles, Physiology (+3 more)
 
 ### Community 101 - "Sciatic nerve"
-Cohesion: 0.06
-Nodes (35): Femoral nerve, Psoas major muscle, Quadriceps femoris muscle, Saphenous nerve, Common fibular nerve, Deep fibular nerve, Greater sciatic foramen, Piriformis muscle (+27 more)
+Cohesion: 0.07
+Nodes (29): Common fibular nerve, Deep fibular nerve, Piriformis muscle, Medial and lateral plantar nerves, Superficial fibular nerve, Tibial nerve, Additional images, Anaesthetic (+21 more)
 
 ### Community 106 - "Nociception"
 Cohesion: 0.07
@@ -812,56 +811,52 @@ Cohesion: 0.12
 Nodes (15): Autonomic nervous system, Clayton, Lang, Leshner and Quick (2019) antitobacco message study, Emotion regulation, Emotional components, Emotional reactivity, Emotional self-regulation, Fight-or-flight response, Freezing behavior (+7 more)
 
 ### Community 109 - "geometry-brain.test.mjs"
-Cohesion: 0.07
-Nodes (38): AREA_NONE, AREAS, BRAIN_PARAMS, BRAIN_TRACTS, CN_ATTACH, CRUS, DA_GROUPS, KIND (+30 more)
+Cohesion: 0.06
+Nodes (43): AREA_NONE, AREAS, BRAINSTEM, CRUS, DA_GROUPS, GEOMETRY, KIND, MM (+35 more)
 
 ### Community 110 - "i18n.test.mjs"
 Cohesion: 0.15
-Nodes (12): LABEL_NAMES, RU, RU_NAME, detectTier(), readGpuName(), tierFromGpu(), TIERS, chain() (+4 more)
+Nodes (13): LABEL_NAMES, RU, RU_NAME, detectTier(), readGpuName(), tierFromGpu(), TIERS, SCENARIOS (+5 more)
 
 ### Community 111 - "Vagus nerve"
 Cohesion: 0.14
-Nodes (18): Solitary nucleus, Vasomotor center, Branches, Jugular Foramen and Carotid Sheath Course, Development, Dorsal Nucleus of Vagus Nerve, Jugular Ganglion, Left Vagus Nerve (+10 more)
+Nodes (18): Solitary nucleus, Pulmonary stretch receptors, Branches, Jugular Foramen and Carotid Sheath Course, Development, Dorsal Nucleus of Vagus Nerve, Jugular Ganglion, Left Vagus Nerve (+10 more)
 
 ### Community 112 - "8. Close-up detail (third pass)"
-Cohesion: 0.07
-Nodes (26): 1. What existed (6 November 2026), 2. Anatomy (adult, neutral), 3.1 Electrical sequence and timing (one beat, from the SA firing), 3.2 Mechanics (Wiggers cycle), 3.3 ECG (HUD trace), 3. The beat, 4. Response to emotion, 5. Display (+18 more)
-
-### Community 113 - "Enteric"
-Cohesion: 0.17
-Nodes (3): clamp01(), Enteric, hill2()
+Cohesion: 0.11
+Nodes (17): 1. What existed (6 November 2026), 2. Anatomy (adult, neutral), 3.1 Electrical sequence and timing (one beat, from the SA firing), 3.2 Mechanics (Wiggers cycle), 3.3 ECG (HUD trace), 3. The beat, 4. Response to emotion, 5. Display (+9 more)
 
 ### Community 114 - "Refractory Period"
 Cohesion: 0.12
-Nodes (19): Age Dependence of Refractory Period, Peripheral Autonomic Feedback Theory, Coolidge Effect, Dopamine, Female Refractory Period, 2023 Gender-Affirming Hormone Therapy Climax Study, Gonadotropin-Inhibitory Hormone (GnIH), Hypothalamic-Pituitary-Gonadal Axis (+11 more)
+Nodes (19): Ejaculation, Age Dependence of Refractory Period, Peripheral Autonomic Feedback Theory, Coolidge Effect, Dopamine, Ejaculation, Female Refractory Period, 2023 Gender-Affirming Hormone Therapy Climax Study (+11 more)
 
 ### Community 115 - "8. Enteric nervous system and gut–brain axis"
-Cohesion: 0.10
-Nodes (20): 8.10. Enteroendocrine cells and gut hormones, 8.11. Serotonin and dopamine in the gut, 8.12. Microbiota, 8.13. Cephalic phase and meal readouts, 8.14. Gut–brain routes and central integration, 8.15. Hybrid motility model and interface, 8.16. Switch-off and intervention behaviour, 8.17. Interoceptive gut stimuli (+12 more)
+Cohesion: 0.07
+Nodes (34): 10.10. Open questions, 10.11. Sources, 10.1. Scope and architecture, 10.2. Cytokines and the peripheral innate response, 10.3. Immune → brain: two routes, two waves, 10.4. The inflammatory reflex, 10.5. Brain → immune: the two brakes, 10.6. Fever (+26 more)
 
 ### Community 116 - "Cytokine Classes"
 Cohesion: 0.09
 Nodes (24): Inflammation, Chemokine, Classification, Cysteine knot cytokines (TGF-beta superfamily), Cytokine, Cytokine receptor, Difference from hormones, Functional (+16 more)
 
-### Community 117 - "Hypothalamus"
-Cohesion: 0.10
-Nodes (21): Adrenocorticotrophic hormone (ACTH), Anterior pituitary (adenohypophysis), Dora Jacobsohn, Functions, Geoffrey Harris, Hypothalamus, Major neuroendocrine axes, Neuroendocrine system (+13 more)
+### Community 117 - "PhotoLimiter"
+Cohesion: 0.14
+Nodes (3): History, PhotoLimiter, TransitionCounter
 
 ### Community 118 - "Interstitial Cells of Cajal"
 Cohesion: 0.07
 Nodes (34): Irritable Bowel Syndrome, Chronic Intestinal Pseudo-Obstruction, ANO1 calcium-activated chloride channel, Carbachol, Embryology, Enteric motor neurotransmission (acetylcholine, nitric oxide), Eponym, Frequency of ICC pacemaker cells (+26 more)
 
 ### Community 119 - "pleasure-regression.test.mjs"
-Cohesion: 0.14
-Nodes (16): f64, frameTimes(), GOLDEN, Hasher, humanState(), MANUAL_SCRIPT, RUNS, scriptFrames() (+8 more)
+Cohesion: 0.09
+Nodes (23): BASE, C, CLOCK, PHASES, PROFILES, NETS, PARAMS, f64 (+15 more)
 
 ### Community 120 - "Sympathetic nervous system"
-Cohesion: 0.14
-Nodes (13): Reflex bradycardia, Accelerans nerve, American Heart Association, Bradycardia, Cardiac arrhythmia, Cardiovascular centres, Heart rate, Influences from the central nervous system (+5 more)
+Cohesion: 0.08
+Nodes (30): Activation, Anatomy, Atrial natriuretic peptide, Baroreflex, Blood pressure, Cardiac output, Reflex bradycardia, Renin-angiotensin system (+22 more)
 
 ### Community 121 - "Stretch Reflex"
-Cohesion: 0.07
-Nodes (26): Pyramidal Tract Lesion, Alpha motor neuron, Monosynaptic Reflex, Deep Tendon Reflexes - The Precise Neurological Exam (NYU), Patellar Reflex (Knee Jerk), Patellar reflex, Ankle Jerk Reflex, Clasp-Knife Response (+18 more)
+Cohesion: 0.08
+Nodes (25): Pyramidal Tract Lesion, Monosynaptic Reflex, Deep Tendon Reflexes - The Precise Neurological Exam (NYU), Patellar Reflex (Knee Jerk), Patellar reflex, Ankle Jerk Reflex, Clasp-Knife Response, Clinical significance (+17 more)
 
 ### Community 122 - "Vestibular System"
 Cohesion: 0.13
@@ -869,23 +864,23 @@ Nodes (18): Central processing, Cerebellar VOR Adaptation, Ampullary Cupula, Ves
 
 ### Community 123 - "shaders.js"
 Cohesion: 0.07
-Nodes (34): PARAMS, DIAPHRAGM, ORGAN_SHARES, FOCUS_LOD, BG_FS, BODY_FLOATS, BODY_VS, COMPOSITE_FS (+26 more)
+Nodes (35): PARAMS, DIAPHRAGM, ORGAN_SHARES, FOCUS_LOD, BG_FS, BODY_FLOATS, BODY_VS, COMPOSITE_FS (+27 more)
 
 ### Community 124 - "Central Pattern Generators"
 Cohesion: 0.10
 Nodes (16): Central pattern generator, CPG circuits, CPG neurons, Dopamine Modulation of Pyloric Network, Gap Junctions in CPGs, Hypoglossal Nucleus (Swallowing CPG), Marder and Bucher (2001), Modulation alters CPG neurons (+8 more)
 
 ### Community 125 - "LogRamp"
-Cohesion: 0.16
-Nodes (15): B.13. The pleasure scenario, 6.10. Hypothesis switches, 6.1. Design principles, 6.2. Inputs from `response.js`, 6.3. State variables, 6.4. Equations, 6.5. Parameters, 6.6. How phasic bursts and pauses arise (+7 more)
+Cohesion: 0.13
+Nodes (17): 11.14. Pleasure scenario adapter, 12.4. Clock keyframes, B.13. The pleasure scenario, 6.10. Hypothesis switches, 6.1. Design principles, 6.2. Inputs from `response.js`, 6.3. State variables, 6.4. Equations (+9 more)
 
 ### Community 126 - "hud-static.test.mjs"
 Cohesion: 0.10
 Nodes (22): A7_TITLES, all(), byId, clean(), cls(), DOC, dropByStore, drops (+14 more)
 
-### Community 127 - "Neuron"
+### Community 127 - "StateTextures"
 Cohesion: 0.14
-Nodes (13): Glial cells, Schwann cell, Astrocytes, Oligodendrocytes, Anatomy and histology, Nerve fascicle, Nervous system, Neural circuit (+5 more)
+Nodes (7): 11.15. Rendering hand-off: state texture, 13.7. Brain, organ and effector display, B.6. Frame loop and data flow, deleteDataTexture(), updateDataTexture(), clamp(), StateTextures
 
 ### Community 128 - "Trace amine-associated receptor 1 (TAAR1)"
 Cohesion: 0.11
@@ -895,33 +890,33 @@ Nodes (15): Protein kinase C (PKC), Trace amine-associated receptor 1 (TAAR1), T
 Cohesion: 0.15
 Nodes (13): Arbor vitae, Deep cerebellar nuclei, Superior cerebellar peduncle, Allothalamus, Anatomy, Anterior nuclear group, Internal medullary lamina (Y-shaped), Intralaminar thalamic nuclei (+5 more)
 
-### Community 130 - "heart-form.js"
-Cohesion: 0.14
-Nodes (17): 8.1 Close-up level of detail, ANT, APEX, BASE, cross(), dirLerp(), HC, heartDensity() (+9 more)
+### Community 130 - "Sacral plexus"
+Cohesion: 0.13
+Nodes (15): Lumbosacral trunk, Coccygeal nerve, Gluteal muscles (gluteus maximus, medius, minimus), Greater sciatic foramen, Inferior gluteal nerve, Nerves formed, Pelvic floor muscles, Posterior cutaneous femoral nerve (+7 more)
 
 ### Community 131 - "compilerOptions"
 Cohesion: 0.17
 Nodes (11): compilerOptions, allowJs, checkJs, lib, module, moduleResolution, noEmit, skipLibCheck (+3 more)
 
 ### Community 132 - "Somatic nervous system"
-Cohesion: 0.13
-Nodes (18): Accessory nerve (CN XI), Interneuron, Autonomic nervous system, Brachial plexus (C5–T1), Cervical spinal nerves (C1–C4), Cranial nerve ganglia, Ganglia, Lumbosacral plexus (L1–Co1) (+10 more)
+Cohesion: 0.14
+Nodes (17): Interneuron, Autonomic nervous system, Brachial plexus (C5–T1), Cervical spinal nerves (C1–C4), Cranial nerve ganglia, Ganglia, Lumbosacral plexus (L1–Co1), Peripheral nervous system (+9 more)
 
-### Community 133 - "camera.test.mjs"
-Cohesion: 0.15
-Nodes (11): dragMode(), lookAt(), NAV, perspective(), PITCH_LIMIT, VIEW_ANGLES, cam(), canvas (+3 more)
+### Community 133 - "Dopamine system"
+Cohesion: 0.19
+Nodes (14): Left amygdala, Rostromedial tegmental nucleus, Dopaminergic pathways, Reward system, Ventral tegmental area, Ventral striatum and substantia nigra/ventral tegmental region, Dopamine pharmacology, Dopamine system (+6 more)
 
 ### Community 134 - "Submucosal plexus"
 Cohesion: 0.12
 Nodes (17): Myenteric plexus, Costa 2000 - Anatomy and physiology of the enteric nervous system, Dogiel cells, Intestinal epithelial layer, External links, Gray's Anatomy (1918, 20th edition), Haubrich 1999 - Meissner of Meissner's plexus, History (+9 more)
 
-### Community 135 - "generateHeartCloseUpChunks"
-Cohesion: 0.09
-Nodes (26): 1. What was measured, 2. The user's decisions (7 November 2026), 3. The focus region, 4. The focus slab, 5. Resolution, 6. Measured in the app, 7. Tests, Close-up clarity of the body (+18 more)
+### Community 135 - "Close-up clarity of the body"
+Cohesion: 0.20
+Nodes (9): 1. What was measured, 2. The user's decisions (7 November 2026), 3. The focus region, 4. The focus slab, 5. Resolution, 6. Measured in the app, 7. Tests, Close-up clarity of the body (+1 more)
 
 ### Community 136 - "Enteric nervous system"
 Cohesion: 0.10
-Nodes (25): ENS Autonomous Reflex Circuitry (Integrating Center), William Bayliss and Ernest Starling, Complexity, Enteric Ganglionic Diffusion Barrier (Blood-Brain-Barrier-like), Enteric Glia (Astroglia-like Support Cells), Enteric nervous system, Function, Gastrointestinal Hormones (Gastrin, Secretin) (+17 more)
+Nodes (24): ENS Autonomous Reflex Circuitry (Integrating Center), William Bayliss and Ernest Starling, Complexity, Enteric Ganglionic Diffusion Barrier (Blood-Brain-Barrier-like), Enteric Glia (Astroglia-like Support Cells), Enteric nervous system, Function, Gastrointestinal Hormones (Gastrin, Secretin) (+16 more)
 
 ### Community 137 - "Stevens's power law"
 Cohesion: 0.07
@@ -936,44 +931,44 @@ Cohesion: 0.09
 Nodes (33): Cochlea, Outer Hair Cells (Cochlear Amplifier), Prestin, Spiral Ganglion, Tectorial Membrane, Basilar Membrane, Cochlea, Cochlear Sexual Dimorphism (+25 more)
 
 ### Community 140 - "Adrenocorticotropic hormone (ACTH)"
-Cohesion: 0.15
-Nodes (17): Adrenal Gland, Diurnal cortisol cycle, Glucocorticoid hormone class, Glucocorticoid receptor (GR), Circadian cortisol rhythm (peak 30-45 min after waking), Mineralocorticoid and glucocorticoid receptors, Cortisol, Flattened cortisol rhythm disorders (chronic fatigue syndrome, insomnia, burnout) (+9 more)
+Cohesion: 0.09
+Nodes (25): Adrenal Gland, Diurnal cortisol cycle, Glucocorticoid hormone class, Glucocorticoid receptor (GR), Anatomy, Circadian cortisol rhythm (peak 30-45 min after waking), Mineralocorticoid and glucocorticoid receptors, Cortisol (+17 more)
 
 ### Community 141 - "Human Body Composition"
 Cohesion: 0.09
 Nodes (20): Body electrolytes (sodium, chloride, potassium), Cells, Cells, Commensal bacteria (about 38 trillion), Composition, DNA damage and repair, Elemental composition of the human body, Endothelium (+12 more)
 
 ### Community 142 - "OrbitCamera"
-Cohesion: 0.14
-Nodes (5): clampPitch(), dragAngles(), OrbitCamera, orbitDir(), wrapPi()
+Cohesion: 0.06
+Nodes (29): 4.5. Input bindings, clampPitch(), ARROWS, CameraControls, CLICK, CONTROL_ROLES, DIGIT_VIEWS, dragMode() (+21 more)
 
 ### Community 143 - "Dopamine transporter"
 Cohesion: 0.14
 Nodes (14): Attention deficit hyperactivity disorder, Cocaine, D4 receptor (DRD4), DRD4 VNTR polymorphism (D4.7 allele), DAT-related disorders (ADHD, bipolar, depression, eating, substance use), Dopamine transporter, Function, Norepinephrine transporter (+6 more)
 
 ### Community 144 - "Phrenic Nerve and Diaphragm"
-Cohesion: 0.08
-Nodes (28): Hox transcription factors, Lateral motor column, Phrenic motor column, Motor columns of the spinal cord, Accessory phrenic nerve, Alexander (1940) The innervation of the biliary system, Brachial plexus, Breathing (+20 more)
+Cohesion: 0.07
+Nodes (30): Hox transcription factors, Lateral motor column, Motor neuron disease, Phrenic motor column, Motor columns of the spinal cord, Accessory phrenic nerve, Alexander (1940) The innervation of the biliary system, Brachial plexus (+22 more)
 
 ### Community 145 - "Raphe nuclei"
 Cohesion: 0.06
 Nodes (38): Buspirone, 5-HT1 serotonin autoreceptor, Triptans, Adenosine, Raphe nuclei (pontine and dorsal raphe), Medial Forebrain Bundle, Serotonin system, Nucleus Accumbens Core (+30 more)
 
 ### Community 146 - "Pupillary Response"
-Cohesion: 0.17
-Nodes (12): Anisocoria, Pupil Size as Related to Interest Value of Visual Stimuli (Hess & Polt, 1960), Autonomic Control of the Eye (McDougal & Gamlin, 2015), Rational Regulation of Learning Dynamics by Pupil-Linked Arousal Systems (Nassar et al., 2012), Pupillary Light Reflex, Pupillary Response, References, See also (+4 more)
+Cohesion: 0.13
+Nodes (15): Mydriasis (Pupil Dilation), Anisocoria, Pupil Size as Related to Interest Value of Visual Stimuli (Hess & Polt, 1960), Iris Dilator Muscle, Autonomic Control of the Eye (McDougal & Gamlin, 2015), Rational Regulation of Learning Dynamics by Pupil-Linked Arousal Systems (Nassar et al., 2012), Oculomotor Nerve, Pupillary Light Reflex (+7 more)
 
 ### Community 147 - "Membrane potential"
 Cohesion: 0.16
-Nodes (14): Axonal initial segment, Cardiac action potential, Hyperpolarization, Ion pump, Lipid bilayer, Membrane potential, Potassium channel, Resting potential (+6 more)
+Nodes (11): Axonal initial segment, Cardiac action potential, Potassium channel, Resting potential, Threshold potential, Voltage-gated calcium channel, Voltage-gated ion channel, Voltage-gated sodium channel (+3 more)
 
 ### Community 148 - "color.js"
-Cohesion: 0.13
-Nodes (20): 13.16. Rendering implementation and reconciliation with `src/`, 8.1. Mapping table, 8.2. Colour temperatures and limits, 8.3. Glow size, spread and persistence by region, 8.4. Clock-dependent rendering, 8.5. Realistic, not garish, 8.6. HUD readouts, 8. Visual mapping (+12 more)
+Cohesion: 0.18
+Nodes (14): 13.16. Rendering implementation and reconciliation with `src/`, 8.2. Colour temperatures and limits, blackbodyRGB(), cctDuvRGB(), cie(), desaturate(), DOPAMINE_RGB, lobe() (+6 more)
 
 ### Community 149 - "Somatosensory System"
-Cohesion: 0.13
-Nodes (15): Parietal lobe, Amygdala, Cingulate Cortex, Nociplastic Pain, Secondary Somatosensory Cortex (S2), Brodmann Area 5, Emotion communication, Overview (+7 more)
+Cohesion: 0.22
+Nodes (9): Nociplastic Pain, Emotion communication, Overview, Sensory receptors, Somatosensory cortex, Somatosensory System, Tactile Signing, Touch communication (+1 more)
 
 ### Community 150 - "Vagotomy and Ulcers"
 Cohesion: 0.07
@@ -985,7 +980,7 @@ Nodes (20): 10. Monitor tie-in, 11. Tests (`test/pulse.test.mjs`), 13.1 Aorta, 1
 
 ### Community 152 - "Sensory neuron"
 Cohesion: 0.11
-Nodes (14): Chemoreceptor, Sensory Receptor, Thermoreceptor, TRP Channels (TRPV1, TRPM8), Auditory, Auditory Processing Disorder, External receptors, Interoreceptor (+6 more)
+Nodes (16): Auditory, Auditory Processing Disorder, External receptors, Exteroreceptor, Interoreceptor, Olfactory Sensory Neuron, Sensory neuron, Smell (+8 more)
 
 ### Community 154 - "Group A nerve fiber"
 Cohesion: 0.06
@@ -1016,104 +1011,104 @@ Cohesion: 0.10
 Nodes (20): Diagnostics, Dietrich et al. 2012: TSH and thyrotropic agonists, Functional states of thyrotropic feedback control, Hyperthyroidism, Hypothalamic-pituitary-thyroid axis, Lechan and Fekete 2004: Feedback regulation of TRH, Peripheral deiodination, Physiology (+12 more)
 
 ### Community 161 - "Vasocongestion"
-Cohesion: 0.13
-Nodes (19): Sexual Frustration, Female Sex Flush Spread Pattern, Flushing (physiology), Male Sex Flush Spread Pattern, Sex Flush, Skin Vasocongestion, Ambient Temperature Dependence of Sex Flush, Anger (+11 more)
+Cohesion: 0.14
+Nodes (17): Sexual Frustration, Clitoral Tumescence and Erection, Anger, Blushing, Bulloch (1994) Science in the Bedroom, Clitoral Erection, Hemorrhoids, Post-Menopausal Vasocongestion Decrease (+9 more)
 
 ### Community 162 - "Sensory Nervous System"
-Cohesion: 0.12
-Nodes (12): Chemoreceptors, Five Traditional Senses, Mechanoreceptors, Nociceptors, Photoreceptors, Receptors, Rod Cell, Senses and receptors (+4 more)
+Cohesion: 0.11
+Nodes (14): Chemoreceptor, Chemoreceptors, Five Traditional Senses, Mechanoreceptors, Nociceptors, Photoreceptors, Receptors, Rod Cell (+6 more)
 
 ### Community 163 - "Neural Adaptation"
-Cohesion: 0.09
-Nodes (22): Afterimage, Auditory, Auditory Adaptation, Calcium (Ca2+) Negative Feedback, Dark Adaptation, Fast Adaptation, Fast and slow adaptation, George M. Stratton (+14 more)
+Cohesion: 0.12
+Nodes (18): Afterimage, Auditory, Calcium (Ca2+) Negative Feedback, Dark Adaptation, Fast Adaptation, Fast and slow adaptation, George M. Stratton, Hermann Helmholtz (+10 more)
 
 ### Community 164 - "Neural Coding"
-Cohesion: 0.10
-Nodes (25): Synapse, Action Potential (Spike), Adrian-Zotterman 1926 Muscle Weight Experiment, Edgar Adrian, Encoding and decoding, Graded Potential, Real-Time Hippocampal Memory Code, Hypothesized coding schemes (+17 more)
+Cohesion: 0.11
+Nodes (22): Adrian-Zotterman 1926 Muscle Weight Experiment, Edgar Adrian, Encoding and decoding, Real-Time Hippocampal Memory Code, Hypothesized coding schemes, Interspike Interval (ISI), Neural Coding, Neural Decoding (+14 more)
 
 ### Community 165 - "12. Scenarios and validation"
-Cohesion: 0.09
-Nodes (20): 12.10. Eating a meal (`meal`), 12.11. Acute stressor (`stressor`), 12.12. Infection and fever (`infection`), 12.13. Pleasure – dopamine (`pleasure`) and the regression requirement, 12.14. Switch-off outcome matrix, 12.15. Brain-only forms, 12.16. Optional scenarios, 12.18. Repetition and habituation (+12 more)
+Cohesion: 0.11
+Nodes (19): 12.10. Eating a meal (`meal`), 12.11. Acute stressor (`stressor`), 12.12. Infection and fever (`infection`), 12.13. Pleasure – dopamine (`pleasure`) and the regression requirement, 12.14. Switch-off outcome matrix, 12.15. Brain-only forms, 12.16. Optional scenarios, 12.18. Repetition and habituation (+11 more)
 
 ### Community 166 - "Neurotransmitter"
-Cohesion: 0.08
-Nodes (27): Acetylcholine (ACh), Acetylcholinesterase (AChE), Dystrophin, Miniature endplate potential (MEPP), MuSK receptor tyrosine kinase, Quantal transmission, Rapsyn, SNARE proteins (+19 more)
+Cohesion: 0.07
+Nodes (28): Acetylcholine (ACh), Acetylcholinesterase (AChE), Dystrophin, Miniature endplate potential (MEPP), MuSK receptor tyrosine kinase, Quantal transmission, Rapsyn, SNARE proteins (+20 more)
 
 ### Community 167 - "Predictive Coding"
 Cohesion: 0.12
 Nodes (24): MEG Repetition Suppression, Active Inference, Adams et al. (2013) Motor Cortex Review, Ascending Reticular Activating System (ARAS), Attention (as Precision Weighting), Bayesian Brain Hypothesis, Bayesian Inference, Deep Belief Network (+16 more)
 
 ### Community 168 - "Olfactory System"
-Cohesion: 0.16
-Nodes (12): Olfactory Tubercle, Accessory Olfactory System, Amygdala (Olfactory Processing), Anterior Olfactory Nucleus, Olfactory Glomerulus, Mitral Cells, Olfactory Cortex, Piriform Cortex (+4 more)
+Cohesion: 0.19
+Nodes (10): Olfactory Tubercle, Amygdala (Olfactory Processing), Anterior Olfactory Nucleus, Olfactory Glomerulus, Mitral Cells, Olfactory Cortex, Piriform Cortex, Tufted Cells (+2 more)
 
 ### Community 170 - "Pupillary Light Reflex"
 Cohesion: 0.10
-Nodes (20): Oculomotor nerve (CN III), Ciliary Muscle (Accommodation), Heart Rate Variability (HRV), Ciliary Ganglion, Clinical significance, Intrinsically Photosensitive Retinal Ganglion Cells (Melanopsin), Iris, Iris Sphincter Muscle (+12 more)
+Nodes (18): Intermediolateral nucleus, Cranial Parasympathetic Ganglia (Ciliary, Pterygopalatine, Otic, Submandibular), Craniosacral Outflow, Heart Rate Variability (HRV), Pelvic Splanchnic Nerves (S2-S4), Ciliary Ganglion, Clinical significance, Iris (+10 more)
 
 ### Community 171 - "Hypothalamic–pituitary–adrenal axis (HPA axis)"
-Cohesion: 0.10
-Nodes (17): Amygdala (central nucleus), Anatomy, Cytokines (IL-1, IL-6, IL-10, TNF-alpha), Function, General adaptation syndrome, Hypothalamic–pituitary–adrenal axis (HPA axis), Hypothalamic–pituitary–thyroid axis, Hypothalamic–neurohypophyseal system (+9 more)
+Cohesion: 0.06
+Nodes (33): Amygdala (central nucleus), Cytokines (IL-1, IL-6, IL-10, TNF-alpha), General adaptation syndrome, Hypothalamic–pituitary–adrenal axis (HPA axis), Hypothalamic–pituitary–thyroid axis, Hypothalamic–neurohypophyseal system, Pituitary gland (anterior lobe), Adrenocorticotrophic hormone (ACTH) (+25 more)
 
 ### Community 172 - "Spinothalamic Tract"
-Cohesion: 0.07
-Nodes (34): Somatosensory cortex, Medial Lemniscus, Pseudounipolar Neuron, Ventral Posterolateral Nucleus (VPL), Thalamus, Dorsal Root Ganglia, Insula, Rostral Ventromedial Medulla (+26 more)
+Cohesion: 0.10
+Nodes (24): Somatosensory cortex, Medial Lemniscus, Pseudounipolar Neuron, Ventral Posterolateral Nucleus (VPL), Thalamus, Dorsal Root Ganglia, Insula, Rostral Ventromedial Medulla (+16 more)
 
 ### Community 173 - "Inflammatory reflex"
-Cohesion: 0.13
-Nodes (16): Acetylcholine-Synthesizing T Cells, The shock tactics set to shake up immunology (Fox, 2017), Inflammatory Disease Models (Arthritis, Colitis, Sepsis, Hemorrhagic Shock, Heart Failure), Innate Immune System, Kevin J. Tracey, Molecular mechanism, SetPoint Medical RESET-RA Clinical Trial, Rheumatoid Arthritis (+8 more)
+Cohesion: 0.12
+Nodes (17): Acetylcholine-Synthesizing T Cells, The shock tactics set to shake up immunology (Fox, 2017), Inflammatory Disease Models (Arthritis, Colitis, Sepsis, Hemorrhagic Shock, Heart Failure), Inflammatory reflex, Kevin J. Tracey, Molecular mechanism, The Brain Can Recall and Reawaken Past Immune Responses (Quanta Magazine, 2021), References (+9 more)
 
 ### Community 174 - "Commonly identified networks"
-Cohesion: 0.20
-Nodes (16): Attention (dorsal frontoparietal), Central Executive (lateral frontoparietal), Commonly identified networks, Default mode (medial frontoparietal), Fluid intelligence, Frontal eye fields, Intraparietal sulcus, Organization for Human Brain Mapping (+8 more)
+Cohesion: 0.24
+Nodes (13): Attention (dorsal frontoparietal), Central Executive (lateral frontoparietal), Commonly identified networks, Default mode (medial frontoparietal), Fluid intelligence, Frontal eye fields, Intraparietal sulcus, Organization for Human Brain Mapping (+5 more)
 
-### Community 175 - "camera-controls.js"
-Cohesion: 0.15
-Nodes (14): ARROWS, CLICK, CONTROL_ROLES, DIGIT_VIEWS, FLY_KEYS, FOCUS, HINT, isControl() (+6 more)
+### Community 175 - "Body form: analysis of the human shape for the skin field"
+Cohesion: 0.14
+Nodes (13): 1. Data and method, 2. Targets, 3. Form, region by region (surface anatomy), 4. Defects of the current skin, 5. Modelling method, 6. Constraints and acceptance, 7. Result (as built), 8.1 Targets (+5 more)
 
 ### Community 176 - "Olfactory System"
-Cohesion: 0.14
-Nodes (13): Olfactory epithelium, Anosmia and Olfactory Dysfunction, Central, Chemosensory System (Smell and Taste), Clinical significance, Cribriform Plate, Olfactory Receptor, Olfactory Receptor Neurons (+5 more)
+Cohesion: 0.12
+Nodes (15): Olfactory epithelium, Accessory Olfactory System, Anosmia and Olfactory Dysfunction, Central, Chemosensory System (Smell and Taste), Clinical significance, Cribriform Plate, Olfactory Receptor (+7 more)
 
-### Community 177 - "Chemical synapse"
-Cohesion: 0.18
-Nodes (14): Beta-1 adrenergic receptor, High blood pressure medications (beta-1 blockers), Norepinephrine, Glutamate, Glutamatergic neuromuscular junction (crayfish, fruit flies), Soma (cell body), GABA, Neurotransmitter receptor (+6 more)
+### Community 177 - "Postcentral Gyrus"
+Cohesion: 0.15
+Nodes (11): Somatosensory System, Additional images, Central Sulcus, External links, Medial Longitudinal Fissure, Middle Cerebral Artery, Postcentral Gyrus, Postcentral Sulcus (+3 more)
 
 ### Community 178 - "Cutaneous Mechanoreceptors"
-Cohesion: 0.08
-Nodes (34): Charles Scott Sherrington, Exteroception, A-beta Fibers, A-delta Fibers, Baroreceptors, By rate of adaptation, By receptive field, By sensation (+26 more)
+Cohesion: 0.09
+Nodes (31): A-beta Fibers, A-delta Fibers, Baroreceptors, By rate of adaptation, By receptive field, By sensation, Cutaneous Mechanoreceptors, Hair Follicle Receptor (+23 more)
 
 ### Community 179 - "Hirschsprung's Disease"
 Cohesion: 0.07
-Nodes (34): Associated syndromes, Bardet-Biedl Syndrome, Biopsy Diagnosis (AChE-Positive Nerve Fibers), Bowel Obstruction, Cartilage-Hair Hypoplasia, Cause, Congenital Central Hypoventilation Syndrome, Down Syndrome (Trisomy 21) (+26 more)
+Nodes (33): Associated syndromes, Bardet-Biedl Syndrome, Biopsy Diagnosis (AChE-Positive Nerve Fibers), Bowel Obstruction, Cartilage-Hair Hypoplasia, Cause, Down Syndrome (Trisomy 21), ECE1 (Endothelin Converting Enzyme 1) (+25 more)
 
 ### Community 180 - "Visual Cortex"
 Cohesion: 0.10
 Nodes (17): Optic Nerve, Function, Introduction, Posterior Cerebral Artery (Calcarine Branch), Primary visual cortex (V1), Psychological model of the neural processing of visual information, Ventral-dorsal model, Visual Cortex (+9 more)
 
 ### Community 181 - "Insular cortex"
-Cohesion: 0.09
-Nodes (21): Pavlovian Conditioning, See also, Arcuate fasciculus, Audio-visual integration (sensory binding), Central sulcus of the insula, Circular sulcus of insula (sulcus of Reil), Connections, Consciousness (+13 more)
+Cohesion: 0.22
+Nodes (8): Arcuate fasciculus, Audio-visual integration (sensory binding), Central sulcus of the insula, Circular sulcus of insula (sulcus of Reil), Consciousness, Insular cortex, Lateral sulcus, Operculum
 
 ### Community 182 - "Lumbar plexus"
-Cohesion: 0.07
-Nodes (31): Additional images, Branches, Cremaster muscle, Genitofemoral nerve, Iliohypogastric nerve, Ilioinguinal nerve, Inguinal ligament, Lateral cutaneous femoral nerve (+23 more)
+Cohesion: 0.10
+Nodes (20): Additional images, Branches, Cremaster muscle, Femoral nerve, Genitofemoral nerve, Iliohypogastric nerve, Ilioinguinal nerve, Inguinal ligament (+12 more)
 
 ### Community 183 - "Adrenaline"
 Cohesion: 0.11
 Nodes (19): Adrenaline, Anaphylaxis, Asthma, Cardiac Arrest, Croup, Epinephrine (Medication), Inotropes, Medical uses (+11 more)
 
-### Community 184 - "10. Neuroimmune network"
-Cohesion: 0.12
-Nodes (14): 10.10. Open questions, 10.11. Sources, 10.1. Scope and architecture, 10.2. Cytokines and the peripheral innate response, 10.3. Immune → brain: two routes, two waves, 10.4. The inflammatory reflex, 10.5. Brain → immune: the two brakes, 10.6. Fever (+6 more)
+### Community 184 - "8. Close-up detail (third pass)"
+Cohesion: 0.18
+Nodes (10): 8.0 Analysis and decisions, 8.2 Fine anatomy, 8.3 Depth cue and focus, 8.4 Section, 8.5 Stars style, 8.6 Hover names, 8.6a Follow-up (7 November 2026), 8.7 Budgets and measurements (+2 more)
 
 ### Community 185 - "Basic Tastes"
 Cohesion: 0.22
 Nodes (12): G protein-coupled receptor, Homeostasis, Basic Tastes, Bitterness, Fat Taste (Oleogustus), Kikunae Ikeda, L-Glutamate, Saltiness (+4 more)
 
 ### Community 186 - "Receptive Field Theory"
-Cohesion: 0.16
-Nodes (13): Haldan K. Hartline, Horseshoe Crab Ommatidia Experiment (1956), Alonso and Chen, Auditory system, Convergence, Deep Neural Networks (Local Operations), Haldan Keffer Hartline, Hierarchical Receptive Field Theory (+5 more)
+Cohesion: 0.13
+Nodes (16): Charles Scott Sherrington, Exteroception, Haldan K. Hartline, Horseshoe Crab Ommatidia Experiment (1956), Alonso and Chen, Auditory system, Convergence, Deep Neural Networks (Local Operations) (+8 more)
 
 ### Community 187 - "Brain System"
 Cohesion: 0.18
@@ -1128,36 +1123,36 @@ Cohesion: 0.11
 Nodes (16): Arginine vasopressin (AVP), Circadian clock, Circadian rhythm sleep disorders, Circadian rhythms of endothermic (warm-blooded) and ectothermic (cold-blooded) vertebrates, Dorsomedial hypothalamic nucleus and subparaventricular zone, Hamster SCN lesion and transplant experiments, Melanopsin photosensitive retinal ganglion cells, Neuroanatomy (+8 more)
 
 ### Community 190 - "Sympathoadrenal system"
-Cohesion: 0.20
-Nodes (8): Adrenal hormone receptors type I and II (fat and carbohydrate storage), Chemical messengers, Exercise and Metabolism, Function, Hypertension and obesity, Hypoglycemia, Stress, Sympathoadrenal system
+Cohesion: 0.14
+Nodes (13): Adrenal Medulla, Physiological effects, Epinephrine and norepinephrine (E/NE) positive feedback, Adrenal hormone receptors type I and II (fat and carbohydrate storage), Chemical messengers, Exercise and Metabolism, Function, Hypertension and obesity (+5 more)
 
 ### Community 191 - "Startle Response"
-Cohesion: 0.12
-Nodes (15): Lower Motor Neurons, Acoustic Startle Reflex, Amygdala, Application in occupational settings, Facial Motor Nucleus, Lang, Bradley & Cuthbert (1990) Emotion, Attention, and the Startle Reflex, Moro Reflex, Nucleus of the Lateral Lemniscus (LLN) (+7 more)
+Cohesion: 0.10
+Nodes (19): Lower Motor Neurons, Lateral Giant Neuron (Crayfish), Acoustic Startle Reflex, Amygdala, Application in occupational settings, Electromyography, Lang, Bradley & Cuthbert (1990) Emotion, Attention, and the Startle Reflex, Moro Reflex (+11 more)
 
 ### Community 192 - "Neurons"
-Cohesion: 0.15
-Nodes (13): Bergmann glia, Neuroglia (glia), Axon, Cells, Glial cells, Motor neurons, Neural pathways, circuits and large-scale networks, Neurons (+5 more)
+Cohesion: 0.13
+Nodes (15): Bergmann glia, Gliosis, Neuroglia (glia), Axon, Cells, Glial cells, Motor neurons, Neural pathways, circuits and large-scale networks (+7 more)
 
 ### Community 193 - "Auditory Cortex"
 Cohesion: 0.14
 Nodes (16): Auditory Belt (A2), Auditory Cortex, Auditory Objects, Auditory Parabelt (A3), Brodmann Areas 41 and 42, Development, Function, James Beament (+8 more)
 
 ### Community 194 - "Cerebral hemispheres"
-Cohesion: 0.20
-Nodes (11): Dyslexia, Gyrus, Insular cortex (insular lobe), Lobes, Longitudinal fissure, Microgyrus, Sulcus, Cerebral hemispheres (+3 more)
+Cohesion: 0.16
+Nodes (15): Insular cortex (insular lobe), Lobes, Longitudinal fissure, Allocortex, Cerebral cortex, Cerebral hemispheres, Corpus callosum, Frontal lobe (+7 more)
 
 ### Community 195 - "Spinal Cord"
-Cohesion: 0.27
-Nodes (10): Brain, Arachnoid Mater, Cerebrospinal Fluid, Denticulate Ligaments, Dura Mater, Epidural Space, Lumbar Puncture, Meninges (+2 more)
+Cohesion: 0.15
+Nodes (14): Brain, Blood-brain barrier, Glutamate Transporters (EAAT1, EAAT2), NF-kappaB, Sigma-1 Receptor, Arachnoid Mater, Cerebrospinal Fluid, Denticulate Ligaments (+6 more)
 
 ### Community 196 - "Noradrenaline system"
 Cohesion: 0.22
 Nodes (9): Arousal and sleep-wake cycle, Attention, Locus coeruleus-noradrenergic system (LC-NA), Arousal, Metabotropic G protein-coupled receptors, Lateral tegmental field, Neuromodulation, Neuromodulator systems (+1 more)
 
 ### Community 197 - "Biological Neuron Models"
-Cohesion: 0.14
-Nodes (14): Biological background, classification, and aims of neuron models, Biological neuron model, Electrical input–output membrane voltage models, Extracellular electrical stimulation, Extracellular measurement, Hodgkin–Huxley, Hodgkin–Huxley model, Lapicque (+6 more)
+Cohesion: 0.10
+Nodes (21): Hyperpolarization, Ion pump, Lipid bilayer, Membrane potential, Biological background, classification, and aims of neuron models, Biological neuron model, Electrical input–output membrane voltage models, Extracellular electrical stimulation (+13 more)
 
 ### Community 198 - "Cable Theory History"
 Cohesion: 0.11
@@ -1172,8 +1167,8 @@ Cohesion: 0.24
 Nodes (5): 11.10. Switch execution, 11.12. Interventions, 6.16. Motion of the figure, 6.9. Motor units, neuromuscular junction and muscle output, AdaptiveQuality
 
 ### Community 201 - "Brain System — dopamine during the sexual response (pleasure scenario): analysis and design rationale"
-Cohesion: 0.06
-Nodes (32): 10. Realism, safety and uncertainty rules, 11.1. Raw captures used (located with `graphify query` / `explain` / `path`), 11.2. Project files, 11.3. Literature, 11.4. Standards, 11.5. Textbook knowledge (lower confidence), 11. Sources, 1. Purpose and framing (+24 more)
+Cohesion: 0.09
+Nodes (23): 10. Realism, safety and uncertainty rules, 11.1. Raw captures used (located with `graphify query` / `explain` / `path`), 11.2. Project files, 11.3. Literature, 11.4. Standards, 11.5. Textbook knowledge (lower confidence), 11. Sources, 1. Purpose and framing (+15 more)
 
 ### Community 202 - "Interferon and Depression"
 Cohesion: 0.33
@@ -1188,20 +1183,20 @@ Cohesion: 0.29
 Nodes (7): fMRI BOLD signal, Functional connectivity, Graph theory and dynamical systems, Independent component analysis, Large-scale brain network, Network disruption in neuropsychiatric disorders (depression, Alzheimer's, autism, schizophrenia, ADHD, bipolar), Resting state network
 
 ### Community 205 - "Anterior insula"
-Cohesion: 0.14
-Nodes (13): Amygdala (amygdaloid complex), Anterior insula, Empathy, Primary gustatory cortex, Posterior insula, Pure speech apraxia, Secondary somatosensory cortex, Speech motor control (+5 more)
+Cohesion: 0.20
+Nodes (11): Amygdala (amygdaloid complex), Anterior insula, Empathy, Primary gustatory cortex, Posterior insula, Pure speech apraxia, Secondary somatosensory cortex, Speech motor control (+3 more)
 
-### Community 206 - "Cervical nerves"
-Cohesion: 0.15
-Nodes (13): Brachial plexus, Greater auricular nerve, Greater occipital nerve, Lesser occipital nerve, Phrenic nerve, Suboccipital nerve, Ansa cervicalis, Cervical nerves (+5 more)
+### Community 206 - "Human brain"
+Cohesion: 0.20
+Nodes (10): Hypothalamus (Autonomic Integrator), Adult brain weight and volume, Amygdala, Electroencephalography (EEG), Functional neuroimaging, Human brain, Neural pathways and circuits, Neurons (more than 86 billion) (+2 more)
 
 ### Community 207 - "Myelin and White Matter"
-Cohesion: 0.12
-Nodes (19): White matter, Cholesterol, Composition, Demyelinating disease, Function, Galactocerebroside, History, Internodal segment (+11 more)
+Cohesion: 0.13
+Nodes (16): Cholesterol, Composition, Demyelinating disease, Function, Galactocerebroside, History, Internodal segment, Leukodystrophies (+8 more)
 
 ### Community 208 - "Developer prompt for Brain System"
-Cohesion: 0.22
-Nodes (8): Architecture in brief, Developer prompt for Brain System, Do not, How to work, Known open issues, Recipes, Style, Your priorities, in order
+Cohesion: 0.25
+Nodes (7): Developer prompt for Brain System, Do not, How to work, Known open issues, Recipes, Style, Your priorities, in order
 
 ### Community 209 - "Retina Structure"
 Cohesion: 0.11
@@ -1212,16 +1207,16 @@ Cohesion: 0.25
 Nodes (9): Cortical gamma band activity (30-80 Hz), GABAergic basal forebrain neurons, Gritti et al. (1993) Codistribution of GABA- with acetylcholine-synthesizing neurons in the rat basal forebrain, Lin et al. (2015) Optogenetic dissection of basal forebrain neuromodulatory control of cortical activation, McKenna et al. (2013) Basal forebrain GABAergic and parvalbumin neurons in the mouse, Npas1-expressing GABAergic neurons, Parvalbumin neurons, Wakefulness (+1 more)
 
 ### Community 211 - "Reticular formation"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (12): Cerebellar cortex (folia), Climbing fiber, David Marr, Cerebellar granule cell, Inferior cerebellar peduncle, Inferior olivary nucleus, James Albus, Long-term depression (+4 more)
 
 ### Community 212 - "Brain System — the brain, its internal systems and its networks throughout the body: analysis and design rationale"
-Cohesion: 0.22
-Nodes (9): 14.1. Citation rules, 14.2. Peer-reviewed literature, 14.3. Secondary tabulations, 14.4. Textbooks, handbooks, atlases and standards, 14.5. Sources identified by venue or without a year, 14.6. Raw captures, 14.7. Project documents and code, 14.8. Open questions (+1 more)
+Cohesion: 0.14
+Nodes (11): 14.1. Citation rules, 14.2. Peer-reviewed literature, 14.3. Secondary tabulations, 14.4. Textbooks, handbooks, atlases and standards, 14.5. Sources identified by venue or without a year, 14.6. Raw captures, 14.7. Project documents and code, 14.8. Open questions (+3 more)
 
 ### Community 213 - "G Protein-Coupled Receptors (Neuroimmune Signaling)"
-Cohesion: 0.15
-Nodes (12): Adrenergic Receptors (Alpha and Beta), Beta-Endorphin, Beta-Lipotropin, Gamma-Lipotropin, Melanocyte-Stimulating Hormones (alpha, beta, gamma-MSH), Proopiomelanocortin (POMC), Epinephrine and norepinephrine (E/NE) positive feedback, Pituitary gland (anterior lobe) (+4 more)
+Cohesion: 0.29
+Nodes (7): Adrenergic Receptors (Alpha and Beta), Beta-Endorphin, Beta-Lipotropin, Gamma-Lipotropin, Cannabinoid Receptors (CB1, CB2, GPR55), G Protein-Coupled Receptors (Neuroimmune Signaling), Mu-Opioid Receptors
 
 ### Community 214 - "Structure"
 Cohesion: 0.12
@@ -1229,39 +1224,39 @@ Nodes (10): Structure, 7. Patient monitor, CapnoTrace, isAlarm(), MONITOR, monit
 
 ### Community 215 - "Dysautonomia and Sympathectomy"
 Cohesion: 0.07
-Nodes (32): Orthostatic hypotension, Alcoholism, Anxiety (Dysautonomia Mimic), Anxiety Sensitivity Index, Autoimmune Autonomic Ganglionopathy, Autonomic Function Testing (Ambulatory Blood Pressure, EKG Monitoring), Autonomic Neuropathy, Beck Anxiety Inventory (+24 more)
+Nodes (33): Orthostatic hypotension, Alcoholism, Anxiety (Dysautonomia Mimic), Anxiety Sensitivity Index, Autoimmune Autonomic Ganglionopathy, Autonomic Function Testing (Ambulatory Blood Pressure, EKG Monitoring), Autonomic Neuropathy, Beck Anxiety Inventory (+25 more)
 
 ### Community 216 - "Cardiovascular centre"
-Cohesion: 0.14
-Nodes (15): Caudal ventrolateral medulla (CVLM), Intermediolateral nucleus, Rostral ventrolateral medulla (RVLM), Bainbridge reflex (atrial reflex), Baroreceptor reflex, Cardiac plexus, Cardioaccelerator center, Cardioinhibitory center (+7 more)
+Cohesion: 0.18
+Nodes (11): Caudal ventrolateral medulla (CVLM), Rostral ventrolateral medulla (RVLM), Vasomotor center, Bainbridge reflex (atrial reflex), Baroreceptor reflex, Cardiac plexus, Cardioaccelerator center, Cardioinhibitory center (+3 more)
 
 ### Community 217 - "Appendix B. Implementation plan and integration with the current code"
-Cohesion: 0.22
-Nodes (9): Appendix B. Implementation plan and integration with the current code, B.14. Tests, B.16. Open questions, B.17. Sources, B.1. Scope and ownership, B.2. Integration principles, B.7. GPU data layout and memory, B.8. Point budgets per tier (+1 more)
+Cohesion: 0.12
+Nodes (15): Appendix B. Implementation plan and integration with the current code, B.12. Scenario player and scenario UI, B.14. Tests, B.15. Phased build order, B.16. Open questions, B.17. Sources, B.1. Scope and ownership, B.2. Integration principles (+7 more)
 
 ### Community 218 - "Proinflammatory cytokines (IL-1, IL-6, TNF)"
 Cohesion: 0.20
 Nodes (7): Interleukin-6 (IL-6), EP3 prostaglandin receptor, Prostaglandin E2 (PGE2), Pyrogen, Blood-borne factor X, Lipopolysaccharides, Proinflammatory cytokines (IL-1, IL-6, TNF)
 
-### Community 219 - "Prefrontal Cortex"
-Cohesion: 0.06
-Nodes (38): Antipsychotics (dopamine antagonists), Schizophrenia, Addiction (substance use disorder), Attention deficit hyperactivity disorder (ADHD), Dopaminergic pathways, Executive functions, Function, Hypothalamospinal tract (+30 more)
+### Community 219 - "Hypothalamus"
+Cohesion: 0.09
+Nodes (23): Dopaminergic pathways, Hypothalamospinal tract, Incertohypothalamic pathway, Major, Minor, Pathways, Amygdala, Circumventricular Organs (+15 more)
 
 ### Community 220 - "._resp"
-Cohesion: 0.20
-Nodes (9): 13.1 Kernel (`src/sim/autonomic.js`, `Autonomic._resp`), 13.2 Display, 13.3 Budgets, 13.4 Tests, 13.5 Open, 13. Result (as built, 6 November 2026), 1. What existed (6 November 2026), acutePH() (+1 more)
+Cohesion: 0.22
+Nodes (8): 13.1 Kernel (`src/sim/autonomic.js`, `Autonomic._resp`), 13.3 Budgets, 13.4 Tests, 13.5 Open, 13. Result (as built, 6 November 2026), 1. What existed (6 November 2026), acutePH(), sao2()
 
 ### Community 221 - "Spinal Cord Injury"
 Cohesion: 0.10
 Nodes (20): Mirror Box Therapy, Paraplegia, Phantom Pain, American Spinal Injury Association (ASIA), ASIA Impairment Scale, Classification, Complete and incomplete injuries, Complete spinal cord injury (+12 more)
 
 ### Community 222 - "Corticotropin-releasing hormone"
-Cohesion: 0.09
-Nodes (22): Blood Sugar Level, Pupil Dilation Response, Sinoatrial (SA) Node, Adrenocorticotropic Hormone (Medication), Adrenocorticotropic hormone, Anterior Pituitary Gland, Biological Stress, Corticotropin-Like Intermediate Peptide (CLIP) (+14 more)
+Cohesion: 0.11
+Nodes (20): Adrenocorticotropic Hormone (Medication), Adrenocorticotropic hormone, Anterior Pituitary Gland, Biological Stress, Corticotropin-Like Intermediate Peptide (CLIP), Melanocortin Receptors (Types 1, 3, 4), Melanocyte-Stimulating Hormones (alpha, beta, gamma-MSH), Proopiomelanocortin (POMC) (+12 more)
 
-### Community 223 - "Baroreflex"
-Cohesion: 0.21
-Nodes (7): Activation, Anatomy, Atrial natriuretic peptide, Baroreflex, Blood pressure, Renin-angiotensin system, Set point and tonic activation
+### Community 223 - "Baroreceptor"
+Cohesion: 0.22
+Nodes (10): Aortic arch, Baroreceptor, Carotid sinus, Glossopharyngeal nerve (CN IX), PIEZO1, Vagus nerve (CN X), Facial nerve (CN VII), PIEZO2 (+2 more)
 
 ### Community 224 - "7. Display options and the photosensitivity rules"
 Cohesion: 0.25
@@ -1272,12 +1267,12 @@ Cohesion: 0.16
 Nodes (11): Spinal tracts (final common pathway), Diencephalon, Epithalamus (habenula), External medullary lamina, Interthalamic adhesion, Posterior cerebral artery, Prethalamus (zona incerta), Stratum zonale (thalamus) (+3 more)
 
 ### Community 226 - "immune.test.mjs"
-Cohesion: 0.09
-Nodes (22): B.10. HUD dropdowns, fields and controls, NET, clamp(), Immune, INTERVENTIONS, NET_BIT, PARAMS, plugin (+14 more)
+Cohesion: 0.10
+Nodes (19): NET, clamp(), Immune, INTERVENTIONS, NET_BIT, PARAMS, plugin, sat() (+11 more)
 
-### Community 227 - "4. Camera navigation specification"
-Cohesion: 0.29
-Nodes (7): 4.1. Frame and state, 4.2. Constants, 4.3. Views, 4.4. Behaviours, 4.5. Input bindings, 4. Camera navigation specification, wheelKind()
+### Community 227 - "4. Dopamine across the sexual response cycle and climax"
+Cohesion: 0.22
+Nodes (9): 4.1. Evidence classes and their limits, 4.2. Anticipatory (appetitive) phase, 4.3. Consummatory phase, 4.4. Ejaculation and climax, 4.5. The post-climax period, 4.6. Translating rat time courses to human phases, 4.7. Sex and profiles, 4.8. Schematic time course (model, default profile) (+1 more)
 
 ### Community 228 - "Motor Neuron Development"
 Cohesion: 0.50
@@ -1285,19 +1280,19 @@ Nodes (4): Neurogenin 2 (Ngn2), OLIG2 transcription factor, Motor neuron progeni
 
 ### Community 229 - "generateBrain"
 Cohesion: 0.13
-Nodes (25): 13.4. Point budgets, level of detail and lazy generation, ellipsoidR2(), insideCallosalWindow(), len3(), spline(), axonAllocation(), generateBrain(), generateBrainExtra() (+17 more)
+Nodes (24): ellipsoidR2(), insideCallosalWindow(), len3(), spline(), axonAllocation(), generateBrain(), generateBrainExtra(), insideDeepVolume() (+16 more)
 
-### Community 231 - "Adrenal Medulla"
-Cohesion: 0.33
-Nodes (7): Adrenal Medulla, L-DOPA, Physiological effects, Catecholamines, Epinephrine (adrenaline), Pheochromocytoma, Preganglionic nerve fibers (thoracic spinal cord)
+### Community 231 - "Cholinergic Anti-Inflammatory Pathway"
+Cohesion: 0.25
+Nodes (6): Innate Immune System, Chemokines, CXCR4 Chemokine Receptor, Neuroimmune responses, Neuroinflammation, Neuron-glial cell interaction
 
-### Community 232 - "Health effects"
-Cohesion: 0.40
-Nodes (5): Health effects, Immune response, Metabolic response, Metabolism of glucose, Metabolism of proteins and lipids
+### Community 232 - "Salience (midcingulo-insular)"
+Cohesion: 0.29
+Nodes (7): Pavlovian Conditioning, See also, Homeostatic emotions (hunger, thirst, pain, fatigue), Interoception, Salience (midcingulo-insular), Temporoparietal junction, Ventral attention network
 
 ### Community 233 - "Superior Olivary Complex"
-Cohesion: 0.14
-Nodes (15): Cortical Deafness, Auditory Cortex, Cochlear Nucleus, Heschl's Gyrus (Transverse Temporal Gyrus), Inferior Colliculus, Superior Olivary Complex, Trapezoid Body, Tectum (+7 more)
+Cohesion: 0.12
+Nodes (18): Cortical Deafness, Auditory Cortex, Cochlear Nucleus, Heschl's Gyrus (Transverse Temporal Gyrus), Inferior Colliculus, Superior Olivary Complex, Trapezoid Body, Tectum (+10 more)
 
 ### Community 234 - "Vasopressin Hormone"
 Cohesion: 0.14
@@ -1305,19 +1300,19 @@ Nodes (13): AVP Gene (Chromosome 20p13), Desmopressin, Diuretics, Felypressin, M
 
 ### Community 235 - "3. Brain systems"
 Cohesion: 0.11
-Nodes (18): 3.10. Ascending modulatory systems, 3.11. Arousal and sleep–wake state machine, 3.13. Voluntary action and response timing, 3.14. Brain ports, 3.15. Brain-graph nodes and principal edges, 3.17. Changes to `anatomy.js` and `brain.js` geometry, 3.18. Behaviour under the switches and in brain-only mode, 3.19. Open questions (+10 more)
+Nodes (18): 3.10. Ascending modulatory systems, 3.11. Arousal and sleep–wake state machine, 3.13. Voluntary action and response timing, 3.15. Brain-graph nodes and principal edges, 3.17. Changes to `anatomy.js` and `brain.js` geometry, 3.18. Behaviour under the switches and in brain-only mode, 3.19. Open questions, 3.1. Scope, ownership and model form (+10 more)
 
 ### Community 236 - "5. Sensory systems"
 Cohesion: 0.10
 Nodes (22): 1.5. Exclusions, 3.12. Salience and large-scale networks, 4.10. Psychophysical laws, 5.10. Proprioception, 5.11. Interoception, 5.12. Cross-modal processing and descending control, 5.13. Psychophysical scaling: Stevens exponents and Weber fractions, 5.14. Stimulus parameters and valid sites (+14 more)
 
 ### Community 242 - "Neuroimmune system"
-Cohesion: 0.12
-Nodes (16): Microglia, Blood-brain barrier, Blood-Cerebrospinal Fluid Barrier, Chemokines, Complement System, CXCR4 Chemokine Receptor, Glutamate Transporters (EAAT1, EAAT2), Hippocampal Neurogenesis (+8 more)
+Cohesion: 0.22
+Nodes (10): Microglia, Glial cells, Astrocytes, Blood-Cerebrospinal Fluid Barrier, Complement System, Hippocampal Neurogenesis, Neuroimmune system, Oligodendrocytes (+2 more)
 
 ### Community 243 - "Interoception"
-Cohesion: 0.08
-Nodes (24): Fine Touch (Epicritic), Somatosensory System, Immunological Memory, Inflammatory reflex, Insular cortex neurons encode and retrieve specific immune responses (Koren et al., 2021), The Brain Can Recall and Reawaken Past Immune Responses (Quanta Magazine, 2021), References, 2000 and on (+16 more)
+Cohesion: 0.07
+Nodes (28): Fine Touch (Epicritic), Parietal lobe, Immunological Memory, Insular cortex neurons encode and retrieve specific immune responses (Koren et al., 2021), 2000 and on, Cardiovascular Interoception, Early to mid-1900s, Glossopharyngeal Nerve (+20 more)
 
 ### Community 244 - "1. Purpose, scope and conventions"
 Cohesion: 0.10
@@ -1344,40 +1339,40 @@ Cohesion: 0.33
 Nodes (7): Vestibular nuclei, Spinocerebellar Tracts, Cerebellum, Nonconscious Proprioception, Righting Reflex, Dorsal and Ventral Spinocerebellar Tracts, Cranial Nerve Nuclei III, IV and VI
 
 ### Community 253 - "9. Neuroendocrine network"
-Cohesion: 0.15
-Nodes (15): 11.7. Clock, 9.10. Validation targets, 9.11. Open questions, 9.12. Sources, 9.1. Architecture of the network, 9.2. Nodes, coordinates and geometry changes, 9.3. HPA axis: stages, transport routes and feedback, 9.4. HPA kinetics, parameters and the delay loop (+7 more)
+Cohesion: 0.16
+Nodes (14): 9.10. Validation targets, 9.11. Open questions, 9.12. Sources, 9.1. Architecture of the network, 9.2. Nodes, coordinates and geometry changes, 9.3. HPA axis: stages, transport routes and feedback, 9.4. HPA kinetics, parameters and the delay loop, 9.5. Pulsatility, the circadian envelope and the awakening response (+6 more)
 
 ### Community 254 - "Reinforcement learning"
 Cohesion: 0.29
 Nodes (6): Machine learning, Policy gradient method, Q-learning, Reinforcement learning, SARSA, Temporal difference learning
 
-### Community 256 - "kernel.js"
-Cohesion: 0.16
-Nodes (11): CUT_MASK, LAYERS, MASKS, heapPop(), heapPush(), LIDX, PARAMS, pless() (+3 more)
+### Community 256 - "Two-streams Hypothesis"
+Cohesion: 0.33
+Nodes (4): Ebbinghaus Illusion, Franz et al. 2005, Leslie Ungerleider, Mortimer Mishkin
 
 ### Community 257 - "Addictive Drugs (Cocaine, Amphetamine, Alcohol, Nicotine, Opiates)"
-Cohesion: 0.29
-Nodes (7): Addictive Drugs (Cocaine, Amphetamine, Alcohol, Nicotine, Opiates), Dopamine Transporter, Dorsal Horn Inhibitory Interneurons (Substantia Gelatinosa), Dynorphin, Enkephalin, Kappa Opioid Receptor, Mu Opioid Receptor
+Cohesion: 0.25
+Nodes (8): Addictive Drugs (Cocaine, Amphetamine, Alcohol, Nicotine, Opiates), Dopamine Transporter, Dorsal Horn Inhibitory Interneurons (Substantia Gelatinosa), Dynorphin, Enkephalin, Kappa Opioid Receptor, Mu Opioid Receptor, Substance P
 
 ### Community 258 - "Penile Erection"
-Cohesion: 0.40
-Nodes (6): Arousal Non-Concordance, Corpora Cavernosa and Corpus Spongiosum, Penile Erection, Nocturnal Penile Tumescence, Vasodilation, Penile Erection
+Cohesion: 0.22
+Nodes (10): Erection, Dorsal Nerve of the Clitoris, Dorsal Nerve of the Penis, Penile and Clitoral Erection (Afferent Component), Arousal Non-Concordance, Corpora Cavernosa and Corpus Spongiosum, Penile Erection, Nocturnal Penile Tumescence (+2 more)
 
 ### Community 259 - "2. Anatomy (adult, upright, neutral)"
 Cohesion: 0.29
 Nodes (7): 2.1 Upper airway, 2.2 The airway tree, 2.3 Lobes, fissures, segments, pleura, 2.4 Respiratory muscles, 2.5 Vessels, 2.6 Nerves, 2. Anatomy (adult, upright, neutral)
 
-### Community 260 - "Exteroreceptor"
-Cohesion: 0.40
-Nodes (6): Exteroreceptor, Olfactory Sensory Neuron, Filiform Papillae, Lingual Papillae, Taste Bud, Taste Receptor Cell
-
-### Community 261 - "mulberry32"
+### Community 260 - "8. Visual mapping"
 Cohesion: 0.33
-Nodes (3): ellipsoidPoint(), mulberry32(), share()
+Nodes (6): 8.1. Mapping table, 8.3. Glow size, spread and persistence by region, 8.4. Clock-dependent rendering, 8.5. Realistic, not garish, 8.6. HUD readouts, 8. Visual mapping
+
+### Community 261 - "Fight-or-Flight Response"
+Cohesion: 0.40
+Nodes (4): Blood Sugar Level, Pupil Dilation Response, Sinoatrial (SA) Node, Glucose Homeostasis
 
 ### Community 262 - "Spinal nerve"
-Cohesion: 0.10
-Nodes (20): Sacral Splanchnic Nerves, Cauda Equina, Myotome, Anterior divisions, Anterior divisions, Dorsal ramus of spinal nerve, Intercostal nerves, Intervertebral foramen (+12 more)
+Cohesion: 0.07
+Nodes (34): Lumbosacral plexus, Sacral Splanchnic Nerves, Greater auricular nerve, Greater occipital nerve, Lesser occipital nerve, Phrenic nerve, Pudendal plexus, Suboccipital nerve (+26 more)
 
 ### Community 263 - "Structure"
 Cohesion: 0.33
@@ -1388,20 +1383,28 @@ Cohesion: 0.40
 Nodes (5): 8.1. Mapping table, 8.2. Why each mapping is defensible, 8.3. Variables deliberately not mapped onto the galaxy, 8.4. How it must look and feel different from Anger Galaxy, 8. Mapping: physiology → galaxy → animation parameter
 
 ### Community 265 - "Lateral geniculate nucleus"
-Cohesion: 0.09
-Nodes (31): Lateral dorsal nucleus, Lateral geniculate nucleus, Lateral nuclear group, Lateral posterior nucleus, Medial geniculate nucleus, Metathalamus, Neothalamus, Ventral anterior nucleus (+23 more)
+Cohesion: 0.12
+Nodes (25): Lateral dorsal nucleus, Lateral geniculate nucleus, Lateral nuclear group, Lateral posterior nucleus, Medial geniculate nucleus, Metathalamus, Neothalamus, Dorsal Stream (Where/How Pathway) (+17 more)
 
 ### Community 266 - "3. Mechanics of breathing"
 Cohesion: 0.33
 Nodes (6): 3.1 Volumes and capacities (man, 20–30 years, 1.75 m; women ≈ 20–25 % smaller), 3.2 The tidal breath, 3.3 Diaphragm, 3.4 Rib cage, 3.5 How the lung expands, 3. Mechanics of breathing
 
-### Community 267 - "5. Control"
-Cohesion: 0.50
-Nodes (4): 5.1 The brainstem rhythm and its outputs, 5.2 Chemoreflexes and stretch reflexes, 5.3 Behavioural and emotional drive, 5. Control
+### Community 267 - "Gyrification (cortical folding)"
+Cohesion: 0.40
+Nodes (4): Dyslexia, Gyrus, Microgyrus, Sulcus
 
 ### Community 268 - "Motor maps and coding"
 Cohesion: 0.67
 Nodes (3): Motor maps and coding, Population coding, dynamics and oscillations, Readiness pot
+
+### Community 269 - "Sex Flush (Wikipedia, resolves to Human Sexual Response Cycle)"
+Cohesion: 0.90
+Nodes (5): Human Sexual Response Cycle (Wikipedia), Refractory Period (sex) (Wikipedia), Sex Flush (Wikipedia, resolves to Human Sexual Response Cycle), Sexual Arousal (Wikipedia), Vasocongestion (Wikipedia)
+
+### Community 270 - "Function"
+Cohesion: 0.40
+Nodes (5): Function, Interoceptive awareness, Multi-modal sensory processing, sensory binding, Speech, Taste
 
 ### Community 271 - "package.json"
 Cohesion: 0.25
@@ -1410,6 +1413,30 @@ Nodes (7): description, name, private, scripts, test, typecheck, type
 ### Community 272 - "Dopamine receptor"
 Cohesion: 0.12
 Nodes (15): Ca2+/calmodulin-dependent protein kinase II, cAMP independent, Cyclin-dependent kinase 5, D1-like family, D1 receptor (DRD1), D2-like family, D3 receptor (DRD3), D5 receptor (DRD5) (+7 more)
+
+### Community 273 - "14. Second pass: the upper airway, sharpness and visible breathing (6 November 2026)"
+Cohesion: 0.40
+Nodes (5): 14.1 Upper airway (`airway-tree.js` `UPPER_AIRWAY`, `upperAirwaySegments`), 14.2 Sharpness, 14.3a Fixes after the browser check (6 November 2026), 14.4 Tests, 14. Second pass: the upper airway, sharpness and visible breathing (6 November 2026)
+
+### Community 274 - "Structure"
+Cohesion: 0.50
+Nodes (4): Connections, Cytoarchitecture, Development, Structure
+
+### Community 275 - "Sensory inhibition"
+Cohesion: 0.50
+Nodes (4): Auditory inhibition, Sensory inhibition, Tactile inhibition, Visual inhibition
+
+### Community 276 - "Auditory Adaptation"
+Cohesion: 0.50
+Nodes (4): Auditory Adaptation, Hair Cells, Mechanoelectric Transduction (MET) Channels, Tip Link Proteins
+
+### Community 277 - "Ventral nuclear group"
+Cohesion: 0.50
+Nodes (4): Ventral anterior nucleus, Ventral lateral nucleus, Ventral nuclear group, Ventral posterior nucleus (VPL, VPM)
+
+### Community 278 - "4. Gas exchange"
+Cohesion: 0.50
+Nodes (4): 4.1 Values (sea level, healthy young adult), 4.2 Oxygen saturation (computable from the model), 4.3 CO₂ and the capnogram (computable from the model), 4. Gas exchange
 
 ### Community 279 - "Brain System — the whole-body sexual response model: analysis and design rationale"
 Cohesion: 0.40
@@ -1425,22 +1452,22 @@ Nodes (4): 10. Realism rules and things to avoid, 1. Purpose and framing, 6. Neu
 
 ## Knowledge Gaps
 - **927 isolated node(s):** `Spatial memory`, `Alternative Sexual Response Models`, `Heart Rate, Breathing and Blood Pressure Rise`, `Edging`, `Multiple Climaxes` (+922 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2704 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2720 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **22 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Vagus Nerve` connect `Inflammatory reflex` to `Acetylcholine`, `Sympathetic trunk`, `Cranial nerves`, `Enteric nervous system`, `Hypothalamus`, `Interoception`, `Vagotomy and Ulcers`, `Sympathetic nervous system`, `Cardiovascular centre`, `Enteric Nervous System`, `Sympathetic nervous system`, `Dermatomes and Referred Pain`, `Pelvic splanchnic nerves`?**
+- **Why does `Vagus Nerve` connect `Enteric nervous system` to `Acetylcholine`, `Sympathetic trunk`, `Cholinergic Anti-Inflammatory Pathway`, `Inflammatory reflex`, `Hypothalamus`, `Interoception`, `Vagotomy and Ulcers`, `Cardiovascular centre`, `Enteric Nervous System`, `Dermatomes and Referred Pain`, `Sympathetic nervous system`, `Pelvic splanchnic nerves`, `Baroreceptor`?**
   _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Are the 37 inferred relationships involving `start()` (e.g. with `.flyTo()` and `._rayDir()`) actually correct?**
   _`start()` has 37 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Spatial memory`, `Alternative Sexual Response Models`, `Heart Rate, Breathing and Blood Pressure Rise` to the rest of the system?**
   _927 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ScenarioPlayer` be split into smaller, more focused modules?**
-  _Cohesion score 0.07197763801537387 - nodes in this community are weakly interconnected._
-- **Why does `Hypothalamus` connect `Hypothalamus` to `Hypothalamic-pituitary-thyroid axis`, `Hippocampus`, `Cranial nerves`, `Olfactory System`, `Reticular formation`, `Periaqueductal Gray (PAG)`, `Hypothalamic–pituitary–adrenal axis (HPA axis)`, `Adrenocorticotropic hormone (ACTH)`, `Inflammatory reflex`, `Paraventricular nucleus (PVN)`, `Locus coeruleus`, `Raphe nuclei`, `G Protein-Coupled Receptors (Neuroimmune Signaling)`, `Medial preoptic nucleus (mPOA)`, `Prefrontal Cortex`, `Sympathoadrenal system`, `Respiratory center`, `Corticotropin-releasing hormone`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+- **Why does `Hypothalamus` connect `Hypothalamus` to `Hypothalamic-pituitary-thyroid axis`, `Hippocampus`, `Reward system`, `Olfactory System`, `Reticular formation`, `Periaqueductal Gray (PAG)`, `Hypothalamic–pituitary–adrenal axis (HPA axis)`, `Hypothalamus`, `Adrenocorticotropic hormone (ACTH)`, `Human brain`, `Enteric nervous system`, `Paraventricular nucleus (PVN)`, `Locus coeruleus`, `Raphe nuclei`, `Medial preoptic nucleus (mPOA)`, `Sympathoadrenal system`, `Respiratory center`, `Corticotropin-releasing hormone`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
