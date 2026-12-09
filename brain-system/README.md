@@ -20,7 +20,7 @@ response model: [research/RESPONSE.md](research/RESPONSE.md).
 
 The tone is clinical and non-explicit. The figure has no sex characteristics (male reference
 proportions; female proportions are not modelled), and the pelvis holds only schematic nerves and
-plexuses, the bladder and the rectum. Human dopamine during sex has never been measured: the
+plexuses, the bladder and the rectum. Human dopamine in this state has never been measured: the
 concentrations are calibrated on rat microdialysis and voltammetry, and human imaging (PET, fMRI)
 measures blood flow, not dopamine. Every scenario output is a model run with a stated seed, not a
 population mean.

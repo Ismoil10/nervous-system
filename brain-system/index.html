@@ -20,7 +20,7 @@
       <h1>Brain System</h1>
       <div id="phase-name" class="phase-name" aria-live="polite">Rest</div>
       <div id="arousal-meter" class="meter" hidden>
-        <div class="meter-head"><span>Arousal</span><span id="arousal-val" class="meter-val">0%</span></div>
+        <div class="meter-head"><span>Activation</span><span id="arousal-val" class="meter-val">0%</span></div>
         <div class="bar"><div id="arousal-bar" class="bar-fill"></div></div>
       </div>
       <p id="clock" class="clock">—</p>
@@ -414,7 +414,7 @@
                 <option value="single" selected>Single peak with refractory period</option>
                 <option value="multiple">Multiple peaks possible</option>
                 <option value="rapid">Rapid rise</option>
-                <option value="noclimax">Plateau without climax</option>
+                <option value="noclimax">Plateau without a peak</option>
                 <option value="extended">Extended</option>
                 <option value="older">Older adult</option>
               </select>
@@ -427,7 +427,7 @@
               <input id="tref" type="range" min="0" max="1000" step="1" value="496" aria-valuetext="15 min">
             </div>
             <div class="field">
-              <label for="hypothesis" class="field-head">Post-climax accumbens dopamine</label>
+              <label for="hypothesis" class="field-head">Post-peak accumbens dopamine</label>
               <select id="hypothesis">
                 <option value="sustained" selected>Sustained above rest (default; model choice)</option>
                 <option value="dip">Serotonergic dip below rest (rat, inferred from Lorrain et al. 1997, 1999)</option>
@@ -437,14 +437,14 @@
               <label for="onset-window" class="field-head">Onset window</label>
               <select id="onset-window">
                 <option value="interruptible" selected>1.5 s, interruptible (default)</option>
-                <option value="emission">Emission setting: 2.5 s, cannot be stopped</option>
+                <option value="emission">Irreversible setting: 2.5 s, cannot be stopped</option>
               </select>
             </div>
             <div class="field checks" role="group" aria-label="Hypothesis switches">
-              <label class="check"><input id="hyp-pulse" type="checkbox"> Pulse-locked climax dopamine (hypothesis)</label>
+              <label class="check"><input id="hyp-pulse" type="checkbox"> Pulse-locked peak dopamine (hypothesis)</label>
               <label class="check"><input id="hyp-prolactin" type="checkbox"> Prolactin brake on mesolimbic dopamine (speculative)</label>
               <label class="check"><input id="hyp-kappa" type="checkbox" checked> κ-opioid feedback (hypothesis)</label>
-              <label class="check"><input id="hyp-tida" type="checkbox" checked> Tuberoinfundibular withdrawal at climax (assumption)</label>
+              <label class="check"><input id="hyp-tida" type="checkbox" checked> Tuberoinfundibular withdrawal at the peak (assumption)</label>
               <label class="check"><input id="hyp-satiety" type="checkbox"> Session satiety (rat)</label>
               <button type="button" id="hyp-novel" disabled>Novel stimulus</button>
               <label class="check"><input id="hyp-imaging" type="checkbox"> Imaging overlay: blood flow, not dopamine</label>
@@ -780,7 +780,7 @@
 
       <h3>Caveats</h3>
       <ul>
-        <li>Human dopamine during sex has never been measured.</li>
+        <li>Human dopamine in this state has never been measured.</li>
         <li>Concentrations are calibrated on rat microdialysis and voltammetry.</li>
         <li>Human imaging measures blood flow, not dopamine.</li>
         <li>Prolactin: an established short-loop action on tuberoinfundibular neurons (rodent); a brake on mesolimbic dopamine is an opt-in hypothesis.</li>

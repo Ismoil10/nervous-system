@@ -29,36 +29,36 @@ export const PHASES = {
     desc: 'Resting tone. In the model, midbrain dopamine neurons fire at about 4 Hz and accumbens dopamine sits near 15 nM, which occupies about 60 % of high-affinity D2 receptors (rat-calibrated values).',
   },
   excitement: {
-    name: 'Excitement',
-    desc: "Arousal builds. In male rats, accumbens dopamine rises when a receptive partner is presented and rises further during copulation (microdialysis, samples of several minutes); the model's opening transient stands in for that anticipatory cue signal. In the model, medial preoptic dopamine climbs with arousal, as it does in male rats before and during copulation (microdialysis); its role in humans is unknown.",
+    name: 'Activation',
+    desc: "Activation builds. In male rats, accumbens dopamine rises when a female rat is presented and rises further during mating (microdialysis, samples of several minutes); the model's opening transient stands in for that anticipatory cue signal. In the model, medial preoptic dopamine climbs with activation, as it does in male rats before and during mating (microdialysis); its role in humans is unknown.",
   },
   plateau: {
     name: 'Plateau',
-    desc: 'High, fluctuating arousal. Model accumbens dopamine averages about 1.45 times rest, inside the 1.4–2-fold rise measured in male rats during copulation (microdialysis).',
+    desc: 'High, fluctuating activation. Model accumbens dopamine averages about 1.45 times rest, inside the 1.4–2-fold rise measured in male rats during mating (microdialysis).',
   },
   onset: {
     name: 'Onset',
-    desc: 'A brief onset window; with the emission setting it cannot be stopped. In the model, midbrain firing ramps as the expected reward approaches (reward-prediction framework; not measured during sex).',
+    desc: 'A brief onset window; with the irreversible setting it cannot be stopped. In the model, midbrain firing ramps as the expected reward approaches (reward-prediction framework; not measured in this state).',
   },
   pleasure: {
     name: 'Pleasure',
-    desc: 'Rhythmic contractions begin about 0.6–0.8 s apart (human recordings, both sexes). Human imaging at the climax is not consistent: most studies report cerebellar increases, but prefrontal and orbitofrontal blood flow fell in PET studies (women; men on re-analysis), while an fMRI study of women found orbitofrontal increases and no region decreasing. A ventral-midbrain increase reported in one PET study of men was largely not confirmed by its re-analysis; fMRI in women shows a broad rise that includes the ventral tegmental region. None of these methods measures dopamine. Model dopamine follows a smooth reward envelope; no data link dopamine to individual contractions. Prolactin is released (human blood samples); a withdrawal of tuberoinfundibular dopamine is one proposed mechanism (hypothesis).',
+    desc: 'Rhythmic contractions begin about 0.6–0.8 s apart (human recordings, both sexes). Human imaging at the peak is not consistent: most studies report cerebellar increases, but prefrontal and orbitofrontal blood flow fell in PET studies (women; men on re-analysis), while an fMRI study of women found orbitofrontal increases and no region decreasing. A ventral-midbrain increase reported in one PET study of men was largely not confirmed by its re-analysis; fMRI in women shows a broad rise that includes the ventral tegmental region. None of these methods measures dopamine. Model dopamine follows a smooth reward envelope; no data link dopamine to individual contractions. Prolactin is released (human blood samples); a withdrawal of tuberoinfundibular dopamine is one proposed mechanism (hypothesis).',
   },
   resolutionEarly: {
     name: 'Early resolution',
-    desc: 'What accumbens dopamine does now is unresolved. In male rats it falls from its copulation level after ejaculation but, in 15-min samples, stays above baseline across repeated ejaculations and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-climax opioid contribution (rat place-preference studies; unmeasured in humans).',
+    desc: 'What accumbens dopamine does now is unresolved. In male rats it falls from its mating level after the peak but, in 15-min samples, stays above baseline across repeated cycles and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-peak opioid contribution (rat place-preference studies; unmeasured in humans).',
   },
   resolutionLate: {
     name: 'Late resolution',
-    desc: 'Prolactin stays raised (men and women, blood samples after coitus; still raised 60 min after climax, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase.',
+    desc: 'Prolactin stays raised (men and women, blood samples; still raised 60 min after the peak, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase.',
   },
   recovery: {
     name: 'Recovery',
-    desc: 'Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. Climax is possible again once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none.',
+    desc: 'Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. A new peak is possible once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none.',
   },
   noClimax: {
-    name: 'No climax',
-    desc: 'The plateau ended without climax. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and arousal then decline slowly, with no prolactin surge.',
+    name: 'No peak',
+    desc: 'The plateau ended without a peak. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and activation then decline slowly, with no prolactin surge.',
   },
 };
 
