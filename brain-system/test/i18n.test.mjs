@@ -82,7 +82,11 @@ test('layout-independent keys: a Cyrillic layout gives the printed letter', () =
 });
 
 test('the Russian table: exact keys, the same placeholders, Russian text, clinical tone', () => {
-  const OFF = [cyr(0x43e, 0x440, 0x433, 0x430, 0x437, 0x43c)];   // the explicit word for the climax (A.1)
+  // Intimate words stay out of the interface (A.1): the explicit word for the peak and the other
+  // sexual terms, which read as intimate on screen. Neutral words replace them: activation, peak, mating.
+  const OFF = [cyr(0x43e, 0x440, 0x433, 0x430, 0x437, 0x43c), cyr(0x432, 0x43e, 0x437, 0x431, 0x443, 0x436, 0x434), cyr(0x43a, 0x443, 0x43b, 0x44c, 0x43c, 0x438, 0x43d, 0x430, 0x446), cyr(0x43a, 0x43e, 0x43f, 0x443, 0x43b, 0x44f, 0x446), cyr(0x44d, 0x44f, 0x43a, 0x443, 0x43b, 0x44f, 0x446), cyr(0x43a, 0x43e, 0x438, 0x442, 0x443, 0x441), cyr(0x441, 0x435, 0x43a, 0x441, 0x443, 0x430, 0x43b), cyr(0x44d, 0x43c, 0x438, 0x441, 0x441, 0x438), cyr(0x43f, 0x43e, 0x43b, 0x43e, 0x432, 0x43e, 0x433, 0x43e, 0x20, 0x430, 0x43a, 0x442, 0x430)];
+  const OFF_EN = /\b(arousal|climax\w*|copulat\w*|ejaculat\w*|coitus|sex|sexual|emission)\b/i;
+  const SLEEP = new Set(['K-complex (below arousal threshold)']);   // arousal from sleep, not intimate
   const UZ = /[\u02bb\u02bc]/;
   assert.ok(Object.keys(RU).length > 500, 'the table covers the interface');
   for (const [key, ru] of Object.entries(RU)) {
@@ -93,6 +97,7 @@ test('the Russian table: exact keys, the same placeholders, Russian text, clinic
     assert.equal(holes(ru), holes(text), `${key}: the same placeholders`);
     assert.ok(!UZ.test(ru), `${key}: no Uzbek letters`);
     for (const w of OFF) assert.ok(!ru.toLowerCase().includes(w), `${key}: clinical wording`);
+    if (!SLEEP.has(text)) assert.ok(!OFF_EN.test(text), `${key}: neutral English wording`);
     // Without Cyrillic, the value is the English itself, the same code in other capitals (PnC for pnc)
     // or a sign with no Latin word ('{v}°' for '{v} deg').
     const latin = /[A-Za-z]{2}/.test(ru.replace(/\{\w+\}/g, '')) && ru.toLowerCase() !== text.toLowerCase();
