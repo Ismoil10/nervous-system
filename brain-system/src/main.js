@@ -46,10 +46,29 @@ import { pick } from './body/picking.js';
 import { SITES, BODY_BOUNDS } from './body/geometry.js';
 import { PhotoLimiter } from './safety.js';
 import { PacketMap, NetGhost, jointPose, overlayMembers, projectCss, mmToUnits } from './wiring.js';
+import { registerLanguage, setLang, getLang, detectLang, missingText, mountLanguageSwitch, latinKey, LANG_KEY } from './i18n.js';
+import { RU, RU_NAME } from './i18n-ru.js';
 
 const canvas = document.getElementById('scene');
 const loading = document.getElementById('loading');
 const loadingText = document.getElementById('loading-text');
+
+// Interface language (user decision, 9 December 2026): English or Russian, from ?lang=en|ru, else
+// the choice made with the EN/RU switch in the top-right corner (remembered in this browser), else the
+// browser's language. Set before any text is written; src/i18n.js puts the Russian on screen and every
+// module keeps writing English.
+registerLanguage('ru', RU);
+setLang(detectLang({
+  search: location.search,
+  stored: (() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })(),
+  navLang: navigator.language,
+}));
+{
+  const names = { en: 'English', ru: RU_NAME };
+  mountLanguageSwitch(document.querySelector('#shud .shud-corner'), { names });
+  const right = document.querySelector('#hud .right');
+  mountLanguageSwitch(right, { before: right.firstElementChild, names });
+}
 
 function fatal(message) {
   loading.hidden = true;
@@ -111,9 +130,17 @@ const DEFAULT_SCENARIO = 'pleasure';   // opened when the URL names no scenario 
 // grows at speedMm per screen second; its width grows with the radius; its strength rises over
 // `rise` s and fades out between fadeFromMm and fadeToMm; it pushes the points it crosses outward by
 // up to pushMm. At most WAVE_SLOTS shells at once.
+// Calibrated on rendered frames (9 December 2026) against DOPAMINE.md §10 rule 2: no 176 × 176 CSS-px
+// window (larger than the 21,824-px² flash area) may change by more than 0.1 of display white per ⅓ s.
+// The first wave (climax 55 mm/s at strength 1, rising over 0.35 s, 5 + 0.12 mm/mm wide, fading over
+// 70–115 mm) changed such a window by up to 21 % at 1600 × 1000 and 30 % zoomed in, as the whole brain
+// lit within half a second. The slow rise is the decisive term: it keeps the shell faint while it
+// crosses the bright dopamine core near the VTA. With these values the worst window changes by 3.4 %
+// in the default view, 4.6 % in Whole body and 8.8 % in the cutaway zoomed to the midbrain, with at
+// most one reversal a second [model, browser check].
 const WAVE = {
-  climax: { speedMm: 55, amp: 1 }, pulse: { speedMm: 80, amp: 0.5 },
-  width0Mm: 5, widthPerMm: 0.12, pushMm: 1.6, rise: 0.35, fadeFromMm: 70, fadeToMm: 115, slots: WAVE_SLOTS,
+  climax: { speedMm: 40, amp: 0.45 }, pulse: { speedMm: 80, amp: 0.3 },
+  width0Mm: 5, widthPerMm: 0.2, pushMm: 1.6, rise: 1.8, fadeFromMm: 85, fadeToMm: 125, slots: WAVE_SLOTS,
 };
 // Pre-build dopamine display restored in the simple HUD: fibre-flow cadence (0.5/16 s per sample,
 // 0.5-s travel) and the climax glow filter without the 2-s pulse-locked floor.
@@ -494,7 +521,8 @@ async function start() {
   });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, endPress, { passive: true });
   window.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || (e.key !== 'c' && e.key !== 'C')) return;
+    const key = latinKey(e);   // the same key with a Cyrillic layout
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || (key !== 'c' && key !== 'C')) return;
     const t = /** @type {any} */ (e.target);
     if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
     toggleSection();
@@ -673,13 +701,15 @@ async function start() {
       else if (ph === 'pleasure' && done > wavePulses) {
         const amps = model.train?.amps ?? [];
         const rel = amps.length ? (amps[done - 1] ?? amps[amps.length - 1]) / Math.max(1e-6, amps[0]) : 1;
-        if (!reducedMotion) waves.push({ age: 0, speedMm: WAVE.pulse.speedMm, amp: WAVE.pulse.amp * Math.min(1, rel) });
+        // A shell still on screen is never dropped to make room (that would be a sudden dimming):
+        // when every slot is busy, this contraction's shell is skipped.
+        if (!reducedMotion && waves.length < WAVE.slots) waves.push({ age: 0, speedMm: WAVE.pulse.speedMm, amp: WAVE.pulse.amp * Math.min(1, rel) });
         wavePulses = done;
       }
       wavePhase = ph;
     } else wavePhase = null;
     for (const w of waves) w.age += dt;
-    while (waves.length && (waves[0].speedMm * waves[0].age > WAVE.fadeToMm || waves.length > WAVE.slots)) waves.shift();
+    for (let i = waves.length - 1; i >= 0; i--) if (waves[i].speedMm * waves[i].age > WAVE.fadeToMm) waves.splice(i, 1);
     const k = reducedMotion ? 0.5 : 1;
     const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     renderer.setWaves(vtaMm, waves.map((w) => {
@@ -828,7 +858,12 @@ async function start() {
   // Brightness calibration (linear HDR units before ACES); `body` scales the body pass (§13.3). At 1
   // the sparse body points stayed below visibility at body-view distances; 6 shows the figure, nerves
   // and cord clearly from Whole body to Thorax without saturating close-ups [model, browser check].
-  const tune = { neurons: 0.05, bathing: 0.3, somata: 0.7, axons: 0.22, release: 0.35, lanterns: 0.03, exposure: 1.1, bloom: 0.8, lambda: 0.6, body: 6 };
+  // 9 December 2026, after the pixel-density fix (shaders.js PARAMS.starRefPx): neurons 0.05 → 0.055,
+  // body 6 → 8.4 and bloom 0.8 → 0.65. The body read dim beside the brain in the launch stills, and
+  // less bloom keeps the brighter stars sharp instead of hazy. Rendered checks at 1600 × 1000 stay
+  // within DOPAMINE.md §10: the heartbeat swings a window by ≤ 5.3 % per ⅓ s, Stress by ≤ 1.8 %
+  // [model, browser check].
+  const tune = { neurons: 0.055, bathing: 0.3, somata: 0.7, axons: 0.22, release: 0.35, lanterns: 0.03, exposure: 1.1, bloom: 0.65, lambda: 0.6, body: 8.4 };
 
   // --- Visual style (simple HUD): Detailed or Stars. ---
   function setStyle(s) {
@@ -838,8 +873,9 @@ async function start() {
   }
   setStyle(style);
   window.__brain = {   // console inspection and testing
-    tune, runtime: rt, model, dopamine, adapter, clock, kernel, player, scenarios: player, stimuli, safety: limiter,
+    tune, wave: WAVE, runtime: rt, model, dopamine, adapter, clock, kernel, player, scenarios: player, stimuli, safety: limiter,
     camera, quality, renderer, packetMap, get body() { return bodyData; }, tick: (now) => tick(now), setView: requestView,
+    i18n: { setLang, getLang, missingText },   // missingText(): English still on screen in Russian
   };
 
   const fibre = blackbodyRGB(4200);

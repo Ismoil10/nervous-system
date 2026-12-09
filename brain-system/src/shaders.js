@@ -55,6 +55,13 @@ export const PARAMS = {
   hand: { z: [-830, -790], x: [175, 195] },   // [model] distal skin for vasoconstriction: hands below the wrist (z −818, §2.6), lateral to the thighs
   foot: { z: [-1620, -1580] },         // [model] feet below the ankle (z −1,603, §2.6)
   size: [2.0, 1.0, 1.5],               // [model] point size uPx·(a + b·log2(1 + flux)), minimum
+  // Pixel density. A star's size grows with uPx (render height / 1080) and its peak falls with size²,
+  // so its light is fixed in device pixels and the light per pixel fell as 1/uPx²: a Retina canvas
+  // (device pixel ratio 2) showed a quarter of the light of a 1x one, and zooming in dimmed the picture
+  // when the close-up full-resolution switch raised the ratio. Star peaks are multiplied by
+  // (uPx / starRefPx)², which holds every canvas at the look of a 1,000-px-high one (a 1x 1600 × 1000
+  // window). The lanterns are already normalised this way (their uPx² term).
+  starRefPx: 1000 / 1080,
   // Heart beat display (research/HEART.md §5) [model]: base descent towards the apex and inward wall
   // motion at rest end-systole, atrial squeeze, the activation wave's gain and width in the
   // conduction system and in the walls, and the Heart view's dimming of everything else.
@@ -97,6 +104,7 @@ uniform mat4 uView;
 uniform mat4 uProj;
 uniform vec3 uEye;
 uniform float uPx;        // base pixel size (render height / 1080)
+#define STAR_DENSITY (uPx * uPx * ${f(1 / PARAMS.starRefPx ** 2)})   // see PARAMS.starRefPx
 uniform float uPxScale;   // pixels per world unit at distance 1
 uniform float uMaxPt;
 uniform float uT;         // screen time (s)
@@ -211,7 +219,7 @@ void main() {
   // DOPAMINE.md tints keep their additive form (T.w = 0, amount in R.w).
   if (T.w > 0.0) base = mix(base, T.rgb * (dot(base, LUMA) / max(1e-4, dot(T.rgb, LUMA))), T.w);
   vColor = base * flux + uAmber * da + T.rgb * (R.w * aPos.w * 0.6 * att);
-  vPeak = uGain * uZoom * 16.0 / (size * size);
+  vPeak = uGain * uZoom * 16.0 / (size * size) * STAR_DENSITY;
 }
 `;
 
@@ -294,7 +302,7 @@ void main() {
   gl_Position = uProj * vp;
   gl_PointSize = size;
   vColor = col;
-  vPeak = uGain * uZoom * 16.0 / (size * size);
+  vPeak = uGain * uZoom * 16.0 / (size * size) * STAR_DENSITY;
 }
 `;
 
@@ -768,7 +776,7 @@ void main() {
   gl_Position = uProj * vp;
   gl_PointSize = size;
   vColor = col;
-  vPeak = uGain * uZoom * 16.0 / (size * size);
+  vPeak = uGain * uZoom * 16.0 / (size * size) * STAR_DENSITY;
 }
 `;
 

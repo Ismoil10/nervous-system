@@ -49,6 +49,7 @@ Optional URL parameters:
 | `time` | `reflex`, `pain`, `autonomic`, `gut`, `endocrine`, `immune`, `circadian`, or a clock rate | locks the clock |
 | `view` | `whole`, `cutaway`, `dopamine`, `wholeBody`, `upperBody`, `headNeck`, `thorax`, `abdomen`, `torso`, `spine`, `rightArm`, `rightLeg` | start view; it also overrides the fly-to when a scenario is chosen |
 | `quality` | `low`, `medium`, `high`, `ultra` | fixes the quality tier |
+| `lang` | `en`, `ru` | interface language. Without it the app takes the choice made with the EN / RU switch (remembered in this browser), else the browser's language: Russian for Russian and Uzbek, English otherwise |
 | `safetyMonitor` | `1` | reads back the composited luminance for the photosensitivity audit |
 
 `?body=0&scenario=pleasure` runs the pleasure scenario in brain-only mode (its central form: the
@@ -91,7 +92,7 @@ coupling of arousal to peripheral vasocongestion is removed, and the vitals read
   pulmonary arteries run beside the bronchi; the Lungs view dims everything else.
 
 ## Controls
-The app opens with a **simple HUD** (`src/ui-simple.js`) of four controls. The person's emotion
+The app opens with a **simple HUD** (`src/ui-simple.js`) of four controls, and the language switch. The person's emotion
 and the way the brain is shown are separate: an emotion never moves the camera, and a view never
 changes the emotion.
 - **Calm · Stress · Pleasure** (bottom): the emotional state.
@@ -102,7 +103,8 @@ changes the emotion.
   - **Pleasure** plays the pleasure scenario, the model's strongest dopamine release, which peaks
     about 45 s after the start. At the climax a bright wave leaves the core dopamine system in the
     midbrain. It runs out along the dopamine fibres and through the whole brain, widening and
-    pushing the stars it crosses outward. A smaller wave follows each contraction.
+    pushing the stars it crosses outward. A smaller wave follows each contraction. Both swell
+    gradually, within the photosensitivity limits.
 - **View** (above the emotions): Brain, Cutaway, Dopamine system or Body. Next to it, the **style**:
   - **Detailed** (default) draws the body as a dense field of small, sharp stars: about two to three
     times as many as before, with the nervous system (cord, nerves, ganglia, enteric mesh) brighter
@@ -164,6 +166,11 @@ changes the emotion.
 - **Pause** (top right, or `P`). Keys `1`, `2` and `3` choose Calm, Stress and Pleasure.
 - **Camera controls** (`?` button top right, or the `?` key): the navigation below, with buttons
   for the front, side and top views, frame all and fly.
+- **EN / RU** (top-right corner of both HUDs): the interface language, English or Russian
+  (`src/i18n.js`). The source text stays English; Russian is put on screen from one table,
+  `src/i18n-ru.js`, keyed by the English text, with numbers in the Russian form (37,0; 3 600). The
+  browser remembers the choice, and `?lang=` overrides it. Letter keys work with a Cyrillic keyboard
+  layout too: they follow the physical key.
 
 ### Camera navigation
 The camera follows the conventions of Blender, Maya / 3ds Max and Unreal Engine (`src/camera.js`,
@@ -298,6 +305,7 @@ HUD actions reach the kernel.
 | `src/performance.js`, `src/camera.js`, `src/ui.js`, `src/ui-body.js` | Quality tiers and adaptive quality, camera, full HUD (`?advanced=1`) |
 | `src/camera-controls.js`, `src/view-pick.js` | Camera input (mouse, trackpad, touch, keys, fly mode, help) and the depth under the cursor |
 | `src/ui-simple.js` | Simple HUD (the default): emotion (Calm / Stress / Pleasure), view and style, quality, Pause; story and one meter |
+| `src/i18n.js`, `src/i18n-ru.js` | Interface language: the EN / RU switch, the display-time translation of every text node and label, Russian number forms, layout-independent letter keys; the Russian table (the only project file with Cyrillic) |
 | `src/heart.js` | `HeartBeat`: the beat clock, conduction timing, Wiggers volumes, valves and the schematic ECG |
 | `src/monitor.js` | `MONITOR`, `RespTrace`, `CapnoTrace`, `SpO2Meter`, `isAlarm`, `monitorValues`: the patient monitor's channels, alarm limits, the respiration trace, the capnogram and the oximeter reading |
 | `src/breath.js` | `BreathClock`: one breath at a time in screen time from the kernel's respiration (sighs, breath-holds); the diaphragm excursion and rib-cage laws, the airflow front and its energy-conserving mean, the capnogram |

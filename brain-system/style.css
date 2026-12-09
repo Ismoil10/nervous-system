@@ -850,9 +850,13 @@ body.hud-simple #hud { display: none; }
 .mon-num-s { font-size: 18px; font-weight: 600; margin: 3px 0 2px; }
 .mon-row.is-alarm .mon-num, .mon-tile.is-alarm .mon-num-s { color: #ffcc00; }
 @media (max-width: 600px) {
-  .shud-monitor { width: 100%; padding: 4px 6px 6px; }
-  .mon-row { grid-template-columns: minmax(0, 1fr) 88px; }
-  .mon-wave { height: 28px; }
+  /* Phones: the readings only, three to a row, so the figure stays in view; the traces need the
+     width of a larger screen. */
+  .shud-monitor { width: 100%; padding: 6px 8px 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+  .mon-row { display: block; padding: 0; border-bottom: 0; }
+  .mon-wave, .mon-tag { display: none; }
+  .mon-tiles { display: contents; }
+  .mon-num, .mon-val .mon-unit { justify-self: start; }
   .mon-num { font-size: 22px; } .mon-num-bp { font-size: 17px; } .mon-num-s { font-size: 15px; }
 }
 .shud-meter-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
@@ -975,11 +979,18 @@ body.hud-simple #hud { display: none; }
 .shud.dimmed .shud-bottom:hover, .shud.dimmed .shud-bottom:focus-within { opacity: 1; }
 
 @media (max-width: 640px) {
+  /* The corner controls take their own row: beside the story they left it (and the patient monitor
+     inside it) about 80 px on a 375-px phone, so the monitor's labels ran into each other. */
   .shud {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "corner" "story" "." "bottom";
+    row-gap: 10px;
     column-gap: 10px;
     padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
       max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
+  .shud-corner { justify-content: flex-end; }
   .shud-stage { font-size: 26px; }
   .shud-text { margin-top: 6px; font-size: 14px; }
   .shud-meter { margin-top: 12px; width: min(200px, 100%); }
@@ -1108,10 +1119,46 @@ body.hud-simple #hud { display: none; }
   border: 1px solid var(--panel-border);
   border-radius: 6px;
   pointer-events: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* A long name wraps rather than being cut (Russian lung names run past 360 px); heart-ui.js
+     measures the label after writing it, so the placement still fits the screen. */
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .heart-label[hidden] { display: none; }
 .shud .heart-section-btn[hidden] { display: none; }
 .shud .heart-section-btn[aria-pressed="true"] { color: var(--accent-hi); border-color: var(--accent-line); background: var(--accent-tint); }
+
+/* Interface language (src/i18n.js): EN / RU in the top-right corner of both HUDs, built by main.js.
+   It reads like the view switch: a glass strip whose chosen language is the filled segment. On a
+   narrow screen only the other language shows, as one corner button, so the story keeps its width. */
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  pointer-events: auto;
+  background: rgba(9, 11, 19, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.lang-switch .lang-btn {
+  min-width: 32px;
+  min-height: 28px;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+}
+.lang-switch .lang-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.lang-switch .lang-btn[aria-pressed="true"] { color: #10131c; background: var(--text); cursor: default; }
+.right > .lang-switch { align-self: flex-end; }
+@media (max-width: 640px) {
+  .shud .lang-switch .lang-btn[aria-pressed="true"] { display: none; }
+  .shud .lang-switch .lang-btn { min-width: 28px; }
+}

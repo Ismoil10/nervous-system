@@ -6,6 +6,7 @@
 // Nothing here touches the DOM at import time, so the module also loads outside a browser.
 
 import { BodyHud, viewLabel, viewOrder, isBodyView, vitalTags, TAG_TITLES, formatEvent, formatClockTime } from './ui-body.js';
+import { latinKey, sourceText, sourceAttr, t, localNumber } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp01 = (x) => (x > 0 ? (x < 1 ? x : 1) : 0);
@@ -23,9 +24,10 @@ const nonNeg = (v) => {
   return x === null ? null : Math.max(0, x);
 };
 
-// Only write when the text changes: fewer DOM mutations and no repeated live-region chatter.
+// Only write when the text changes: fewer DOM mutations and no repeated live-region chatter. The
+// comparison is with the English source, since the screen may show its Russian (src/i18n.js).
 function setText(el, text) {
-  if (el.textContent !== text) el.textContent = text;
+  if (sourceText(el) !== text) el.textContent = text;
 }
 
 // A text readout that is rewritten only when its quantized key changes, so update() formats a
@@ -237,7 +239,7 @@ export class Hud {
     this.levelDragging = false;
     // Stimulation is held by a pointer on the button and/or a key; the handler sees one combined state.
     this.stim = { pointer: false, key: null, held: false };
-    this.lastPhase = this.el.phaseName.textContent;
+    this.lastPhase = sourceText(this.el.phaseName);   // English, whatever the language on screen
     this.arousalK = -1;
     this.refK = -1;
     this.refRemaining = null;
@@ -521,7 +523,7 @@ export class Hud {
       }
 
       if (ev.repeat || isTyping(t)) return;
-      const k = ev.key.toLowerCase();
+      const key = latinKey(ev), k = key.toLowerCase();   // the same keys with a Cyrillic layout
       if (k === 'd') { if (!modal && this.pleasure) h.onDistract?.(); }
       else if (k === 'p') h.onPause?.();
       else if (k === 'v') { if (!modal) this._cycleView(); }
@@ -534,8 +536,8 @@ export class Hud {
       else if (k === 'f') toggleFullscreen();
       else if (k === 'b') { if (!modal) this.body.toggleBodyMode(); }
       else if (k === 'l') { if (!modal) this.body.toggleTimeLock(); }
-      else if (ev.key === '[') { if (!modal) this.body.stepRate(-1); }
-      else if (ev.key === ']') { if (!modal) this.body.stepRate(1); }
+      else if (key === '[') { if (!modal) this.body.stepRate(-1); }
+      else if (key === ']') { if (!modal) this.body.stepRate(1); }
     });
 
     window.addEventListener('keyup', (ev) => {
@@ -869,7 +871,7 @@ export class Hud {
       this._vital('hr', has('hr'), hr === null ? null : Math.round(hr), fmtBpm, tags.hr);
       this._vital('bp', has('sbp', 'sys'), sys === null || dia === null ? null : Math.round(sys) * 1000 + Math.min(999, Math.round(dia)), fmtBp, tags.bp);
       const mapTitle = map === null ? '' : `Mean arterial pressure ${Math.round(map)} mmHg`;
-      if (this.el.bpRow.title !== mapTitle) this.el.bpRow.title = mapTitle;
+      if (sourceAttr(this.el.bpRow, 'title') !== mapTitle) this.el.bpRow.title = mapTitle;
       this._vital('rr', has('rr'), rr === null ? null : Math.round(rr), fmtRr, tags.rr);
       const pl = nonNeg(v.pupilL ?? v['pupilD.L']), pr = nonNeg(v.pupilR ?? v['pupilD.R']);
       this._vital('pupil', has('pupilL', 'pupilD.L'), pl === null || pr === null ? null : Math.min(999, tenth(pl)) * 1000 + Math.min(999, tenth(pr)), fmtPupil, tags.pupil);
@@ -952,9 +954,10 @@ export class Hud {
     g.font = '9px system-ui, sans-serif';
     g.fillStyle = 'rgba(152,162,182,0.75)';
     g.textBaseline = 'top';
-    g.fillText(String(Number(hi.toPrecision(3))), 2, 1);
+    // Canvas text is outside the DOM that src/i18n.js translates: numbers take the decimal comma here.
+    g.fillText(localNumber(String(Number(hi.toPrecision(3)))), 2, 1);
     g.textBaseline = 'bottom';
-    g.fillText(String(Number(lo.toPrecision(3))), 2, h - 1);
+    g.fillText(localNumber(String(Number(lo.toPrecision(3)))), 2, h - 1);
     g.beginPath();
     let started = false;
     for (let i = 0; i < n; i++) {
@@ -1028,7 +1031,7 @@ export class Hud {
     const w = nonNeg(s.width), h = nonNeg(s.height);
     show(this.r.res, w && h ? Math.round(w) * 100000 + Math.min(99999, Math.round(h)) : null, fmtRes);
     setText(e.gpu, s.gpu ?? DASH);
-    if (s.gpuRaw != null && e.gpu.title !== s.gpuRaw) e.gpu.title = s.gpuRaw;
+    if (s.gpuRaw != null && sourceAttr(e.gpu, 'title') !== s.gpuRaw) e.gpu.title = s.gpuRaw;
     const ms = nonNeg(s.gpuMs);
     const hasMs = ms !== null;
     if (e.gpuMsRow.hidden === hasMs) e.gpuMsRow.hidden = !hasMs;
@@ -1068,7 +1071,7 @@ export class Hud {
     g.font = '9px system-ui, sans-serif';
     g.fillStyle = 'rgba(152,162,182,0.75)';
     g.textBaseline = 'top';
-    g.fillText('80 nM', 2, 1);
+    g.fillText(t('80 nM'), 2, 1);   // canvas text, translated here (src/i18n.js)
     g.textBaseline = 'bottom';
     g.fillText('15', 2, yTonic - 1);
 

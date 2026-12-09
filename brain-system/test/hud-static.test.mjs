@@ -1,7 +1,8 @@
 // Static HUD checks (ANALYSIS.md B.14 hud-static): parses index.html without a DOM library and
 // checks the dropdown heading rule (one title, at most one short chip, a chevron, nothing between
 // the heading and the body), the A.7 titles, the B.10 element ids and their placement, and that no
-// project text file contains Cyrillic or Uzbek-specific characters. It also loads ui.js and
+// project text file contains Cyrillic or Uzbek-specific characters (apart from the Russian interface
+// table, src/i18n-ru.js). It also loads ui.js and
 // ui-body.js in Node (no DOM at import time) and checks their label tables and formatters.
 
 import { test } from 'node:test';
@@ -310,8 +311,11 @@ test('no Cyrillic or Uzbek-specific characters in project text files', () => {
   // code points so this file stays free of them.
   const cp = (x) => String.fromCodePoint(x);
   const BAD = new RegExp(`[${cp(0x400)}-${cp(0x52f)}${cp(0x2bb)}${cp(0x2bc)}]`, 'u');
-  // The spec line that states this rule names the two characters; it is the only allowed use.
-  const ALLOWED = (file, line) => file.startsWith('research/') && /Uzbek-specific/.test(line);
+  // Allowed: the spec line that states this rule (it names the two characters), and the Russian
+  // interface table (user decision, 9 December 2026), which holds Cyrillic but not the Uzbek letters.
+  const UZ = new RegExp(`[${cp(0x2bb)}${cp(0x2bc)}]`, 'u');
+  const ALLOWED = (file, line) => (file.startsWith('research/') && /Uzbek-specific/.test(line))
+    || (file === 'src/i18n-ru.js' && !UZ.test(line));
   const offenders = [];
   const visit = (dir) => {
     for (const name of readdirSync(dir)) {

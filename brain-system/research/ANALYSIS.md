@@ -30,7 +30,7 @@ The document follows that order. Analysis: reference geometry (§2), brain syste
 | 5 | Neutral, clinical, non-explicit star figure | Content rules; a mannequin without sex characteristics, on male reference proportions | §1.10; §2; §13 |
 | 6 | Modulators as restrained low-chroma tints on source nuclei | Tint palette and legend | §13; DOPAMINE.md §1 |
 | 7 | HUD of collapsible dropdowns, no secondary subtitles | Dropdown set of A.7 | §13 |
-| 8 | English only in project files | British English, as in DOPAMINE.md | §1.9 |
+| 8 | English only in project files (the Russian interface table excepted) | British English, as in DOPAMINE.md | §1.9 |
 | 9 | Photosensitivity safety; lantern colour ≥ 2,200 K | Photosensitivity limiter | A.9; §13; DOPAMINE.md §10 |
 | 10 | Hardware-aware performance | Adaptive tiers; a budget overrun slows the clock (the kernel stops at a step boundary and the clock commits the time reached), never the step size | A.4; §11; §13 |
 
@@ -101,7 +101,7 @@ Appendix A binds every convention; this summary names the binding text.
 
 | Topic | Convention | Binding |
 |---|---|---|
-| Language | English only; British spelling as in DOPAMINE.md (colour, centre, oesophagus, haemodynamic); clinical, non-explicit tone | A.1 |
+| Language | English only, apart from the Russian interface table `src/i18n-ru.js` (A.1); British spelling as in DOPAMINE.md (colour, centre, oesophagus, haemodynamic); clinical, non-explicit tone | A.1 |
 | Headings | `## N. Title`, `### N.M. Title`, numbered, sentence case; content directly under each heading, no subtitle or tagline | A.1 |
 | Numbers | In tables, defined in exactly one section (A.7); elsewhere referenced, an inline restatement followed by its owner, e.g. "IHR ≈ 101 bpm (§7.5)" | A.1, A.7 |
 | Table columns | `Quantity · Value · Unit · Species · Conf. · Source`; coordinates `Structure · id · Position (x, y, z) mm · Extent mm · Frame · Conf. · Source` | A.1 |
@@ -5103,7 +5103,7 @@ B.4 is the single module and interface list (module paths, classes and signature
 | `test/kernel.test.mjs` | Headless Node: replay identity at 10, 23.7, 30, 60, 144 and 240 fps (the one frame-rate set used everywhere), headless random chunks and time-sliced runs; live vs replay identity; striding error bounds; switch matrix (§12); every one of the 32 switch sets reaches a bounded steady state (A.5 composition); packet caps; budget |
 | `test/pleasure-regression.test.mjs`, `test/pleasure-switched.test.mjs` | Regression against the legacy path of the same commit (§11.14; B.13): frame-driven before the DOPAMINE.md §9.8 port, the 0.05-s grid after it, with the DOPAMINE.md §9.6–§9.7 targets after the port; exact vitals pass-through with all networks on; switched-mode vitals (§12.14) |
 
-After implementation, run `graphify update .` from `C:\Users\User\projects\galaxy` (project rule).
+After implementation, run `graphify update .` from the folder that holds `graphify-out/` (project rule).
 
 ### 11.17. CPU budget and prototype results
 
@@ -6448,7 +6448,7 @@ This appendix is binding for every section of `brain-system/research/ANALYSIS.md
 
 | Topic | Rule |
 |---|---|
-| Language | English only. British spelling (colour, centre, oesophagus, haemodynamic), as in DOPAMINE.md. Tone is clinical, scientific and non-explicit. |
+| Language | English only. British spelling (colour, centre, oesophagus, haemodynamic), as in DOPAMINE.md. Tone is clinical, scientific and non-explicit. One exception (user decision, 9 December 2026): the interface can be switched to Russian with the EN / RU switch in the top-right corner of both HUDs (or `?lang=ru`). The Russian text lives only in `src/i18n-ru.js`, keyed by the English text, and `src/i18n.js` puts it on screen; the source, the label tables of §13.13, the formatters and the stage names stay English. The Russian keeps the same tone: clinical and non-explicit, the pleasure scenario's event named only as the climax. |
 | Headings | `## N. Title` and `### N.M. Title`, numbered and in sentence case. Content follows a heading directly: no subtitle, tagline or one-line summary under any heading. |
 | Numbers | Use tables for numbers, not prose. Prose explains mechanisms and decisions and cites table rows by section (§7.4). Each number is defined in exactly one section (see A.7). Every other section references that section and does not restate the number. A short inline restatement is allowed only when followed by its owner reference, e.g. "IHR ≈ 101 bpm (§7.5)". |
 | Quantity table columns | `Quantity · Value · Unit · Species · Conf. · Source`. Coordinate tables: `Structure · id · Position (x, y, z) mm · Extent mm · Frame · Conf. · Source`. |
@@ -6697,7 +6697,7 @@ HUD dropdowns (owner §13; titles only): **Body** (master and five switches, gre
 
 ### A.10 Working rules for writers
 
-- Before reading code or captures, run `graphify query "<question>" --budget 2500` from `C:\Users\User\projects\galaxy`, then read raw files only at the lines the graph points to. When a query comes back thin, read the captures in `brain-system/raw/` directly.
+- Before reading code or captures, run `graphify query "<question>" --budget 2500` from the folder that holds `graphify-out/`, then read raw files only at the lines the graph points to. When a query comes back thin, read the captures in `brain-system/raw/` directly.
 - Scratch scripts go only under the session scratchpad `research-<lens>` folders.
 - Cite only sources you can name with confidence. Otherwise write [T] and lower the confidence.
 
@@ -6733,7 +6733,7 @@ Cross-references to §2–§13 are given at section level, because the subsectio
 3. **The pleasure traces stay identical** (A.8 #21). With all networks on and the same seeded stream, every `ResponseModel` and `DopamineModel` state variable equals the legacy path of the same commit at every human substep (§11.14): before the DOPAMINE.md §9.8 port, for the same frame-time sequence; from Phase 0a onward, on the DOPAMINE.md §9.3 0.05-s grid, with the golden traces recorded again at the port. §12 states the checkpoint; B.14 holds the harness.
 4. **Everything is computed in human time.** Kernel inputs are functions of tH only, on fixed grids (A.4, A.8 #25), so traces do not depend on frame rate or clock rate. The pleasure scenario is the exception until the DOPAMINE.md §9.8 port lands (B.13).
 5. **Modules are added, not rewritten.** The kernel, the body and the HUD extensions are new files. Existing files change only at the points listed in B.5. `response.js` and `dopamine.js` keep their equations.
-6. **Safety and content rules are enforced by tests**: photosensitivity (A.9, §13), the non-explicit figure (A.1), English only, and no subtitles under HUD headings (B.14).
+6. **Safety and content rules are enforced by tests**: photosensitivity (A.9, §13), the non-explicit figure (A.1), English only (bar the Russian interface table), and no subtitles under HUD headings (B.14).
 7. **The knowledge graph is updated after every phase** with `graphify update .` (project `CLAUDE.md`).
 
 ### B.3. Current code baseline
@@ -7005,6 +7005,14 @@ At load the brain is generated and rendered first. The body follows in slices an
 > - **View:** whole brain, cutaway, dopamine system or upper body.
 > - **Quality:** Auto (the adaptive tier of `performance.js`) or a fixed tier.
 > - **Pause.**
+> - **Language** (added 9 December 2026): an EN / RU switch at the end of the top-right corner,
+>   also at the top of the full HUD's right column; see A.1. On a narrow screen only the other
+>   language shows, as one button.
+>
+> On a phone (9 December 2026), the corner controls take their own row above the story (≤ 640 px):
+> beside it they left the story and its patient monitor about 80 px on a 375-px screen, and the
+> monitor's labels ran into each other. The monitor shows its readings only, three to a row
+> (≤ 600 px), so the figure stays in view; the traces need a wider screen.
 >
 > Its readouts are a plain-language story of the current stage and one meter with its percentage,
 > the only number shown: stress hormones (plasma adrenaline over rest, log scale, full at ×4) or
@@ -7024,15 +7032,24 @@ At load the brain is generated and rendered first. The body follows in slices an
 > - There is no 2-s pulse-locked floor on the glows; the 0.3-s floor stays.
 > - A dopamine wave, like an expanding shock-wave ring, runs from the VTA (`shaders.js` `WAVE`, used
 >   by `NEURON_VS` and `DA_VS`):
->   - The climax starts one shell at 55 mm/s; each contraction starts a weaker one at 80 mm/s, scaled
->     by the contraction's amplitude.
->   - A shell is Gaussian, 5 mm wide plus 0.12 mm per mm of radius. It rises over 0.35 s and fades
->     between 70 and 115 mm.
->   - It pushes the points it crosses up to 1.6 mm outward.
+>   - The climax starts one shell of strength 0.45 at 40 mm/s; each contraction starts a weaker one
+>     (0.3) at 80 mm/s, scaled by the contraction's amplitude.
+>   - A shell is Gaussian, 5 mm wide plus 0.2 mm per mm of radius. It rises over 1.8 s and fades
+>     between 85 and 125 mm.
+>   - It pushes the points it crosses up to 1.6 mm outward, in proportion to its strength.
 >   - It brightens neurons ×(1 + 2·w), adds amber, and lights the dopamine somata, fibres and release
 >     sites ×(1 + 4·w).
 >   - At most about 1.25 shells start per second. Reduced motion halves the climax wave and its
 >     push, and drops the others.
+>   - Photosensitivity (9 December 2026, rendered frames at 1600 × 1000, 30 fps): DOPAMINE.md §10
+>     rule 2 allows any region larger than the flash area to change by at most 0.1 of display white
+>     per ⅓ s. The first wave (strength 1 at 55 mm/s, rising over 0.35 s, 0.12 mm/mm, fading over
+>     70–115 mm) lit the whole brain within half a second and changed a 176 × 176 px window by up to
+>     21 % (30 % zoomed in). The slow rise keeps the shell faint while it crosses the bright dopamine
+>     core near the VTA. The worst window now changes by 3.4 % in the default view, 4.6 % in Whole
+>     body and 8.8 % in the cutaway zoomed to the midbrain (camera at 0.25 of its distance), with at
+>     most one reversal a second. Without the wave, the climax changes the cutaway's worst window by
+>     2.1 % (camera at 0.6 of its distance) [model, browser check].
 >
 > **Superseded on 6 November 2026.** The user found the glass shells distorted and jagged, and
 > asked for a sharper, denser star model instead. The shells, `glass.js` and the `glass` program
@@ -7189,7 +7206,7 @@ Run from `brain-system/` with `node --test` (default discovery of `**/*.test.mjs
 | `geometry.test.mjs` | post-port neuron buffer per tier (seed 1848) bit-identical; uniform-slot count < 256 per program; body path lengths vs §2.14 (A.9 within 10 %); no ray from any §13.11 view or 1,000 random camera poses returns S4–S5, perineal or pelvic-floor sites, and `dermatome.S3` only from posterior views; no body points of excluded structures in the pelvic box (A.1); brainstem tube and pairwise nucleus checks of §3.16 | exact; A.9 tolerance | 0a, 1, 3 |
 | `safety.test.mjs` | per-cell luminance in screen time for every frame of every §12 scenario, the startle volley, all switch toggles and view changes, at 10, 30, 60 and 144 fps (a subset of the §11.16 frame-rate set) and `kh` ∈ {preset, 0.005, 3,600} | the §13.15 per-cell area rule never exceeded (≤ 2 flashes per 1-s window); A.9 and §13 limits | 3 onward |
 | `budget.test.mjs` | kernel ms per frame at each A.4 preset | reported against the §11 budget; not gating | 2 onward |
-| `hud-static.test.mjs` | parses `index.html`: each `.drop-head` holds one `.drop-title`, at most one short chip (`.pill` or `.badge`) and `.chev`; nothing between `.drop-h` and `.drop-body`; titles match A.7; no Cyrillic or Uzbek-specific characters (ʻ, ʼ) in project text files | exact | 2 onward |
+| `hud-static.test.mjs` | parses `index.html`: each `.drop-head` holds one `.drop-title`, at most one short chip (`.pill` or `.badge`) and `.chev`; nothing between `.drop-h` and `.drop-body`; titles match A.7; no Cyrillic or Uzbek-specific characters (ʻ, ʼ) in project text files, apart from Cyrillic in the Russian interface table `src/i18n-ru.js` | exact | 2 onward |
 | Browser smoke check (preview) | `?scenario=hotObject&seed=1&quality=low`; `?body=0&scenario=pleasure` | no console errors; `window.__brain.kernel` advances | each phase |
 
 ### B.15. Phased build order
@@ -7208,7 +7225,7 @@ Run from `brain-system/` with `node --test` (default discovery of `**/*.test.mjs
 | 8. Neuroimmune | `immune.js`, fever, sickness behaviour; `infection`; inflammatory reflex (efferent and contested status per A.8 #16; acetylcholine acting on α7 nicotinic receptors in the spleen [G Inflammatory_reflex L25–L31]); neuroimmune switch; §10 interventions | §12 checkpoints of `infection` |
 | 9. Completion | optional scenarios; safety monitor audit; README and About disclosures; DOPAMINE.md rule-7 amendment (§11.18) and the pelvic markers, only if the user has confirmed them (§13.18) | all tests; manual review under reduced motion |
 
-Every phase ends with `graphify update .` from `C:\Users\User\projects\galaxy`.
+Every phase ends with `npm test` and `npm run typecheck` passing, apart from documented todos (`docs/IMPLEMENTATION.md` §2). Where the project knowledge graph is in use, `graphify update .` follows, run from the folder that holds `graphify-out/`.
 
 ### B.16. Open questions
 

@@ -34,6 +34,7 @@ export const SIMPLE_VIEWS = [
 // Quality: Auto keeps the adaptive tier of performance.js (hardware start, frame-time scaling);
 // the others fix a tier (values are TIERS indices, as in the full HUD's Quality select).
 import { isAlarm } from './monitor.js';
+import { latinKey } from './i18n.js';
 // Monitor numbers: integers; the temperature to 0.1 °C and cortisol to 0.1 µg/dL; "--" when unknown.
 const MONITOR_KEYS = ['hr', 'sys', 'dia', 'map', 'ptt', 'spo2', 'rr', 'co2', 'temp', 'adr', 'cort'];
 export function monitorText(k, v) {
@@ -212,7 +213,8 @@ export class SimpleHud {
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
       const t = /** @type {any} */ (ev.target);
       if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
-      if (ev.key === 'p' || ev.key === 'P') { ev.preventDefault(); h.onPause?.(); }
+      const key = latinKey(ev);   // the same keys with a Cyrillic layout
+      if (key === 'p' || key === 'P') { ev.preventDefault(); h.onPause?.(); }
       else if (ev.key === '1' || ev.key === '2' || ev.key === '3') h.onState?.(STATES[Number(ev.key) - 1].id);
     });
   }

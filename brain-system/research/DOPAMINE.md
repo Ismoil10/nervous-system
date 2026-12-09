@@ -2011,7 +2011,9 @@ The code was written against an unsaved draft and diverges from this text. This 
    ⅓ s of screen time; the bilateral striatal glow on a large monitor can reach this area. The limit
    applies to the rendered luminance after w_vis, halo gain, bloom and tone mapping, not to the
    model variable E. Not yet implemented (§9.8); until it is, the persistence floor stays at
-   τ_vis ≥ 0.3 s (§8.1).
+   τ_vis ≥ 0.3 s (§8.1). The simple HUD's dopamine wave at the climax (ANALYSIS.md B.10) keeps to
+   this limit by its own shape, measured on rendered frames on 9 December 2026: at most 8.8 % per
+   ⅓ s in any 176 × 176 CSS-px window, zoomed in or out.
 3. No set of concurrently changing pixels whose combined area within any 10° field exceeds 0.006 sr
    produces more than three flashes (pairs of opposing ≥ 10 % changes) per second; lantern glows and
    fields obey this. Individual points smaller than 0.1° (≈ 1 mm, ≈ 4 CSS px at 60 cm; somata embers,
