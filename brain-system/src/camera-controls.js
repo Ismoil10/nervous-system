@@ -21,6 +21,7 @@
 // has focus or a dialog is open.
 
 import { NAV, dragAngles } from './camera.js';
+import { latinKey } from './i18n.js';
 
 export const CLICK = { movePx: 6, holdMs: 500, doubleMs: 350, tapPx: 24, streamMs: 300, streamPx: 40, flickMs: 80 };
 export const FOCUS = { zoom: 0.45, ringMs: 900, hintMs: 9000, hintShows: 3 };
@@ -79,7 +80,8 @@ export function wheelKind(e, last = null) {
 // shown (F frames there; the full HUD keeps F for full screen). `control`: focus is on a widget whose
 // own keys are the arrows and + / −.
 export function keyAction(e, { simple = true, control = false } = {}) {
-  const { code = '', key = '' } = e;
+  const { code = '' } = e;
+  const key = latinKey(e);   // a Cyrillic layout types other characters on the same keys
   if (e.metaKey) return null;
   if (NUMPAD_VIEWS[code] && !e.altKey) return `view:${NUMPAD_VIEWS[code][e.ctrlKey ? 1 : 0]}`;
   if (DIGIT_VIEWS[code] && e.altKey) return `view:${DIGIT_VIEWS[code][e.ctrlKey || e.shiftKey ? 1 : 0]}`;

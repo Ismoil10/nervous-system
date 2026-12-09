@@ -9,8 +9,8 @@
 //
 // Brain System integration (research/ANALYSIS.md B.5, §11.14): every random draw comes from a seeded
 // mulberry32 stream (`this.rand`), and `update(dt)` is split into stepClock(dtS), stimulusFor(dtS) and
-// advanceFrame(dtS, S) so that the orgasm scenario adapter (src/sim/orgasm-adapter.js) drives the same
-// substep loop from the shared clock (test/orgasm-regression.test.mjs).
+// advanceFrame(dtS, S) so that the pleasure scenario adapter (src/sim/pleasure-adapter.js) drives the same
+// substep loop from the shared clock (test/pleasure-regression.test.mjs).
 
 import { mulberry32 } from './anatomy.js';
 
@@ -40,25 +40,25 @@ export const PHASES = {
     name: 'Onset',
     desc: 'A brief onset window; with the emission setting it cannot be stopped. In the model, midbrain firing ramps as the expected reward approaches (reward-prediction framework; not measured during sex).',
   },
-  orgasm: {
-    name: 'Orgasm',
+  pleasure: {
+    name: 'Pleasure',
     desc: 'Rhythmic contractions begin about 0.6–0.8 s apart (human recordings, both sexes). Human imaging at the climax is not consistent: most studies report cerebellar increases, but prefrontal and orbitofrontal blood flow fell in PET studies (women; men on re-analysis), while an fMRI study of women found orbitofrontal increases and no region decreasing. A ventral-midbrain increase reported in one PET study of men was largely not confirmed by its re-analysis; fMRI in women shows a broad rise that includes the ventral tegmental region. None of these methods measures dopamine. Model dopamine follows a smooth reward envelope; no data link dopamine to individual contractions. Prolactin is released (human blood samples); a withdrawal of tuberoinfundibular dopamine is one proposed mechanism (hypothesis).',
   },
   resolutionEarly: {
     name: 'Early resolution',
-    desc: 'What accumbens dopamine does now is unresolved. In male rats it falls from its copulation level after ejaculation but, in 15-min samples, stays above baseline across repeated ejaculations and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-orgasmic opioid contribution (rat place-preference studies; unmeasured in humans).',
+    desc: 'What accumbens dopamine does now is unresolved. In male rats it falls from its copulation level after ejaculation but, in 15-min samples, stays above baseline across repeated ejaculations and returns to baseline only at satiety (microdialysis). Whether it dips below rest, possibly through lateral-hypothalamic serotonin, is unknown. The model shows the selected hypothesis. The model assumes a post-climax opioid contribution (rat place-preference studies; unmeasured in humans).',
   },
   resolutionLate: {
     name: 'Late resolution',
-    desc: 'Prolactin stays raised (men and women, blood samples after coitus; still raised 60 min after orgasm, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase.',
+    desc: 'Prolactin stays raised (men and women, blood samples after coitus; still raised 60 min after climax, the end of sampling). In the model its short-loop feedback (rodent evidence) drives tuberoinfundibular dopamine above rest, as a consequence of prolactin, not its cause. With the default setting the refractory period ends during this phase.',
   },
   recovery: {
     name: 'Recovery',
-    desc: 'Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. Orgasm is possible again once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none.',
+    desc: 'Return toward baseline. In the model prolactin declines slowly (human blood samples show it still raised at 60 min; the later decline is a model assumption), and the median-eminence dopamine rebound fades with it. Climax is possible again once refractory inhibition ends: with the default setting this happened during late resolution; with long settings (for example the older-adult profile) it still gates stimulation here, and settings without an obligatory refractory period have none.',
   },
   noClimax: {
     name: 'No climax',
-    desc: 'The plateau ended without orgasm. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and arousal then decline slowly, with no prolactin surge.',
+    desc: 'The plateau ended without climax. In the model, withdrawing stimulation briefly pauses midbrain firing (a negative reward-prediction error); dopamine and arousal then decline slowly, with no prolactin surge.',
   },
 };
 
@@ -71,7 +71,7 @@ const BASE = {
   delta0: 0.8,                 // RESPONSE.md §7.2: initial contraction interval, 0.6–0.9 s
   pattern: 'mj',               // RESPONSE.md §7.5: 'mj' or 'emg'
   Tpre: 1.5, uPre: false,      // RESPONSE.md §7.2: onset window (human s) and emission setting
-  gate: true,                  // RESPONSE.md §7.9: orgasm gate active
+  gate: true,                  // RESPONSE.md §7.9: climax gate active
 };
 export const PROFILES = {
   single: { ...BASE },
@@ -101,10 +101,10 @@ export const C = {
 };
 
 // Clock regimes (§9.3): human seconds per screen second. ONSET runs at T_pre / 2.5 s, recovery and
-// no climax at a value fixed at phase entry. Read by src/clock.js through the orgasm adapter's
+// no climax at a value fixed at phase entry. Read by src/clock.js through the pleasure adapter's
 // delegate (ANALYSIS.md §11.14).
 export const CLOCK = {
-  baseline: 10, excitement: 10, plateau: 10, orgasm: 1,
+  baseline: 10, excitement: 10, plateau: 10, pleasure: 1,
   resolutionEarly: 20, resolutionLate: 60, recovery: 60, noClimax: 60,
 };
 
@@ -145,7 +145,7 @@ export class ResponseModel {
       phase: 'baseline', phaseT: 0, phaseTh: 0, onsetS: 0,
       St: 0, X: 0, eta: 0, A: 0, G: 0, Gpeak: 0, D: 0.2, sigma: 0.1, M: 0, N: 0.1, O: 0, R: 0, Psi: 0, V: 0,
       I: 0, Itgt: 0, H: 0, F: 0, Fpeak: 0, Omega: 0, omegaCancel: false,
-      tHuman: 0, tIgnite: 0, khNow: CLOCK.baseline, orgasmEnds: [], aboveTheta: 0, stimOffH: 0, lowHeldH: 0,
+      tHuman: 0, tIgnite: 0, khNow: CLOCK.baseline, pleasureEnds: [], aboveTheta: 0, stimOffH: 0, lowHeldH: 0,
       train: null, pulses: { done: 0, total: 0 },
       demoT: 0, demoPeaks: 0, events: [],
     });
@@ -209,19 +209,19 @@ export class ResponseModel {
   }
   // Human seconds until G < 0.1 at the no-climax decay (§6.7).
   _noClimaxRemaining() { return this.G > 0.1 ? 2700 * Math.log(this.G / 0.1) : 0; }
-  // I after the last orgasm end; during a train it rises with the pulses instead (§6.7).
+  // I after the last climax end; during a train it rises with the pulses instead (§6.7).
   _Iat(t) {
-    const te = this.orgasmEnds[this.orgasmEnds.length - 1];
+    const te = this.pleasureEnds[this.pleasureEnds.length - 1];
     if (te === undefined) return 0;
     const I0 = this.p.I0;
     const tau = I0 > C.iGate ? this.p.tref / Math.log(I0 / C.iGate) : C.tauITiny;
     return this.Itgt * Math.exp(-(t - te) / tau);
   }
-  // Prolactin: closed form after each orgasm end, over all orgasm ends of the session, capped (§6.7).
+  // Prolactin: closed form after each climax end, over all climax ends of the session, capped (§6.7).
   _Rat(t) {
     let R = 0;
     const ctx = 0.3 + 0.7 * this.p.I0;
-    for (const te of this.orgasmEnds) {
+    for (const te of this.pleasureEnds) {
       if (t < te) continue;
       R += ctx * (1 - Math.exp(-(t - te) / C.tauRRise)) * Math.exp(-Math.max(0, t - te - C.rHold) / C.tauRFall);
     }
@@ -237,9 +237,9 @@ export class ResponseModel {
       return 1;
     }
     if (ph === 'onset') return 1;
-    // A multiple-peak profile goes for one serial peak: stimulation ends when the second ORGASM
+    // A multiple-peak profile goes for one serial peak: stimulation ends when the second PLEASURE
     // begins (never during ONSET, where releasing cancels it; §9.8 demo row).
-    if (ph === 'orgasm') return multiple && this.demoPeaks >= 1 ? 0 : 1;
+    if (ph === 'pleasure') return multiple && this.demoPeaks >= 1 ? 0 : 1;
     if (ph === 'resolutionEarly' && multiple && this.demoPeaks < 2) return 1;
     return 0;
   }
@@ -289,15 +289,15 @@ export class ResponseModel {
       this.eta += -this.eta / C.etaTau * dt + C.etaSd * Math.sqrt(2 * dt / C.etaTau) * g;
     }
 
-    if (ph !== 'orgasm') this.I = this._Iat(this.tHuman);
-    const te = this.orgasmEnds[this.orgasmEnds.length - 1];
+    if (ph !== 'pleasure') this.I = this._Iat(this.tHuman);
+    const te = this.pleasureEnds[this.pleasureEnds.length - 1];
     this.H = te === undefined ? 0 : Math.exp(-(this.tHuman - te) / p.tauH);
     this.R = this._Rat(this.tHuman);
 
     const Seff = this.Seff;
     // Central arousal: self-amplifying, dual control, upward genital feedback, withdrawal and
-    // refractory decline. Not integrated during ONSET and ORGASM (RESPONSE.md §7.4).
-    if (ph !== 'orgasm' && ph !== 'onset') {
+    // refractory decline. Not integrated during ONSET and PLEASURE (RESPONSE.md §7.4).
+    if (ph !== 'pleasure' && ph !== 'onset') {
       const dA = (p.e * Seff * (1 + C.gamma * this.D) * (1 - this.A)
         - (C.lambda + C.lambdaS * p.s + C.aH * this.St * this.H) * this.A) / (C.tauA * p.tauAScale)
         + p.kappa * Seff * Math.max(0, this.G - this.A) / C.tauC
@@ -335,7 +335,7 @@ export class ResponseModel {
     // Spinal generator envelope Ω and the contraction train. Ω = 1 until t_e (§6.7).
     if (ph === 'onset') {
       this.Omega = clamp((this.phaseTh + dt) / p.Tpre);
-    } else if (ph === 'orgasm' && this.train) {
+    } else if (ph === 'pleasure' && this.train) {
       const tr = this.train;
       tr.t += dt;
       while (tr.next < tr.times.length && tr.t >= tr.times[tr.next]) {
@@ -353,12 +353,12 @@ export class ResponseModel {
     this.tHuman += dt;
   }
 
-  // ONSET → ORGASM (§6.7): the train is drawn here, and Ω is 1 from its first pulse.
-  _beginOrgasm() {
+  // ONSET → PLEASURE (§6.7): the train is drawn here, and Ω is 1 from its first pulse.
+  _beginPleasure() {
     this.onsetS = this.phaseT;
     this._startTrain();
     this.Omega = 1;
-    this._enter('orgasm');
+    this._enter('pleasure');
   }
 
   // The phase machine (RESPONSE.md §7.6 table, DOPAMINE.md §6.7 row).
@@ -386,16 +386,16 @@ export class ResponseModel {
         this.events.push({ type: 'cancel' });
         return this._enter('plateau');
       }
-      if (this.phaseTh >= p.Tpre - 1e-9) return this._beginOrgasm();
+      if (this.phaseTh >= p.Tpre - 1e-9) return this._beginPleasure();
     }
-    if (ph === 'orgasm' && this.train && this.train.t >= this.train.end) {
-      this.orgasmEnds.push(this.tHuman);
-      while (this.orgasmEnds.length > 1 && this.tHuman - this.orgasmEnds[0] > 30 * 3600) this.orgasmEnds.shift();
+    if (ph === 'pleasure' && this.train && this.train.t >= this.train.end) {
+      this.pleasureEnds.push(this.tHuman);
+      while (this.pleasureEnds.length > 1 && this.tHuman - this.pleasureEnds[0] > 30 * 3600) this.pleasureEnds.shift();
       this.demoPeaks++;
       this.events.push({ type: 'end' });
       return this._enter('resolutionEarly');
     }
-    const te = this.orgasmEnds[this.orgasmEnds.length - 1];
+    const te = this.pleasureEnds[this.pleasureEnds.length - 1];
     if (ph === 'resolutionEarly') {
       if (Seff > 0.05 && this.I < C.iGate && Aobs >= C.plateauA) return this._enter('plateau');
       if (this.phaseTh >= 300) return this._enter('resolutionLate');
@@ -431,9 +431,9 @@ export class ResponseModel {
     return S;
   }
 
-  // Largest human step now: 0.5 s, or 0.05 s while S and S̃ differ and in ONSET and ORGASM (§6.7).
+  // Largest human step now: 0.5 s, or 0.05 s while S and S̃ differ and in ONSET and PLEASURE (§6.7).
   _stepCap(S) {
-    return (this.phase === 'onset' || this.phase === 'orgasm' || Math.abs(S - this.St) > C.stimGap) ? C.hFine : C.hMax;
+    return (this.phase === 'onset' || this.phase === 'pleasure' || Math.abs(S - this.St) > C.stimGap) ? C.hFine : C.hMax;
   }
 
   // Advance h human seconds at stimulus S. Each step integrates, updates the counters _transitions
@@ -468,7 +468,7 @@ export class ResponseModel {
     return done;
   }
 
-  // The clock value of this frame (the orgasm adapter's SimClock delegate calls this): 0 in an ONSET
+  // The clock value of this frame (the pleasure adapter's SimClock delegate calls this): 0 in an ONSET
   // with T_pre = 0, where a log ramp is undefined (§9.3). Stored as khNow before the step loop (§9.1).
   stepClock(dtS) {
     this.khNow = this.phase === 'onset' && this.p.Tpre === 0 ? 0 : this.kh.step(dtS);
@@ -486,7 +486,7 @@ export class ResponseModel {
         const step = Math.min(rem, C.onsetScreen - this.phaseT);
         this.phaseT += step;
         rem -= step;
-        if (this.phaseT >= C.onsetScreen - 1e-9) { this.khNow = 0; this._beginOrgasm(); }
+        if (this.phaseT >= C.onsetScreen - 1e-9) { this.khNow = 0; this._beginPleasure(); }
         continue;
       }
       const k = this.khNow;
@@ -510,12 +510,12 @@ export class ResponseModel {
     return { kh: this.khNow };
   }
 
-  // Autonomic drive behind vitals(): h (0–1) and the breath-hold flag. The orgasm adapter writes
+  // Autonomic drive behind vitals(): h (0–1) and the breath-hold flag. The pleasure adapter writes
   // them into its command records (ANALYSIS.md §11.14: cmdSym = cmdVag = h, apnoea = hold).
   drive() {
     return {
       h: clamp(0.3 * this.ahat + 0.7 * this.sigma),
-      hold: this.Omega > 0.8 && this.phase === 'orgasm' && (this.train?.t % 6) < 3,
+      hold: this.Omega > 0.8 && this.phase === 'pleasure' && (this.train?.t % 6) < 3,
     };
   }
 

@@ -1,8 +1,8 @@
 {
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Human_sexual_response_cycle.md": {
-    "mtime": 1793694176.5582926,
-    "seen": 1793861628.5380108,
-    "ast_hash": "719cdcc5c1dae086a1da33a80a2b9fa5",
+    "mtime": 1796717303.0255718,
+    "seen": 1796717466.015946,
+    "ast_hash": "85cf5ce6528fd1c9e752bb8a075901f3",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Mesolimbic_pathway.md": {
@@ -15,12 +15,6 @@
     "mtime": 1793694176.5617135,
     "seen": 1793861628.538027,
     "ast_hash": "31980175b6772da0cccdba7beba9feb1",
-    "semantic_hash": ""
-  },
-  "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Orgasm.md": {
-    "mtime": 1793694176.5619154,
-    "seen": 1793861628.538027,
-    "ast_hash": "ae57d1f90e3fcc92ac14071b9ad6045c",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Oxytocin.md": {
@@ -42,21 +36,21 @@
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Refractory_period_sex.md": {
-    "mtime": 1793694176.5635045,
-    "seen": 1793861628.538035,
-    "ast_hash": "a3c11bd42a1adbed1001bfb3fdab94bb",
+    "mtime": 1796717303.026157,
+    "seen": 1796717466.015998,
+    "ast_hash": "2849b48e52faf61335a88dae040dfe7d",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Sex_flush.md": {
-    "mtime": 1793694176.5643265,
-    "seen": 1793861628.538039,
-    "ast_hash": "4ef08b3f4dbb620b03bb1d433acc72f4",
+    "mtime": 1796717303.0259008,
+    "seen": 1796717466.016011,
+    "ast_hash": "623ff9a63ce582bf013587f11467e6bc",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Sexual_arousal.md": {
-    "mtime": 1793694176.5644019,
-    "seen": 1793861628.5380402,
-    "ast_hash": "5a0750079f7bf060e1f1962298d2bb5a",
+    "mtime": 1796718083.683391,
+    "seen": 1796718255.75674,
+    "ast_hash": "dd97599efbed9d84193e05b48a316a72",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Vasocongestion.md": {
@@ -84,9 +78,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/response.js": {
-    "mtime": 1793694176.571976,
-    "seen": 1793861628.5379682,
-    "ast_hash": "fdd3b4ef9fbf8fc2752d5c737e8d58b9",
+    "mtime": 1796717328.0564258,
+    "seen": 1796717466.015884,
+    "ast_hash": "db8fda7fc4e400698d40487c2ed2714b",
     "semantic_hash": ""
   },
   "README.md": {
@@ -156,15 +150,15 @@
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Ventral_tegmental_area.md": {
-    "mtime": 1793694176.5678048,
-    "seen": 1793861628.538053,
-    "ast_hash": "43a420626d1e887bb1f9fd70459ceab5",
+    "mtime": 1796717303.026661,
+    "seen": 1796717466.016073,
+    "ast_hash": "302561c2835c6bf26ac5bfc2cdde78fd",
     "semantic_hash": ""
   },
   "brain-system/research/RESPONSE.md": {
-    "mtime": 1793694176.570526,
-    "seen": 1793861628.5380569,
-    "ast_hash": "0baa45d7beaf713d7b302618f861a987",
+    "mtime": 1796718083.7192972,
+    "seen": 1796718255.7568,
+    "ast_hash": "d7ee214a2f8be5a049b100a6e4fedc46",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Autoreceptor.md": {
@@ -228,15 +222,15 @@
     "semantic_hash": ""
   },
   "brain-system/src/dopamine.js": {
-    "mtime": 1793790364.8458195,
-    "seen": 1793861628.537965,
-    "ast_hash": "54cdb8a5eb675919b9b0bf925936661a",
+    "mtime": 1796717328.0604067,
+    "seen": 1796717466.015878,
+    "ast_hash": "f0d8f5b5a2d15e5e1a32f7fe65fc2ca0",
     "semantic_hash": ""
   },
   "brain-system/src/main.js": {
-    "mtime": 1793967109.730783,
-    "seen": 1793967118.430031,
-    "ast_hash": "4c81c1ac3629b7e0a2ad58027fa7321b",
+    "mtime": 1796803490.5793066,
+    "seen": 1796803565.822211,
+    "ast_hash": "1344a29adf3bf902a5525a934d82928d",
     "semantic_hash": ""
   },
   "brain-system/src/renderer.js": {
@@ -246,33 +240,33 @@
     "semantic_hash": ""
   },
   "brain-system/src/shaders.js": {
-    "mtime": 1793968443.2611058,
-    "seen": 1793968451.249591,
-    "ast_hash": "59dba2cf94eaedcb3cbac522c9ab5878",
+    "mtime": 1796799740.349447,
+    "seen": 1796801253.655356,
+    "ast_hash": "38bdc799dcde81cc3792862edb8d31dc",
     "semantic_hash": ""
   },
   "brain-system/README.md": {
-    "mtime": 1793967273.7181232,
-    "seen": 1793967284.2117481,
-    "ast_hash": "64509eb5154fafdf15cdc905706a9483",
+    "mtime": 1796803507.7113264,
+    "seen": 1796803565.822252,
+    "ast_hash": "32a449956a8a461c21f783a9b042c3ca",
     "semantic_hash": ""
   },
   "brain-system/index.html": {
-    "mtime": 1793961658.0546114,
-    "seen": 1793961678.4952698,
-    "ast_hash": "37fb3f2efdfbb87379dc31b1739b1629",
+    "mtime": 1796802553.9135609,
+    "seen": 1796803565.8222551,
+    "ast_hash": "1d1c872e4480ddb73d0e1acbdd23dcbf",
     "semantic_hash": ""
   },
   "brain-system/src/ui.js": {
-    "mtime": 1793865584.742977,
-    "seen": 1793865592.282239,
-    "ast_hash": "afc294f5f5340909d465fdc8a769cef9",
+    "mtime": 1796802553.911972,
+    "seen": 1796803565.822227,
+    "ast_hash": "5e108dc801ab065549211f87535dd09f",
     "semantic_hash": ""
   },
   "brain-system/research/DOPAMINE.md": {
-    "mtime": 1793694176.5702252,
-    "seen": 1793861628.538056,
-    "ast_hash": "667895d466081b0fc47e2d46a4655fe9",
+    "mtime": 1796803507.7097116,
+    "seen": 1796803565.822465,
+    "ast_hash": "af29d227dba8d8407d8cf3b73fb39d55",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Action_potential.md": {
@@ -312,9 +306,9 @@
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Autonomic_nervous_system.md": {
-    "mtime": 1793694176.5547948,
-    "seen": 1793861628.537994,
-    "ast_hash": "b6e0e6c2a2602e11ce01b4ac5129780e",
+    "mtime": 1796717303.0269077,
+    "seen": 1796717466.015925,
+    "ast_hash": "1391c06c90e59c531e5ef1cb40f5ae18",
     "semantic_hash": ""
   },
   "brain-system/raw/en_wikipedia_org_api_rest_v1_page_html_Baroreflex.md": {
@@ -1008,9 +1002,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/clock.js": {
-    "mtime": 1793789381.8001215,
-    "seen": 1793861628.537964,
-    "ast_hash": "ac847be13b0658de09ffb0f93fe2c479",
+    "mtime": 1796717328.056767,
+    "seen": 1796717466.015876,
+    "ast_hash": "9592cdf60522530a6ffa691a8bf6c7b8",
     "semantic_hash": ""
   },
   "brain-system/src/safety.js": {
@@ -1026,15 +1020,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/sim/kernel.js": {
-    "mtime": 1793802341.487555,
-    "seen": 1793861628.537974,
-    "ast_hash": "bc2f3ae98af6404798fc4bc63077043c",
-    "semantic_hash": ""
-  },
-  "brain-system/src/sim/orgasm-adapter.js": {
-    "mtime": 1793789381.9168394,
-    "seen": 1793861628.537974,
-    "ast_hash": "fb23f046aed3888d3d998f625f493682",
+    "mtime": 1796717328.0601323,
+    "seen": 1796717466.01589,
+    "ast_hash": "c781c7065ae548dd7768810cb18f512f",
     "semantic_hash": ""
   },
   "brain-system/src/statetex.js": {
@@ -1044,9 +1032,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/ui-body.js": {
-    "mtime": 1793961610.2455995,
-    "seen": 1793961618.41759,
-    "ast_hash": "bbed701ed6fdcf6dd74a9975798f3323",
+    "mtime": 1796717328.0589128,
+    "seen": 1796717466.0158951,
+    "ast_hash": "9f7b4a4cac55ecdea6a2e736019b0cbc",
     "semantic_hash": ""
   },
   "brain-system/test/clock.test.mjs": {
@@ -1056,9 +1044,9 @@
     "semantic_hash": ""
   },
   "brain-system/test/dopamine.test.mjs": {
-    "mtime": 1793789302.9612195,
-    "seen": 1793861628.537981,
-    "ast_hash": "1d802278bd266cf76ee1c56850b7a767",
+    "mtime": 1796717328.0621986,
+    "seen": 1796717466.015904,
+    "ast_hash": "262465759c2606f3a76898302baba09a",
     "semantic_hash": ""
   },
   "brain-system/test/geometry-brain.test.mjs": {
@@ -1067,22 +1055,10 @@
     "ast_hash": "9381c8616192cdc3a1ed3f822324362b",
     "semantic_hash": ""
   },
-  "brain-system/test/golden/orgasm-legacy.json": {
-    "mtime": 1793861625.6298146,
-    "seen": 1793861628.537984,
-    "ast_hash": "09fba4bdf9c31af336a15bf8e01563cf",
-    "semantic_hash": ""
-  },
   "brain-system/test/hud-static.test.mjs": {
-    "mtime": 1793694176.5737298,
-    "seen": 1793861628.537984,
-    "ast_hash": "d5f1a7fd9f0e9fbf7b450f8f153ffc3a",
-    "semantic_hash": ""
-  },
-  "brain-system/test/orgasm-regression.test.mjs": {
-    "mtime": 1793789412.850733,
-    "seen": 1793861628.537986,
-    "ast_hash": "fe3fbc3f50eecbf4f207395daccac9cd",
+    "mtime": 1796801743.7993777,
+    "seen": 1796803565.822241,
+    "ast_hash": "b6e739bcf710d4f9277e3f326655e2fa",
     "semantic_hash": ""
   },
   "brain-system/test/safety.test.mjs": {
@@ -1098,9 +1074,9 @@
     "semantic_hash": ""
   },
   "brain-system/research/ANALYSIS.md": {
-    "mtime": 1793967273.7204826,
-    "seen": 1793967284.2118368,
-    "ast_hash": "a7d58bbaa9e468d61f5664e1d02fced7",
+    "mtime": 1796803507.7077198,
+    "seen": 1796803565.822463,
+    "ast_hash": "96c1ef02ff513b641e2153f46f5a169c",
     "semantic_hash": ""
   },
   "brain-system/src/body/generate.js": {
@@ -1140,9 +1116,9 @@
     "semantic_hash": ""
   },
   "brain-system/test/determinism.test.mjs": {
-    "mtime": 1793791954.4528034,
-    "seen": 1793861628.537981,
-    "ast_hash": "55e3dd71924cf33205a1b22a96fb9a2c",
+    "mtime": 1796717328.060901,
+    "seen": 1796717466.015903,
+    "ast_hash": "4916521897c3552f1b477afbc9aab49a",
     "semantic_hash": ""
   },
   "brain-system/test/brainnet.test.mjs": {
@@ -1152,15 +1128,15 @@
     "semantic_hash": ""
   },
   "brain-system/src/sim/scenarios.js": {
-    "mtime": 1793800926.1482587,
-    "seen": 1793861628.537976,
-    "ast_hash": "dc61aa7e555cb56cf03eb50e39cfe33e",
+    "mtime": 1796717328.0630207,
+    "seen": 1796717466.015892,
+    "ast_hash": "e73d2075c695b347be2875150bd92e4e",
     "semantic_hash": ""
   },
   "brain-system/test/scenarios.test.mjs": {
-    "mtime": 1793800926.1484778,
-    "seen": 1793861628.5379882,
-    "ast_hash": "da44b84c785c282dffa400dc14859cf4",
+    "mtime": 1796717328.0625167,
+    "seen": 1796717466.015914,
+    "ast_hash": "1e590b914f9e1bee3655567456395884",
     "semantic_hash": ""
   },
   "brain-system/tsconfig.json": {
@@ -1170,9 +1146,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/sim/contracts.d.ts": {
-    "mtime": 1793802341.4877791,
-    "seen": 1793861628.537971,
-    "ast_hash": "9f2d3759325a3d0c843c03ada9d93509",
+    "mtime": 1796717328.0595279,
+    "seen": 1796717466.015887,
+    "ast_hash": "33d232b9c8d7788817b4ea51987f47d0",
     "semantic_hash": ""
   },
   "brain-system/test/budget.test.mjs": {
@@ -1182,15 +1158,15 @@
     "semantic_hash": ""
   },
   "brain-system/src/sim/endocrine.js": {
-    "mtime": 1793801048.607182,
-    "seen": 1793861628.537971,
-    "ast_hash": "ba9c96a226d70c99c342d99d80090d7f",
+    "mtime": 1796717328.0592146,
+    "seen": 1796717466.015887,
+    "ast_hash": "f446770818d8537b2f2abdc2f2e0dafe",
     "semantic_hash": ""
   },
   "brain-system/src/sim/autonomic.js": {
-    "mtime": 1793962800.4694014,
-    "seen": 1793962808.5773928,
-    "ast_hash": "5b8ff4678d33e50fef95a7aaa2a5f403",
+    "mtime": 1796717328.061221,
+    "seen": 1796717466.015886,
+    "ast_hash": "4585e3b0d0c476e4d72e298cdde0c30d",
     "semantic_hash": ""
   },
   "brain-system/test/endocrine.test.mjs": {
@@ -1212,9 +1188,9 @@
     "semantic_hash": ""
   },
   "brain-system/test/autonomic.test.mjs": {
-    "mtime": 1793960869.8881595,
-    "seen": 1793960879.2760499,
-    "ast_hash": "773bbaadb0264746cc586f15cb9c94c7",
+    "mtime": 1796717328.0635333,
+    "seen": 1796717466.015899,
+    "ast_hash": "2682f007670838cd86ed5666689da2bb",
     "semantic_hash": ""
   },
   "brain-system/test/immune.test.mjs": {
@@ -1265,16 +1241,10 @@
     "ast_hash": "430cc9bb2bf575d3db5097e468c889d2",
     "semantic_hash": ""
   },
-  "brain-system/test/orgasm-switched.test.mjs": {
-    "mtime": 1793960869.8884943,
-    "seen": 1793960879.2760692,
-    "ast_hash": "13fa28c26f8267d8c6611e37677f5a16",
-    "semantic_hash": ""
-  },
   "brain-system/src/sim/runtime.js": {
-    "mtime": 1793861625.628391,
-    "seen": 1793861628.537975,
-    "ast_hash": "1ea8bacac5caf38f9914f080a215734b",
+    "mtime": 1796717328.0614512,
+    "seen": 1796717466.015892,
+    "ast_hash": "7d0aa5d3a90faa5e86c9b0c244b55c4b",
     "semantic_hash": ""
   },
   "brain-system/src/wiring.js": {
@@ -1284,21 +1254,21 @@
     "semantic_hash": ""
   },
   "brain-system/test/runtime.test.mjs": {
-    "mtime": 1793861625.6300497,
-    "seen": 1793861628.537987,
-    "ast_hash": "af0855a93fc2218bc2885a95ba77c98c",
+    "mtime": 1796717328.0632627,
+    "seen": 1796717466.015913,
+    "ast_hash": "d022c16b4b7017ff3ce1e18807692046",
     "semantic_hash": ""
   },
   "brain-system/src/ui-simple.js": {
-    "mtime": 1793961610.2451222,
-    "seen": 1793961618.417591,
-    "ast_hash": "62f9e08a69694488525be70b6b973bb4",
+    "mtime": 1796801860.0842023,
+    "seen": 1796803565.822227,
+    "ast_hash": "934600e5044478d598adcf6421d8736b",
     "semantic_hash": ""
   },
   "brain-system/test/hud-simple.test.mjs": {
-    "mtime": 1793962236.3966587,
-    "seen": 1793962237.372875,
-    "ast_hash": "123ec625bd0d06d1232150c06fa529fd",
+    "mtime": 1796717328.0616522,
+    "seen": 1796717466.015908,
+    "ast_hash": "c551f70a435dc42815a1d6f95bf5474b",
     "semantic_hash": ""
   },
   "brain-system/research/BODY-FORM.md": {
@@ -1320,15 +1290,15 @@
     "semantic_hash": ""
   },
   "brain-system/research/HEART.md": {
-    "mtime": 1793957151.9191203,
-    "seen": 1793957191.1373062,
-    "ast_hash": "3471bb81fb0bbb1831081493d1f32db1",
+    "mtime": 1796717418.749213,
+    "seen": 1796717466.0160792,
+    "ast_hash": "cff94c381c9a03f65eb04043d4ab322b",
     "semantic_hash": ""
   },
   "brain-system/src/heart.js": {
-    "mtime": 1793951196.7412293,
-    "seen": 1793951204.1677802,
-    "ast_hash": "18848f20cd86d213de0ef2cc1e49f9b7",
+    "mtime": 1796717328.058352,
+    "seen": 1796717466.0158799,
+    "ast_hash": "1fb5ed2bb2ba0910d86c704ec8f5f5e4",
     "semantic_hash": ""
   },
   "brain-system/test/heart.test.mjs": {
@@ -1380,9 +1350,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/camera-controls.js": {
-    "mtime": 1793948903.6226292,
-    "seen": 1793948911.792316,
-    "ast_hash": "7c51091f4b752b8f403c2e922a806e7e",
+    "mtime": 1796801852.9902763,
+    "seen": 1796803565.8222022,
+    "ast_hash": "a2653546e514b7afa94c2794d3be817a",
     "semantic_hash": ""
   },
   "brain-system/test/camera.test.mjs": {
@@ -1392,9 +1362,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/heart-ui.js": {
-    "mtime": 1793956766.853952,
-    "seen": 1793956774.184181,
-    "ast_hash": "4f37a87d8e7ff186e43f0488d7f6d095",
+    "mtime": 1796802323.1139176,
+    "seen": 1796803565.822207,
+    "ast_hash": "2d7b330b2f27519fdcc55a9dfda984f8",
     "semantic_hash": ""
   },
   "brain-system/test/heart-detail.test.mjs": {
@@ -1416,9 +1386,9 @@
     "semantic_hash": ""
   },
   "brain-system/research/LUNGS.md": {
-    "mtime": 1793968700.6900883,
-    "seen": 1793969920.6010082,
-    "ast_hash": "994803005245aae0688a6b3d96a10cfa",
+    "mtime": 1796717418.7485929,
+    "seen": 1796717466.01608,
+    "ast_hash": "ea0cb7182aa9b08b7f49d34f2f572175",
     "semantic_hash": ""
   },
   "brain-system/src/body/airway-tree.js": {
@@ -1455,6 +1425,78 @@
     "mtime": 1793967025.4441047,
     "seen": 1793967033.16695,
     "ast_hash": "02cc812e946dcd6c1d45283689672723",
+    "semantic_hash": ""
+  },
+  "brain-system/src/sim/pleasure-adapter.js": {
+    "mtime": 1796717328.0606802,
+    "seen": 1796717466.0158908,
+    "ast_hash": "c260af474b095c80b8610ed04a546285",
+    "semantic_hash": ""
+  },
+  "brain-system/test/golden/pleasure-legacy.x64.json": {
+    "mtime": 1796718058.1153839,
+    "seen": 1796718255.7565498,
+    "ast_hash": "117fc2af6ab6e9935463369fa9d629df",
+    "semantic_hash": ""
+  },
+  "brain-system/test/pleasure-regression.test.mjs": {
+    "mtime": 1796717365.7373421,
+    "seen": 1796717466.0159118,
+    "ast_hash": "ac39ae9ce2b80d757891c831b5ed5041",
+    "semantic_hash": ""
+  },
+  "brain-system/test/pleasure-switched.test.mjs": {
+    "mtime": 1796717328.0645397,
+    "seen": 1796717466.0159118,
+    "ast_hash": "b1970a9bc8fb1954bc70bf686c017c36",
+    "semantic_hash": ""
+  },
+  "brain-system/docs/ARCHITECTURE.md": {
+    "mtime": 1796717268.1408105,
+    "seen": 1796717466.015918,
+    "ast_hash": "8cde62c2f96ba3c088534a94ab780caa",
+    "semantic_hash": ""
+  },
+  "brain-system/docs/DEVELOPER_PROMPT.md": {
+    "mtime": 1796717268.143022,
+    "seen": 1796717466.0159192,
+    "ast_hash": "6137526e8a126974579b6ee6f593e364",
+    "semantic_hash": ""
+  },
+  "brain-system/docs/IMPLEMENTATION.md": {
+    "mtime": 1796717268.1423297,
+    "seen": 1796717466.0159192,
+    "ast_hash": "fed2be6e482970cbf9659b7595118a1a",
+    "semantic_hash": ""
+  },
+  "brain-system/raw/REDACTIONS.md": {
+    "mtime": 1796717303.0455341,
+    "seen": 1796717466.0159209,
+    "ast_hash": "ea7fbb0ccb2e2ea461adfa0fe94e07f6",
+    "semantic_hash": ""
+  },
+  "brain-system/test/golden/pleasure-legacy.arm64.json": {
+    "mtime": 1796718009.9965632,
+    "seen": 1796718255.7565482,
+    "ast_hash": "c48525d241d3d395cd2395b8fb24cf7d",
+    "semantic_hash": ""
+  },
+  "brain-system/src/i18n.js": {
+    "mtime": 1796802577.7528832,
+    "seen": 1796803565.82221,
+    "ast_hash": "c3e54d0bed2bf744f0b6baf5f842e09d",
+    "semantic_hash": ""
+  },
+  "brain-system/src/i18n-ru.js": {
+    "mtime": 1796803391.6924665,
+    "seen": 1796803565.8222091,
+    "ast_hash": "d6f2bc075f6f57926d4485e8070b0516",
+    "semantic_hash": ""
+  },
+  "brain-system/test/i18n.test.mjs": {
+    "mtime": 1796803526.007003,
+    "seen": 1796803565.822242,
+    "ast_hash": "5b095702536665a865062fd601464663",
     "semantic_hash": ""
   }
 }

@@ -1,6 +1,6 @@
 // Simulation clock (research/ANALYSIS.md A.4, §11.7, B.4): the sole owner of kh, the clock rate in
 // human seconds per screen second. Sources in priority order: user lock › scenario delegate (the
-// orgasm scenario's own clock, used verbatim and exempt from slew and range, §11.14, B.13) ›
+// pleasure scenario's own clock, used verbatim and exempt from slew and range, §11.14, B.13) ›
 // scenario keyframes (§12.4) › adaptive rule (A.4). Every other source moves kh in log space at no
 // more than PARAMS.slew decades per screen second (a LogRamp, so log-time playback emerges), and a
 // falling target (a keyframe window or an anticipated stimulus) is approached so that kh lands on
@@ -95,7 +95,7 @@ export class SimClock {
       : null;
   }
 
-  // Exempt source used verbatim (orgasm scenario only, B.13); null releases it.
+  // Exempt source used verbatim (pleasure scenario only, B.13); null releases it.
   delegate(fn) { this.delegateFn = typeof fn === 'function' ? fn : null; }
 
   // Target from the kernel's layer activity (A.4 adaptive rule).

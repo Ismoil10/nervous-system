@@ -377,7 +377,7 @@
             <label class="radio"><input type="radio" name="scenario" id="scenario-meal" value="meal"><span>Eating a meal</span></label>
             <label class="radio"><input type="radio" name="scenario" id="scenario-stressor" value="stressor"><span>Acute stressor</span></label>
             <label class="radio"><input type="radio" name="scenario" id="scenario-infection" value="infection"><span>Infection and fever</span></label>
-            <label class="radio"><input type="radio" name="scenario" id="scenario-orgasm" value="orgasm"><span>Orgasm – dopamine</span></label>
+            <label class="radio"><input type="radio" name="scenario" id="scenario-pleasure" value="pleasure"><span>Pleasure – dopamine</span></label>
             <div class="radio-sep" role="presentation"></div>
             <label class="radio"><input type="radio" name="scenario" id="scenario-valsalva" value="valsalva"><span>Valsalva manoeuvre</span></label>
             <label class="radio"><input type="radio" name="scenario" id="scenario-coldFace" value="coldFace"><span>Cold face immersion</span></label>
@@ -396,7 +396,7 @@
             <div class="scrub-meta"><span id="scn-stage">—</span><span id="scn-time"></span></div>
           </div>
           <p id="scn-seed" class="note" hidden></p>
-          <div id="scn-orgasm" class="orgasm-block" hidden>
+          <div id="scn-pleasure" class="pleasure-block" hidden>
             <div class="seg" role="group" aria-label="Mode">
               <button type="button" id="mode-demo" class="active" aria-pressed="true">Demo</button>
               <button type="button" id="mode-manual" aria-pressed="false">Manual</button>
@@ -427,7 +427,7 @@
               <input id="tref" type="range" min="0" max="1000" step="1" value="496" aria-valuetext="15 min">
             </div>
             <div class="field">
-              <label for="hypothesis" class="field-head">Post-orgasm accumbens dopamine</label>
+              <label for="hypothesis" class="field-head">Post-climax accumbens dopamine</label>
               <select id="hypothesis">
                 <option value="sustained" selected>Sustained above rest (default; model choice)</option>
                 <option value="dip">Serotonergic dip below rest (rat, inferred from Lorrain et al. 1997, 1999)</option>
@@ -444,7 +444,7 @@
               <label class="check"><input id="hyp-pulse" type="checkbox"> Pulse-locked climax dopamine (hypothesis)</label>
               <label class="check"><input id="hyp-prolactin" type="checkbox"> Prolactin brake on mesolimbic dopamine (speculative)</label>
               <label class="check"><input id="hyp-kappa" type="checkbox" checked> κ-opioid feedback (hypothesis)</label>
-              <label class="check"><input id="hyp-tida" type="checkbox" checked> Tuberoinfundibular withdrawal at orgasm (assumption)</label>
+              <label class="check"><input id="hyp-tida" type="checkbox" checked> Tuberoinfundibular withdrawal at climax (assumption)</label>
               <label class="check"><input id="hyp-satiety" type="checkbox"> Session satiety (rat)</label>
               <button type="button" id="hyp-novel" disabled>Novel stimulus</button>
               <label class="check"><input id="hyp-imaging" type="checkbox"> Imaging overlay: blood flow, not dopamine</label>
@@ -580,7 +580,7 @@
             <div id="kernel-ms-row" hidden><dt>Model time per frame</dt><dd id="kernel-ms">—</dd></div>
             <div id="clock-limited-row" hidden><dt>Clock lowered by budget</dt><dd id="clock-limited">—</dd></div>
             <div><dt>Render resolution</dt><dd id="res">—</dd></div>
-            <div><dt>GPU</dt><dd id="gpu">—</dd></div>
+            <div><dt>GPU</dt><dd id="gpu" data-i18n="off">—</dd></div>
             <div id="gpu-ms-row" hidden><dt>GPU time</dt><dd id="gpu-ms">—</dd></div>
           </dl>
           <div class="field perf-quality">
@@ -741,7 +741,7 @@
         disabled network fades to a grey ghost.
       </p>
       <p>
-        In the orgasm scenario, warm amber lanterns are released dopamine in each terminal field
+        In the pleasure scenario, warm amber lanterns are released dopamine in each terminal field
         (rat-calibrated model), and amber threads are the dopamine pathways. Faint tints show
         modulator tone on its source nucleus:
       </p>
@@ -793,7 +793,7 @@
       <ul class="keys">
         <li><kbd>B</kbd> brain only or whole body · <kbd>L</kbd> lock the clock · <kbd>[</kbd> <kbd>]</kbd> clock one decade slower or faster</li>
         <li><kbd>Enter</kbd> fire the stimulus (focus in Stimulus) · <kbd>Esc</kbd> cancel picking or close</li>
-        <li>Orgasm scenario: hold <kbd>Space</kbd> or the Stimulate button to stimulate (switches to Manual mode); <kbd>D</kbd> distract</li>
+        <li>Pleasure scenario: hold <kbd>Space</kbd> or the Stimulate button to stimulate (switches to Manual mode); <kbd>D</kbd> distract</li>
         <li><kbd>P</kbd> pause · <kbd>V</kbd> cycle view · <kbd>H</kbd> hide HUD · <kbd>F</kbd> fullscreen · <kbd>I</kbd> About</li>
         <li>Drag to rotate; scroll or pinch to zoom</li>
       </ul>

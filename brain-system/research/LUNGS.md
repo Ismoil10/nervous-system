@@ -28,7 +28,7 @@ test; [model] a design value of this project; conf. high, medium or low.
   (τ 600 s at rest); `pao2 = 95 − 1.25 (paco2 − 40)`. The slope 1.25 is 1/R with R = 0.8, the
   alveolar gas equation, with a fixed A–a gradient of 5 mmHg. RSA follows `respPhase` and `vt`.
 - **Measured** (kernel probe, all networks on, seed 1): in the `stressor` scenario (0–1,500 s) and
-  the `orgasm` scenario, `rr` 14.0, `vt` 0.50, `ve` 7.0, PaCO₂ 40.0 and PaO₂ 95.0 throughout.
+  the `pleasure` scenario, `rr` 14.0, `vt` 0.50, `ve` 7.0, PaCO₂ 40.0 and PaO₂ 95.0 throughout.
   **Nothing drives breathing from emotion or arousal.** In Pleasure the monitor's RESP number comes
   from `response.js` (14 + ΔRR·h, through the adapter), while `RespTrace`'s amplitude uses the
   kernel's `vt` (0.5): the rate and the depth come from two models.
@@ -472,7 +472,7 @@ That is two new numbers at most.
    adds ≈ 1 × VT on top of a breath, then a pause of about one cycle.
 5. **Derived variables:** `spo2`, `phA` and `etco2` (§4.2–4.3), and an instantaneous lung volume
    above FRC on the display-side breath clock.
-6. **Golden traces:** rest stays identical. The `stressor` and `orgasm` traces that include `rr`
+6. **Golden traces:** rest stays identical. The `stressor` and `pleasure` traces that include `rr`
    will change by design and need a recorded re-baseline.
 
 ## 9. Budgets (to measure when built)
@@ -543,12 +543,12 @@ link, tests. The order puts first the organs whose dynamics the simulation alrea
   lung-and-blood pool (share 0.6, τ 60 s) and the tissue pool (τ 600 s), both ∝ V̇A₀/V̇A. The awake CO₂
   response below eupnoea is flat (0.5 L/min per mmHg).
 - **Behavioural drive:** the rate is 14 × (1 + 0.30·u) × (1 − 0.25·c) + 13·h. u is the stressor
-  input, h the arousal drive of the orgasm adapter's record, c the HUD's `relax` (Calm). Stress adds
+  input, h the arousal drive of the pleasure adapter's record, c the HUD's `relax` (Calm). Stress adds
   20 % of V̇A₀, arousal 3·h⁴·V̇A₀. VT = V̇A/f + VD. Through a breath-hold the drive is held, so
   breathing resumes at its depth.
 - **The record with every network on:** the respiratory layer now reads the arousal drive and the
   breath-hold; the rest of the CV layer still ignores the record, and the HUD keeps the legacy vitals.
-  `test/autonomic.test.mjs` and `test/orgasm-switched.test.mjs` were changed to match.
+  `test/autonomic.test.mjs` and `test/pleasure-switched.test.mjs` were changed to match.
 - **Derived values:** `phA` (acute Henderson–Hasselbalch), `sao2` (Severinghaus 1979 with the
   temperature, pH and CO₂ shift), `etco2` = PaCO₂ − 3, `sighRate` (12/h, ×2 in a full stressor);
   `relax` is an input.
@@ -576,7 +576,7 @@ run, not 25–30), because the climax is short and the fast pool needs about a m
   the mediastinum and heart take 0.35 of the descent; the abdominal viscera are carried down (0.8, to
   0 at z −720) and the abdominal wall moves out. Trunk stars only, not the limbs. Each star's flux is
   divided by its craniocaudal stretch. Reduced motion sends zero excursion. Breathing does not use
-  `uMotion`, which the orgasm scenario turns off for the limbs.
+  `uMotion`, which the pleasure scenario turns off for the limbs.
 - **Airflow front:** a band in the volume coordinate, σ = 0.03·s (≥ 1 mL; a ring about 5 mm deep in
   the trachea), followed by a dim trail 1.5 σ behind it. The trachea's light swings ≤ 8 % (tested);
   the global mean is given back too. Gain 0.6.

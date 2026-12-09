@@ -1,5 +1,5 @@
-// Orgasm scenario adapter (research/ANALYSIS.md §11.14, B.4, B.13): wraps the legacy ResponseModel
-// and DopamineModel so that the orgasm scenario runs inside the Brain System frame loop.
+// Pleasure scenario adapter (research/ANALYSIS.md §11.14, B.4, B.13): wraps the legacy ResponseModel
+// and DopamineModel so that the pleasure scenario runs inside the Brain System frame loop.
 //
 //   clock(dtS)            the SimClock delegate: ResponseModel.stepClock(dtS), the scenario's own
 //                         kh of this frame, verbatim (0 in an ONSET with T_pre = 0, DOPAMINE.md §9.3)
@@ -13,7 +13,7 @@
 //
 // With all networks on, every ResponseModel and DopamineModel state equals the legacy update(dt)
 // path at every human substep for the same frame times and seed (A.8 #21;
-// test/orgasm-regression.test.mjs). After each substep the adapter steps the dopamine layer (the
+// test/pleasure-regression.test.mjs). After each substep the adapter steps the dopamine layer (the
 // onStep wiring of main.js L90 moves here, B.5) and appends one command record
 // { tH, cmdSym, cmdVag, cmdSacral, apnoea, omega } to `commands`, which the kernel's CV layer reads
 // zero-order hold by tH (B.6). Outside the scenario both models stay at rest (B.13).
@@ -27,7 +27,7 @@ export const PARAMS = {
   // largest legacy recovery kh (30 h / 20 s = 5,400); the rest is room for a kernel backlog (§11.14) [model].
   ringCapacity: 4096,
   // Phase ids for which `climax` is true (B.13; the post-port phase id 'onset', DOPAMINE.md §9.8).
-  climaxPhases: ['onset', 'orgasm'],
+  climaxPhases: ['onset', 'pleasure'],
   // Basal values while neuroendocrine is off: prolactin R and oxytocin O are relative surges, 0 at rest (§11.14).
   basalR: 0,
   basalO: 0,
@@ -85,7 +85,7 @@ export class CommandRing {
   }
 }
 
-export class OrgasmAdapter {
+export class PleasureAdapter {
   constructor(response, dopamine) {
     this.response = response;
     this.dopamine = dopamine;
@@ -99,7 +99,7 @@ export class OrgasmAdapter {
     response.onStep = (h, prev) => this._substep(h, prev);
   }
 
-  // B.13: reset both models with the seeded stream and apply the scn-orgasm settings.
+  // B.13: reset both models with the seeded stream and apply the scn-pleasure settings.
   start({ mode, profile, tref, hypothesis, seed = 1 } = {}) {
     const r = this.response, d = this.dopamine;
     r.setSeed(seed);

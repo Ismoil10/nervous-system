@@ -9,7 +9,7 @@
 //    HR → IHR, pupils → 5.0 mm, no light reflex, no SCR; the baroreceptor afferents open) and basal
 //    replacement for the hormone this module reads (the adrenaline β1 term follows g.neuroendocrine).
 // 5. Brain-only mode freezes the body state; whole body restores the resting state.
-// 6. Interventions (§7.11), orgasm commands in switched modes only (§11.14), thermoregulation (§7.10).
+// 6. Interventions (§7.11), pleasure commands in switched modes only (§11.14), thermoregulation (§7.10).
 // 7. Determinism: the same seed under two frame-rate schedules gives max |Δ| = 0 (A.8 #25).
 
 import { test, describe } from 'node:test';
@@ -283,7 +283,7 @@ describe('brain-only mode (A.5, §11.10 rule 5)', () => {
   });
 });
 
-// --- 6. Interventions, orgasm commands, thermoregulation ---
+// --- 6. Interventions, pleasure commands, thermoregulation ---
 describe('interventions (§7.11, §11.12)', () => {
   const run = (p, T = 120) => { const k = kernel(); k.setIntervention(p, 0.5); k.advanceTo(T); return k; };
 
@@ -368,7 +368,7 @@ describe('respiratory sinus arrhythmia (§7.8; §12.20 row 27, V13)', () => {
   });
 });
 
-describe('orgasm command record (§11.14)', () => {
+describe('pleasure command record (§11.14)', () => {
   const recs = [{ tH: 0, cmdSym: 0, cmdVag: 0, cmdSacral: 0, apnoea: false, omega: 0 },
     { tH: 2, cmdSym: 1, cmdVag: 1, cmdSacral: 0.8, apnoea: true, omega: 0.5 }];
   // The respiratory layer reads the record's arousal drive and breath-hold with every network on

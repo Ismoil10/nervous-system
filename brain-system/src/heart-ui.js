@@ -9,6 +9,7 @@
 // in the Stars style, the fine anatomy it does not draw, are skipped.
 
 import { MM } from './anatomy.js';
+import { sourceText, flush } from './i18n.js';
 import { HEART_DEPTH, HEART_SECTION, HEART_FORM, PART, labelOf } from './body/heart-form.js';
 
 // front: mm of the front-most bias; press*: the touch long press (hold, slop, label lift above the
@@ -123,7 +124,7 @@ export class HeartUi {
   }
   showLabel(text, x, y) {
     const t = this.tip;
-    if (t.textContent !== text) t.textContent = text;
+    if (sourceText(t) !== text) { t.textContent = text; flush(); }   // measured below in its shown language
     t.hidden = false;
     const w = t.offsetWidth || 0, vw = this.doc.defaultView?.innerWidth ?? 1e9;
     const left = x + 16 + w > vw - 8 ? x - 12 - w : x + 16;

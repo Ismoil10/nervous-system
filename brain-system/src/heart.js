@@ -1,6 +1,6 @@
 // @ts-check
 // Heart beat (research/HEART.md §3–§5). The physiology simulation (sim/autonomic.js, the legacy
-// orgasm envelope) sets the rate, its beat-to-beat variation and the contractility; this module
+// pleasure envelope) sets the rate, its beat-to-beat variation and the contractility; this module
 // turns them into beats: the sinus pacemaker's firings, the intervals of each beat, the atrial and
 // ventricular volume curves (Wiggers), a schematic ECG for the HUD, and the uniforms of the body
 // shader (BODY_VS uHeart*). Pure and DOM-free, so it also runs in Node tests.

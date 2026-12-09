@@ -1,7 +1,8 @@
 // Static HUD checks (ANALYSIS.md B.14 hud-static): parses index.html without a DOM library and
 // checks the dropdown heading rule (one title, at most one short chip, a chevron, nothing between
 // the heading and the body), the A.7 titles, the B.10 element ids and their placement, and that no
-// project text file contains Cyrillic or Uzbek-specific characters. It also loads ui.js and
+// project text file contains Cyrillic or Uzbek-specific characters (apart from the Russian interface
+// table, src/i18n-ru.js). It also loads ui.js and
 // ui-body.js in Node (no DOM at import time) and checks their label tables and formatters.
 
 import { test } from 'node:test';
@@ -163,7 +164,7 @@ test('B.10 controls exist inside their dropdowns', () => {
   inDrop('interventions', ['intervention', 'sci-level', 'sci-type', 'sci-phase', 'nerve', 'nerve-day', 'vns']);
   inDrop('stimulus', ['sens-sense', 'sens-mode', 'sens-intensity', 'sens-duration', 'sens-side', 'sens-pick', 'sens-site',
     'sens-deliver', 'sens-site-info', 'sens-psi', 'sens-repeat', 'sens-interval', 'sens-clear']);
-  inDrop('scenarios', ['scenario', 'scn-play', 'scn-stop', 'scn-restart', 'scn-repeat', 'scn-progress', 'scn-orgasm']);
+  inDrop('scenarios', ['scenario', 'scn-play', 'scn-stop', 'scn-restart', 'scn-repeat', 'scn-progress', 'scn-pleasure']);
   inDrop('time', ['time-auto', 'time-preset', 'time-rate', 'time-readout', 'time-human', 'time-pause']);
   inDrop('brainsys', ['arousal-state', 'ov-thalamocortical', 'ov-networks']);
   inDrop('views', ['view', 'view-skeleton', 'view-receptors', 'view-labels']);
@@ -174,12 +175,12 @@ test('B.10 controls exist inside their dropdowns', () => {
   assert.equal(el('scn-progress').attrs.role, 'slider');
 });
 
-test('the orgasm controls moved to Scenarios with their ids unchanged', () => {
-  const block = el('scn-orgasm');
+test('the pleasure controls moved to Scenarios with their ids unchanged', () => {
+  const block = el('scn-pleasure');
   for (const id of ['mode-demo', 'mode-manual', 'stim-level', 'stim-val', 'profile', 'tref', 'tref-val', 'hypothesis']) {
-    assert.ok(contains(block, el(id)), `#${id} inside #scn-orgasm`);
+    assert.ok(contains(block, el(id)), `#${id} inside #scn-pleasure`);
   }
-  // Stimulate and Distract appear only while the orgasm scenario runs (B.5); ui.js reveals them.
+  // Stimulate and Distract appear only while the pleasure scenario runs (B.5); ui.js reveals them.
   assert.ok('hidden' in el('stimulate').attrs);
   assert.ok('hidden' in el('distract').attrs);
   assert.ok('hidden' in el('arousal-meter').attrs);
@@ -201,7 +202,7 @@ test('labels follow A.3.5, A.6 and §13.13', async () => {
   const radioLabels = all(el('scenario'), (n) => has(n, 'radio')).map((n) => clean(text(n)));
   assert.deepEqual(radioLabels, ui.SCENARIOS.map((s) => s.label));
   assert.deepEqual(radioLabels.slice(0, 9), ['Touching a hot object', 'Sudden loud sound', 'Bright light', 'Knee jerk',
-    'Standing up', 'Eating a meal', 'Acute stressor', 'Infection and fever', 'Orgasm – dopamine']);
+    'Standing up', 'Eating a meal', 'Acute stressor', 'Infection and fever', 'Pleasure – dopamine']);
   for (const s of ui.SCENARIOS) assert.equal(el(`scenario-${s.id}`).attrs.value, s.id);
 
   const senses = kids(el('sens-sense')).map((n) => n.attrs.value);
@@ -273,7 +274,7 @@ test('ui.js and ui-body.js load without a DOM; formatters follow A.4 and §13.13
   assert.deepEqual(ui.vitalTags('brain', off), {});
   assert.equal(ui.scenarioAvailability('hotObject', 'brain', off), 'Needs the body');
   assert.equal(ui.scenarioAvailability('loudSound', 'brain', off), '');
-  assert.equal(ui.scenarioAvailability('orgasm', 'brain', off), '');
+  assert.equal(ui.scenarioAvailability('pleasure', 'brain', off), '');
   assert.equal(ui.scenarioAvailability('coldFace', 'body', off), 'Needs the autonomic network');
 });
 
@@ -310,8 +311,11 @@ test('no Cyrillic or Uzbek-specific characters in project text files', () => {
   // code points so this file stays free of them.
   const cp = (x) => String.fromCodePoint(x);
   const BAD = new RegExp(`[${cp(0x400)}-${cp(0x52f)}${cp(0x2bb)}${cp(0x2bc)}]`, 'u');
-  // The spec line that states this rule names the two characters; it is the only allowed use.
-  const ALLOWED = (file, line) => file.startsWith('research/') && /Uzbek-specific/.test(line);
+  // Allowed: the spec line that states this rule (it names the two characters), and the Russian
+  // interface table (user decision, 9 December 2026), which holds Cyrillic but not the Uzbek letters.
+  const UZ = new RegExp(`[${cp(0x2bb)}${cp(0x2bc)}]`, 'u');
+  const ALLOWED = (file, line) => (file.startsWith('research/') && /Uzbek-specific/.test(line))
+    || (file === 'src/i18n-ru.js' && !UZ.test(line));
   const offenders = [];
   const visit = (dir) => {
     for (const name of readdirSync(dir)) {

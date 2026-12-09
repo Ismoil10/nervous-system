@@ -1,8 +1,8 @@
 // Entry point (research/ANALYSIS.md B.5 main.js row, B.6, B.9–B.13): hardware detection, brain and
 // body generation, the frame loop, picking, views and the HUD wiring. The DOM-free part of the loop
-// lives in src/sim/runtime.js: SimClock owns kh and hands it to the orgasm scenario's own clock
-// through the delegate; OrgasmAdapter advances the response and dopamine models over the clock's
-// human interval; the Kernel (all seven network plugins, the adapter's command ring as its orgasm
+// lives in src/sim/runtime.js: SimClock owns kh and hands it to the pleasure scenario's own clock
+// through the delegate; PleasureAdapter advances the response and dopamine models over the clock's
+// human interval; the Kernel (all seven network plugins, the adapter's command ring as its pleasure
 // command source) follows on the same tH axis through the ScenarioPlayer, within the tier's CPU
 // budget, and the clock commits the tH it reached (time slicing, §11.7).
 //
@@ -46,10 +46,29 @@ import { pick } from './body/picking.js';
 import { SITES, BODY_BOUNDS } from './body/geometry.js';
 import { PhotoLimiter } from './safety.js';
 import { PacketMap, NetGhost, jointPose, overlayMembers, projectCss, mmToUnits } from './wiring.js';
+import { registerLanguage, setLang, getLang, detectLang, missingText, mountLanguageSwitch, latinKey, LANG_KEY } from './i18n.js';
+import { RU, RU_NAME } from './i18n-ru.js';
 
 const canvas = document.getElementById('scene');
 const loading = document.getElementById('loading');
 const loadingText = document.getElementById('loading-text');
+
+// Interface language (user decision, 9 December 2026): English or Russian, from ?lang=en|ru, else
+// the choice made with the EN/RU switch in the top-right corner (remembered in this browser), else the
+// browser's language. Set before any text is written; src/i18n.js puts the Russian on screen and every
+// module keeps writing English.
+registerLanguage('ru', RU);
+setLang(detectLang({
+  search: location.search,
+  stored: (() => { try { return localStorage.getItem(LANG_KEY); } catch { return null; } })(),
+  navLang: navigator.language,
+}));
+{
+  const names = { en: 'English', ru: RU_NAME };
+  mountLanguageSwitch(document.querySelector('#shud .shud-corner'), { names });
+  const right = document.querySelector('#hud .right');
+  mountLanguageSwitch(right, { before: right.firstElementChild, names });
+}
 
 function fatal(message) {
   loading.hidden = true;
@@ -106,14 +125,22 @@ const PICK = { movePx: 6, holdMs: 600 };     // [model] a press that moves less 
 // context only, so the brain-only image stays the post-port one [model].
 const LIMIT = { packetLum: 0.25, packetPx: 5, bodyLum: 0.12, lanternLum: 0.3, brainRadiusMm: 75 };
 const HUD_SCENARIO_IDS = HUD_SCENARIOS.map((s) => s.id);
-const DEFAULT_SCENARIO = 'orgasm';   // opened when the URL names no scenario (readParams)
+const DEFAULT_SCENARIO = 'pleasure';   // opened when the URL names no scenario (readParams)
 // Dopamine wave (display only) [model], like an expanding shock-wave ring. Each shell's radius
 // grows at speedMm per screen second; its width grows with the radius; its strength rises over
 // `rise` s and fades out between fadeFromMm and fadeToMm; it pushes the points it crosses outward by
 // up to pushMm. At most WAVE_SLOTS shells at once.
+// Calibrated on rendered frames (9 December 2026) against DOPAMINE.md §10 rule 2: no 176 × 176 CSS-px
+// window (larger than the 21,824-px² flash area) may change by more than 0.1 of display white per ⅓ s.
+// The first wave (climax 55 mm/s at strength 1, rising over 0.35 s, 5 + 0.12 mm/mm wide, fading over
+// 70–115 mm) changed such a window by up to 21 % at 1600 × 1000 and 30 % zoomed in, as the whole brain
+// lit within half a second. The slow rise is the decisive term: it keeps the shell faint while it
+// crosses the bright dopamine core near the VTA. With these values the worst window changes by 3.4 %
+// in the default view, 4.6 % in Whole body and 8.8 % in the cutaway zoomed to the midbrain, with at
+// most one reversal a second [model, browser check].
 const WAVE = {
-  climax: { speedMm: 55, amp: 1 }, pulse: { speedMm: 80, amp: 0.5 },
-  width0Mm: 5, widthPerMm: 0.12, pushMm: 1.6, rise: 0.35, fadeFromMm: 70, fadeToMm: 115, slots: WAVE_SLOTS,
+  climax: { speedMm: 40, amp: 0.45 }, pulse: { speedMm: 80, amp: 0.3 },
+  width0Mm: 5, widthPerMm: 0.2, pushMm: 1.6, rise: 1.8, fadeFromMm: 85, fadeToMm: 125, slots: WAVE_SLOTS,
 };
 // Pre-build dopamine display restored in the simple HUD: fibre-flow cadence (0.5/16 s per sample,
 // 0.5-s travel) and the climax glow filter without the 2-s pulse-locked floor.
@@ -142,7 +169,7 @@ function readParams(search) {
   }
   const time = p.get('time');
   const kh = time !== null && Number.isFinite(Number(time)) && Number(time) > 0 ? Number(time) : null;
-  // Without a `scenario` parameter the app opens playing the orgasm scenario in demo mode, as it did
+  // Without a `scenario` parameter the app opens playing the pleasure scenario in demo mode, as it did
   // before the whole-body build, so the dopamine system is active from the first frame (user decision,
   // 5 November 2026; A.7 opens with none). `?scenario=none` opens at rest.
   const sc = p.get('scenario');
@@ -208,7 +235,7 @@ async function start() {
   }
   renderer.setSkeleton(false);   // §13.13 Views: Skeleton off by default
 
-  // 3. Simulation: clock, orgasm adapter, kernel with every network, scenario player (runtime.js).
+  // 3. Simulation: clock, pleasure adapter, kernel with every network, scenario player (runtime.js).
   loadingText.textContent = 'Settling the body model…';
   await nextFrame();
   const t1 = performance.now();
@@ -220,7 +247,7 @@ async function start() {
   // Views and camera (§13.11). A `view` URL parameter wins over every scenario fly-to (B.5, B.13).
   let bodyMode = rt.bodyMode;
   const viewParam = VIEWS[url.view] && !(isBodyView(url.view) && bodyMode !== 'body') ? url.view : null;
-  let view = viewParam ?? (url.scenario === 'orgasm' ? 'dopamine' : bodyMode === 'body' ? 'upperBody' : 'whole');
+  let view = viewParam ?? (url.scenario === 'pleasure' ? 'dopamine' : bodyMode === 'body' ? 'upperBody' : 'whole');
   let lastBrainView = isBodyView(view) ? 'whole' : view;
   const camera = new OrbitCamera(canvas, {
     reducedMotion, ...VIEWS[view].camera, fov: CAMERA.fov, minDistance: CAMERA.minDistance,
@@ -318,22 +345,22 @@ async function start() {
 
   // --- Scenarios (B.12, B.13) ---
   const syncAvailability = () => hud.syncSettings({ scenarioUnavailable: rt.unavailable(HUD_SCENARIO_IDS) });
-  const afterOrgasmStart = (fly) => {
+  const afterPleasureStart = (fly) => {
     naccHist.fill(0);
     hud.syncSettings({ mode: model.mode, level: model.level });
     if (fly && !viewParam) requestView('dopamine');   // B.13: unless a view URL parameter is set
   };
   const selectScenario = (id) => {
     rt.select(id);
-    if (rt.scenarioId === 'orgasm') afterOrgasmStart(true);
+    if (rt.scenarioId === 'pleasure') afterPleasureStart(true);
   };
   const playScenario = (id) => {
     if (!rt.play(id)) return;
-    if (rt.scenarioId === 'orgasm') afterOrgasmStart(false);
+    if (rt.scenarioId === 'pleasure') afterPleasureStart(false);
   };
   const resetAll = () => {
     rt.reset();
-    if (rt.scenarioId === 'orgasm') afterOrgasmStart(false);
+    if (rt.scenarioId === 'pleasure') afterPleasureStart(false);
     naccHist.fill(0);
   };
 
@@ -494,7 +521,8 @@ async function start() {
   });
   for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, endPress, { passive: true });
   window.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || (e.key !== 'c' && e.key !== 'C')) return;
+    const key = latinKey(e);   // the same key with a Cyrillic layout
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || (key !== 'c' && key !== 'C')) return;
     const t = /** @type {any} */ (e.target);
     if (t && (t.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
     toggleSection();
@@ -590,8 +618,8 @@ async function start() {
   }
 
   const hud = new Hud({
-    // Orgasm scenario (Scenarios › scn-orgasm; Space and D act only while it runs).
-    onMode: (m) => { rt.orgasmMode = m; model.setMode(m); },
+    // Pleasure scenario (Scenarios › scn-pleasure; Space and D act only while it runs).
+    onMode: (m) => { rt.pleasureMode = m; model.setMode(m); },
     onLevel: (v) => model.setLevel(v),
     onStimulate: (held) => model.setHeld(held),
     onDistract: () => model.distract(),
@@ -669,17 +697,19 @@ async function start() {
     if (!simple) return;   // the full HUD keeps the DOPAMINE.md display
     if (adapter.active) {
       const ph = model.phase, done = model.pulses?.done ?? 0;
-      if (ph === 'orgasm' && wavePhase !== 'orgasm') { waves.push({ age: 0, ...WAVE.climax }); wavePulses = done; }
-      else if (ph === 'orgasm' && done > wavePulses) {
+      if (ph === 'pleasure' && wavePhase !== 'pleasure') { waves.push({ age: 0, ...WAVE.climax }); wavePulses = done; }
+      else if (ph === 'pleasure' && done > wavePulses) {
         const amps = model.train?.amps ?? [];
         const rel = amps.length ? (amps[done - 1] ?? amps[amps.length - 1]) / Math.max(1e-6, amps[0]) : 1;
-        if (!reducedMotion) waves.push({ age: 0, speedMm: WAVE.pulse.speedMm, amp: WAVE.pulse.amp * Math.min(1, rel) });
+        // A shell still on screen is never dropped to make room (that would be a sudden dimming):
+        // when every slot is busy, this contraction's shell is skipped.
+        if (!reducedMotion && waves.length < WAVE.slots) waves.push({ age: 0, speedMm: WAVE.pulse.speedMm, amp: WAVE.pulse.amp * Math.min(1, rel) });
         wavePulses = done;
       }
       wavePhase = ph;
     } else wavePhase = null;
     for (const w of waves) w.age += dt;
-    while (waves.length && (waves[0].speedMm * waves[0].age > WAVE.fadeToMm || waves.length > WAVE.slots)) waves.shift();
+    for (let i = waves.length - 1; i >= 0; i--) if (waves[i].speedMm * waves[i].age > WAVE.fadeToMm) waves.splice(i, 1);
     const k = reducedMotion ? 0.5 : 1;
     const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     renderer.setWaves(vtaMm, waves.map((w) => {
@@ -743,7 +773,7 @@ async function start() {
       setBodyMode('body');   // adrenaline and cortisol need the body; the view stays as it was
       requestView(keep);
     }
-    playScenario(st.scenario);   // the orgasm scenario starts here without its fly-to (B.13 applies to the full HUD)
+    playScenario(st.scenario);   // the pleasure scenario starts here without its fly-to (B.13 applies to the full HUD)
     if (st.scenario === 'stressor') stressBase = rt.vitals().adrenaline;
   };
   const setSimpleView = (v) => {
@@ -753,7 +783,7 @@ async function start() {
   const simpleState = () => {
     if (mode === 'stress' && !player.active) { mode = 'calm'; showStress(null); }   // the stressor ran to its end
     const st = adapter.active || player.active ? rt.stage() : null;
-    const story = st ? { scenario: rt.scenarioId === 'orgasm' ? 'Orgasm' : rt.scenarioId === 'stressor' ? 'Stress' : rt.scenarioLabel(),
+    const story = st ? { scenario: rt.scenarioId === 'pleasure' ? 'Pleasure' : rt.scenarioId === 'stressor' ? 'Stress' : rt.scenarioLabel(),
       ...plainStage(rt.scenarioId, st.name, st.text) } : CALM_STORY;
     let meter = null;
     if (mode === 'dopamine' && adapter.active) meter = { kind: 'dopamine', level: dopamineLevel(dopamine.readouts().ratioNacc) };
@@ -784,12 +814,12 @@ async function start() {
     Object.assign(dopamine.p, CLASSIC_DA);
   }
 
-  // A scenario chosen by URL: the orgasm scenario starts on selection (B.13); the others play [model].
+  // A scenario chosen by URL: the pleasure scenario starts on selection (B.13); the others play [model].
   if (url.scenario) {
     rt.select(url.scenario);
-    if (url.scenario !== 'orgasm' && !rt.unavailable()[url.scenario]) rt.play();
+    if (url.scenario !== 'pleasure' && !rt.unavailable()[url.scenario]) rt.play();
   }
-  // The simple HUD opens on the state of the scenario that plays: Dopamine for the default orgasm
+  // The simple HUD opens on the state of the scenario that plays: Dopamine for the default pleasure
   // scenario, Stress for ?scenario=stressor, otherwise Calm.
   mode = adapter.active || player.active ? stateForScenario(rt.scenarioId) : 'calm';
   if (mode === 'stress') stressBase = rt.vitals().adrenaline;
@@ -828,7 +858,12 @@ async function start() {
   // Brightness calibration (linear HDR units before ACES); `body` scales the body pass (§13.3). At 1
   // the sparse body points stayed below visibility at body-view distances; 6 shows the figure, nerves
   // and cord clearly from Whole body to Thorax without saturating close-ups [model, browser check].
-  const tune = { neurons: 0.05, bathing: 0.3, somata: 0.7, axons: 0.22, release: 0.35, lanterns: 0.03, exposure: 1.1, bloom: 0.8, lambda: 0.6, body: 6 };
+  // 9 December 2026, after the pixel-density fix (shaders.js PARAMS.starRefPx): neurons 0.05 → 0.055,
+  // body 6 → 8.4 and bloom 0.8 → 0.65. The body read dim beside the brain in the launch stills, and
+  // less bloom keeps the brighter stars sharp instead of hazy. Rendered checks at 1600 × 1000 stay
+  // within DOPAMINE.md §10: the heartbeat swings a window by ≤ 5.3 % per ⅓ s, Stress by ≤ 1.8 %
+  // [model, browser check].
+  const tune = { neurons: 0.055, bathing: 0.3, somata: 0.7, axons: 0.22, release: 0.35, lanterns: 0.03, exposure: 1.1, bloom: 0.65, lambda: 0.6, body: 8.4 };
 
   // --- Visual style (simple HUD): Detailed or Stars. ---
   function setStyle(s) {
@@ -838,8 +873,9 @@ async function start() {
   }
   setStyle(style);
   window.__brain = {   // console inspection and testing
-    tune, runtime: rt, model, dopamine, adapter, clock, kernel, player, scenarios: player, stimuli, safety: limiter,
+    tune, wave: WAVE, runtime: rt, model, dopamine, adapter, clock, kernel, player, scenarios: player, stimuli, safety: limiter,
     camera, quality, renderer, packetMap, get body() { return bodyData; }, tick: (now) => tick(now), setView: requestView,
+    i18n: { setLang, getLang, missingText },   // missingText(): English still on screen in Russian
   };
 
   const fibre = blackbodyRGB(4200);
@@ -888,7 +924,7 @@ async function start() {
     quality.sample(dt, gpuMs);
     screenT += dt;
 
-    // B.6 steps 2–6: clock proposal, orgasm adapter, dopamine filter (the per-tick contract), kernel
+    // B.6 steps 2–6: clock proposal, pleasure adapter, dopamine filter (the per-tick contract), kernel
     // within the tier's budget (B.9), clock commit, BrainNet filter.
     const sdt = paused ? 0 : dt;
     // Calm in the simple HUD is relaxed rest: slow, deep breathing (LUNGS.md §6, kernel input `relax`).
@@ -930,7 +966,7 @@ async function start() {
     frames++;
 
     // Display state of the body: network ghosts follow g.<net> (A.5), the limb pose (§13.9; off in
-    // the orgasm scenario, B.13), and the kernel's packets on the body paths (§11.8, §13.8).
+    // the pleasure scenario, B.13), and the kernel's packets on the body paths (§11.8, §13.8).
     renderer.setNetworkGains(netGhost.update(kernel, dt));
     renderer.setLimbMotion(limbMotion && !adapter.active);
     if (renderer.bodyVisible) {
@@ -939,7 +975,7 @@ async function start() {
     } else bodyPackets.length = 0;
 
     // "Letting go" at the climax is shown at the interface: the HUD dims and the camera stops
-    // drifting, only inside the orgasm scenario (B.13; ONSET and ORGASM).
+    // drifting, only inside the pleasure scenario (B.13; ONSET and PLEASURE).
     const climax = adapter.climax;
     if (climax !== dimmed) { dimmed = climax; hud.setDimmed(climax); simple?.setDimmed(climax); }
     if (viewQueued && screenT - lastViewAt >= CAMERA.viewGapS) { const v = viewQueued; viewQueued = null; applyView(v); }
@@ -988,7 +1024,7 @@ async function start() {
         arousal: model.Aeff,
         clock: clock.label(),
         kh: clock.kh, clockSource: clock.source, timeHuman: clock.tH - clock.epochH,
-        scenario: rt.scenarioHud(), orgasm: adapter.active,
+        scenario: rt.scenarioHud(), pleasure: adapter.active,
         refractory: { active: refractory, pct: model.I, remaining: fmtClock(remaining) },
         vitals: rt.vitals(), vitalTags: rt.vitalTags(),
         vitalsHistory: rt.trace, vitalsHistoryHead: rt.traceHead, vitalsSpanH: rt.traceSpanH(),

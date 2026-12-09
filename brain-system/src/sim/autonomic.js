@@ -1,5 +1,5 @@
 // @ts-check
-// Autonomic network plugin (research/ANALYSIS.md §7; switches A.5, §11.10–§11.13; orgasm commands §11.14;
+// Autonomic network plugin (research/ANALYSIS.md §7; switches A.5, §11.10–§11.13; pleasure commands §11.14;
 // B.4, B.15 phase 5). Plugin contract: graph.js header. Scope 'body', order 30.
 //
 // Fragment (graph build time): the arterial baroreceptors (carotid sinus in IX, aortic arch in X) as
@@ -13,7 +13,7 @@
 //   CV (10 ms)   commands      cmd_X = rest_X ∓ G_X · (b − 0.5) + offsets (§7.6, §7.8); b from the
 //                              carotid and aortic pressures; offsets from salience, lcPhasic (§3,
 //                              §11.13), the EW rate (light reflex), the thermal error, u_stress (§12.3)
-//                              and, in switched modes only, the orgasm command record (§11.14)
+//                              and, in switched modes only, the pleasure command record (§11.14)
 //                tones         tone ← relax(tone, g.autonomic(t) · F_iv · cmd(t − D), τ)  (§11.10, §11.13)
 //                heart         hr = IHR(age) · f_T · (1 + k_s · s̃_eff) / (1 + k_v · ṽ)      (§7.5)
 //                vessels       co = 5.0 · (hr/68)^0.25 · P_post · (1 + 0.5 (s̃_ven − 0.10)) · contractility^0.5
@@ -127,7 +127,7 @@ export const PARAMS = {
   // §11.14 offset gains (§7 owns them, §7.15) [model]: cmdSym onto tone.symCard (sym) and tone.symMus,
   // tone.symSpl (vasc); cmdVag subtracted from tone.vagCard. The vascular share is small so that the
   // baroreflex does not cancel the cardiac offsets through a pressor response.
-  orgasm: { sym: 0.5, vasc: 0.1, vag: 0.3 },
+  pleasure: { sym: 0.5, vasc: 0.1, vag: 0.3 },
   // §10.6 PGE2 commands (0.6 / 0.5 / 0.3 "tone units" × saturation, published by the immune module) onto
   // the §7 channel tones. At face value they give ≈ +68 bpm at the fever plateau with the §7.5 law; 0.35
   // gives ≈ +23–28 bpm, the §12.20 row 38 band (§7.15: the PGE2 offset gains are §7's to set) [model].
@@ -528,12 +528,12 @@ class Autonomic {
       const da = j >= 0 ? k.a(j) - k.aRest(j) : 0;
       cmd[CI[`ew${s}`]] = E_REST + kRate * da + asleep;
     }
-    // Orgasm command record, switched modes only (§11.14): with every network on the adapter's legacy
+    // Pleasure command record, switched modes only (§11.14): with every network on the adapter's legacy
     // vitals are passed through and this layer leaves them alone.
     if (this._switched()) {
       const rec = k.command(t);
       if (rec) {
-        const O = P.orgasm;
+        const O = P.pleasure;
         cmd[CI.symCard] += O.sym * rec.cmdSym; cmd[CI.symMus] += O.vasc * rec.cmdSym; cmd[CI.symSpl] += O.vasc * rec.cmdSym;
         cmd[CI.vagCard] -= O.vag * rec.cmdVag;
         cmd[CI.sacral] = Math.max(cmd[CI.sacral], rec.cmdSacral);
@@ -695,7 +695,7 @@ class Autonomic {
     const gA = k.g('autonomic', t), gS = k.g('somatic', t);
     const p = vars[v.paco2], inp = k.input(t);
     // Behavioural drive (LUNGS.md §5.3, §6, §8): the stressor input u; the arousal drive h and the
-    // breath-hold of the orgasm adapter's record, read with every network on (the respiratory layer
+    // breath-hold of the pleasure adapter's record, read with every network on (the respiratory layer
     // follows the drive while the HUD keeps the legacy vitals, §11.14); the HUD's relaxation c (Calm),
     // which yields to stress and arousal.
     const rec = k.command(t);

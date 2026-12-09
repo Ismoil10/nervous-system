@@ -38,7 +38,7 @@ const head = `# Brain System — the brain, its internal systems and its network
 Status: specification for extending Brain System from a brain-only dopamine visualization to the brain's
 networks throughout a star-built human body (somatic, autonomic, enteric, neuroendocrine and neuroimmune),
 with every sensory input, a master switch (brain only ↔ whole body) and one switch per network. Written
-before that code. The dopamine-during-orgasm model is one scenario; its specification is
+before that code. The dopamine-during-climax model is one scenario; its specification is
 [DOPAMINE.md](DOPAMINE.md). Assembled from section drafts written in parallel against one framework
 contract (Appendix A); fact-checked after assembly. Date: 2026-10-31.
 

@@ -1,5 +1,5 @@
 // The integrated frame loop of the app (research/ANALYSIS.md B.6, B.11–B.13, §11.14; src/sim/runtime.js,
-// src/wiring.js): the orgasm scenario through the Runtime keeps the post-port call order bit for bit,
+// src/wiring.js): the pleasure scenario through the Runtime keeps the post-port call order bit for bit,
 // the kernel follows the clock's tH axis, the HUD actions reach the kernel, and kernel packets land on
 // the body buffer's geometry paths.
 
@@ -10,23 +10,23 @@ import { buildGraph } from '../src/sim/graph.js';
 import { ResponseModel } from '../src/response.js';
 import { DopamineModel } from '../src/dopamine.js';
 import { SimClock } from '../src/clock.js';
-import { OrgasmAdapter } from '../src/sim/orgasm-adapter.js';
+import { PleasureAdapter } from '../src/sim/pleasure-adapter.js';
 import { PacketMap, NetGhost, jointPose } from '../src/wiring.js';
 import { PATHS } from '../src/body/geometry.js';
 
 const GRAPH = buildGraph({ plugins: PLUGINS });
 const FPS = 60;
-// Jittered frame times with paused frames (dt 0), as orgasm-regression.test.mjs uses for main.js.
+// Jittered frame times with paused frames (dt 0), as pleasure-regression.test.mjs uses for main.js.
 const dtAt = (f) => (1 / FPS) * (1 + 0.3 * Math.sin(f * 1.7)) * (f % 97 === 5 ? 0 : 1);
 
-describe('Runtime: the orgasm scenario keeps the post-port loop (B.13, §11.14)', () => {
+describe('Runtime: the pleasure scenario keeps the post-port loop (B.13, §11.14)', () => {
   for (const bodyMode of ['body', 'brain']) {
     test(`${bodyMode === 'body' ? 'whole body' : 'brain only (central form)'}: every model state equals the stand-alone adapter loop`, () => {
       const rt = new Runtime({ graph: GRAPH, bodyMode });
-      rt.select('orgasm');
-      // main.js before the integration: SimClock + OrgasmAdapter, the per-tick contract only.
+      rt.select('pleasure');
+      // main.js before the integration: SimClock + PleasureAdapter, the per-tick contract only.
       const model = new ResponseModel({ seed: 1 }), dopamine = new DopamineModel();
-      const adapter = new OrgasmAdapter(model, dopamine), clock = new SimClock();
+      const adapter = new PleasureAdapter(model, dopamine), clock = new SimClock();
       if (bodyMode === 'brain') adapter.setBodyMode('brain');
       adapter.start({ mode: model.mode, profile: model.profileId, hypothesis: dopamine.hypothesis, seed: 1 });
       clock.delegate(adapter.clock);

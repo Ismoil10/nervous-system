@@ -19,7 +19,7 @@
 // when it has a central form. A checkpoint is evaluated when the kernel holds its `needs` plugins and
 // its readout exists; otherwise it is skipped with the reason. Nothing here changes when those plugins
 // are added: they are found through k.plugin(id) and their A.3.4 readouts through k.idx(name).
-// Inputs never carry physiology (§12.3). The orgasm entry is run by the OrgasmAdapter (B.13); the
+// Inputs never carry physiology (§12.3). The pleasure entry is run by the PleasureAdapter (B.13); the
 // player only reports it.
 
 import { Kernel } from './kernel.js';
@@ -280,10 +280,10 @@ const SCN = [
     ],
   },
   {
-    // DOPAMINE.md owns this scenario; the OrgasmAdapter runs it with its own clock (B.13, §11.14).
-    id: 'orgasm', label: 'Orgasm – dopamine', brainOnly: 'central', requires: [], needs: [], adapter: true, seek: false,
+    // DOPAMINE.md owns this scenario; the PleasureAdapter runs it with its own clock (B.13, §11.14).
+    id: 'pleasure', label: 'Pleasure – dopamine', brainOnly: 'central', requires: [], needs: [], adapter: true, seek: false,
     spanH: 0, lead: 0, seed: 1, events: [], inputs: () => ({}), clockKeys: [], stages: [],
-    checkpoints: [CP({ id: 'regression', row: 43, label: 'Orgasm regression R1–R3', open: 'run by orgasm-regression.test.mjs against the legacy path (§12.13)' })],
+    checkpoints: [CP({ id: 'regression', row: 43, label: 'Pleasure regression R1–R3', open: 'run by pleasure-regression.test.mjs against the legacy path (§12.13)' })],
   },
 ];
 

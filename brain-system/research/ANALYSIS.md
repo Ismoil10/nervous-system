@@ -3,7 +3,7 @@
 Status: specification for extending Brain System from a brain-only dopamine visualization to the brain's
 networks throughout a star-built human body (somatic, autonomic, enteric, neuroendocrine and neuroimmune),
 with every sensory input, a master switch (brain only ↔ whole body) and one switch per network. Written
-before that code. The dopamine-during-orgasm model is one scenario; its specification is
+before that code. The dopamine-during-climax model is one scenario; its specification is
 [DOPAMINE.md](DOPAMINE.md). Assembled from section drafts written in parallel against one framework
 contract (Appendix A); assembled, fact-check in progress (round 1 applied). Date: 2026-10-31.
 
@@ -13,7 +13,7 @@ contract (Appendix A); assembled, fact-check in progress (round 1 applied). Date
 
 ### 1.1. Status
 
-This is the specification of the whole-body extension of Brain System, written before the extension's code. The project was renamed from "Orgasm Brain" on the document date (`brain-system/index.html` L7, L20). Nine analysis lenses supplied the material. Appendix A is the binding writer contract and wins over any section that disagrees with it until the contract is revised; Appendix B is the implementation plan. This document is canonical for every quantity that is not a dopamine quantity; `research/DOPAMINE.md` stays canonical for every dopamine quantity and for the internals of the orgasm scenario (§1.8). Where `src/` differs from this text, the text is canonical and §11 lists the reconciliation. Every number carries a source, a species tag and a confidence, or the tag [model]. Date: 2026-10-31.
+This is the specification of the whole-body extension of Brain System, written before the extension's code. The project was renamed from "Pleasure Brain" on the document date (`brain-system/index.html` L7, L20). Nine analysis lenses supplied the material. Appendix A is the binding writer contract and wins over any section that disagrees with it until the contract is revised; Appendix B is the implementation plan. This document is canonical for every quantity that is not a dopamine quantity; `research/DOPAMINE.md` stays canonical for every dopamine quantity and for the internals of the pleasure scenario (§1.8). Where `src/` differs from this text, the text is canonical and §11 lists the reconciliation. Every number carries a source, a species tag and a confidence, or the tag [model]. Date: 2026-10-31.
 
 ### 1.2. The request, restated
 
@@ -26,11 +26,11 @@ The document follows that order. Analysis: reference geometry (§2), brain syste
 | 1 | Somatic, autonomic, enteric (gut–brain axis), neuroendocrine and neuroimmune networks | Five switchable networks; three layers never switched (`cns`, `special`, `tissue`) | A.3.1; §6–§10 |
 | 2 | One master switch plus one switch per network; the remaining systems respond | `bodyMode`, `net.<id>`, ramped gain `g.<id>`; AND edges; lesions as interventions | A.5; A.8 #3, #4, #9; §11 |
 | 3 | Manual stimulus panel and scripted scenarios | One stimulus record and receptor model; nine core scenarios | A.6; A.3.5; §5; §12 |
-| 4 | Orgasm–dopamine model kept as a scenario | Scenario `orgasm` behind the §11 adapter | §1.8; §11 |
+| 4 | Pleasure–dopamine model kept as a scenario | Scenario `pleasure` behind the §11 adapter | §1.8; §11 |
 | 5 | Neutral, clinical, non-explicit star figure | Content rules; a mannequin without sex characteristics, on male reference proportions | §1.10; §2; §13 |
 | 6 | Modulators as restrained low-chroma tints on source nuclei | Tint palette and legend | §13; DOPAMINE.md §1 |
 | 7 | HUD of collapsible dropdowns, no secondary subtitles | Dropdown set of A.7 | §13 |
-| 8 | English only in project files | British English, as in DOPAMINE.md | §1.9 |
+| 8 | English only in project files (the Russian interface table excepted) | British English, as in DOPAMINE.md | §1.9 |
 | 9 | Photosensitivity safety; lantern colour ≥ 2,200 K | Photosensitivity limiter | A.9; §13; DOPAMINE.md §10 |
 | 10 | Hardware-aware performance | Adaptive tiers; a budget overrun slows the clock (the kernel stops at a step boundary and the clock commits the time reached), never the step size | A.4; §11; §13 |
 
@@ -72,7 +72,7 @@ The document follows that order. Analysis: reference geometry (§2), brain syste
 
 **Brain only (`bodyMode = 'brain'`).** The brain renders exactly as the post-port build (the DOPAMINE.md §9.8 port, including its §7.3 geometry, applied in Phase 0a, B.15) apart from the new nuclei, cortical areas and geometry splits of §3 and §13, and the body is frozen and hidden. All CNS dynamics keep running: the rate graph, the arousal and sleep state machine, the SCN, the fictive respiratory rhythm, tonic sympathetic premotor drive, hypothalamic and pituitary commands and the dopamine model. Commands addressed to the body leave the brain ports (§3) as "efference only" packets that fade at the port. The special senses stay, injected at their first central station: the retina, optic nerve and olfactory bulb are CNS, and hearing, balance and taste, whose receptors and ganglia are peripheral, are kept by design (A.8 #5). The manual panel therefore offers only vision, hearing, smell, taste and balance (A.6). Blood-borne inputs to the brain are clamped at basal on a life-support assumption, and the body vitals show "—" (A.5; A.8 #10). Scenarios run in a central form or are greyed (A.3.5). The mode is only a partial analogue of the encéphale isolé (Bremer 1935, C [unverified]): the cut is at the same level, but that preparation keeps all cranial-nerve input, whereas this mode silences every afferent channel except the special senses.
 
-**Whole body (`bodyMode = 'body'`).** This is the default at first load: all five networks on, with the orgasm scenario playing in demo mode on the Dopamine system view (A.7; user decision, 5 November 2026); `?scenario=none` opens at rest on the "Upper body" view. The star figure (§2, §13) appears around the unchanged brain in the same frame (A.2); cord, nerves, ganglia, organs, gut and vessels are simulated, the `tissue` layer runs, stimuli can be applied at body sites and the vitals are live. Switching to brain only freezes and hides the body, and switching back resets body states to the resting steady state (A.5).
+**Whole body (`bodyMode = 'body'`).** This is the default at first load: all five networks on, with the pleasure scenario playing in demo mode on the Dopamine system view (A.7; user decision, 5 November 2026); `?scenario=none` opens at rest on the "Upper body" view. The star figure (§2, §13) appears around the unchanged brain in the same frame (A.2); cord, nerves, ganglia, organs, gut and vessels are simulated, the `tissue` layer runs, stimuli can be applied at body sites and the vitals are live. Switching to brain only freezes and hides the body, and switching back resets body states to the resting steady state (A.5).
 
 ### 1.7. The five networks
 
@@ -90,9 +90,9 @@ Some couplings need several networks on at once (AND edges, A.5): adrenal adrena
 
 ### 1.8. Relation to DOPAMINE.md and the galaxy response model
 
-- **Canonical sources.** DOPAMINE.md is canonical for every dopamine quantity (its §2–§9), the orgasm scenario's internals and their sources (its §11). `RESPONSE.md` §7.4–§7.9 is the project's one canonical response model; DOPAMINE.md reads it and writes back only the dopaminergic drive (DOPAMINE.md conventions; §6.7). `src/response.js` still carries pre-correction constants and must be ported (DOPAMINE.md §6.7, §9.8). This document cites both files by section and never restates or changes their values.
-- **Place and regression.** The simulation becomes scenario `orgasm`, HUD label "Orgasm – dopamine" (A.3.5), run through the §11 adapter, which maps the internal names of `response.js` (A.3.4). With all networks on it reproduces exactly the traces of the legacy path of the same commit (A.8 #21; B.13): before the DOPAMINE.md §9.8 port that is the frame-driven `update(dt)` loop, and from the port onward (Phase 0a, B.15) the ported model on the DOPAMINE.md §9.3 human-time grid (§11.14). The DOPAMINE.md §6.9 and §9.6 targets apply after the port, when the references are recorded again (§12.13). Brain only runs the central form of §11. With the neuroendocrine network off, prolactin and oxytocin are clamped at basal and the TIDA loop is frozen (A.5); the §12 matrix gives every other switch outcome.
-- **Display.** DOPAMINE.md §1 (tone) and §10 rule 7 admit the neutral star-built body network of this document, but rule 7 also states that the dopamine scenario adds nothing below the brainstem except the labelled A11 beam. The schematic pelvic activity markers of A.8 #21 (non-rhythmic, rate and speed not to scale, §13.9) therefore need the rule-7 amendment proposed in §11.18 and the user's confirmation (§13.18). Until both exist, the pelvic streams keep their resting display during `orgasm`, and a visible body stays static and neutral. DOPAMINE.md §1 tints prolactin, serotonin, GABA and opioid source nuclei; §13 adds noradrenaline, acetylcholine, histamine and orexin under the same restrictions (DOPAMINE.md §10, "Avoid"). The 2,300 K amber stays reserved for dopamine (DOPAMINE.md §8.2), and all body colours are ≥ 5,500 K (A.8 #19; §13).
+- **Canonical sources.** DOPAMINE.md is canonical for every dopamine quantity (its §2–§9), the pleasure scenario's internals and their sources (its §11). `RESPONSE.md` §7.4–§7.9 is the project's one canonical response model; DOPAMINE.md reads it and writes back only the dopaminergic drive (DOPAMINE.md conventions; §6.7). `src/response.js` still carries pre-correction constants and must be ported (DOPAMINE.md §6.7, §9.8). This document cites both files by section and never restates or changes their values.
+- **Place and regression.** The simulation becomes scenario `pleasure`, HUD label "Pleasure – dopamine" (A.3.5), run through the §11 adapter, which maps the internal names of `response.js` (A.3.4). With all networks on it reproduces exactly the traces of the legacy path of the same commit (A.8 #21; B.13): before the DOPAMINE.md §9.8 port that is the frame-driven `update(dt)` loop, and from the port onward (Phase 0a, B.15) the ported model on the DOPAMINE.md §9.3 human-time grid (§11.14). The DOPAMINE.md §6.9 and §9.6 targets apply after the port, when the references are recorded again (§12.13). Brain only runs the central form of §11. With the neuroendocrine network off, prolactin and oxytocin are clamped at basal and the TIDA loop is frozen (A.5); the §12 matrix gives every other switch outcome.
+- **Display.** DOPAMINE.md §1 (tone) and §10 rule 7 admit the neutral star-built body network of this document, but rule 7 also states that the dopamine scenario adds nothing below the brainstem except the labelled A11 beam. The schematic pelvic activity markers of A.8 #21 (non-rhythmic, rate and speed not to scale, §13.9) therefore need the rule-7 amendment proposed in §11.18 and the user's confirmation (§13.18). Until both exist, the pelvic streams keep their resting display during `pleasure`, and a visible body stays static and neutral. DOPAMINE.md §1 tints prolactin, serotonin, GABA and opioid source nuclei; §13 adds noradrenaline, acetylcholine, histamine and orexin under the same restrictions (DOPAMINE.md §10, "Avoid"). The 2,300 K amber stays reserved for dopamine (DOPAMINE.md §8.2), and all body colours are ≥ 5,500 K (A.8 #19; §13).
 - **Framing carried over.** Mesolimbic dopamine is drawn as motivation and prediction error, not pleasure (DOPAMINE.md §1); human dopamine has never been measured during sexual activity (DOPAMINE.md §4.1); DOPAMINE.md §10 rules 8–12 (species labels, hypothesis channels, disputed findings, wording, neurons per star) apply unchanged and extend to every network.
 
 ### 1.9. Conventions
@@ -101,7 +101,7 @@ Appendix A binds every convention; this summary names the binding text.
 
 | Topic | Convention | Binding |
 |---|---|---|
-| Language | English only; British spelling as in DOPAMINE.md (colour, centre, oesophagus, haemodynamic); clinical, non-explicit tone | A.1 |
+| Language | English only, apart from the Russian interface table `src/i18n-ru.js` (A.1); British spelling as in DOPAMINE.md (colour, centre, oesophagus, haemodynamic); clinical, non-explicit tone | A.1 |
 | Headings | `## N. Title`, `### N.M. Title`, numbered, sentence case; content directly under each heading, no subtitle or tagline | A.1 |
 | Numbers | In tables, defined in exactly one section (A.7); elsewhere referenced, an inline restatement followed by its owner, e.g. "IHR ≈ 101 bpm (§7.5)" | A.1, A.7 |
 | Table columns | `Quantity · Value · Unit · Species · Conf. · Source`; coordinates `Structure · id · Position (x, y, z) mm · Extent mm · Frame · Conf. · Source` | A.1 |
@@ -125,7 +125,7 @@ Species tags: **H** human, **Mk** macaque, **SM** squirrel monkey, **R** rat, **
 
 ### 1.10. Content rules
 
-- **Non-explicit (A.1).** No genital structures. Pelvic anatomy is limited to schematic nerves and plexuses, the bladder, the rectum and an unlabelled pelvic-floor field. The pudendal nerve ends at the perineal midline. The S4–S5 perianal band, perineal sites and the pelvic-floor field are never pickable from any view; `dermatome.S3` is pickable only from posterior views (§13.12). The figure has no sex characteristics and is built on male reference proportions (A.9; §2). The orgasm scenario is described only clinically and by reference to DOPAMINE.md.
+- **Non-explicit (A.1).** No genital structures. Pelvic anatomy is limited to schematic nerves and plexuses, the bladder, the rectum and an unlabelled pelvic-floor field. The pudendal nerve ends at the perineal midline. The S4–S5 perianal band, perineal sites and the pelvic-floor field are never pickable from any view; `dermatome.S3` is pickable only from posterior views (§13.12). The figure has no sex characteristics and is built on male reference proportions (A.9; §2). The pleasure scenario is described only clinically and by reference to DOPAMINE.md.
 - **Photosensitivity.** Limits in A.9, owned by §13; they extend DOPAMINE.md §10 rules 1–6 and WCAG 2.2 Success Criterion 2.3.1 (unchanged from 2.1) to packets, heartbeats, organ responses and toggle fades.
 - **No audio, symbolic stimuli, reduced motion** (A.6; A.8 #22, #23; §13). The camera never moves for a balance stimulus.
 - **Disclosures.** One star stands for many neurons, small structures are enlarged for legibility, values are species-tagged estimates, and travel is slowed when kh < 1 (§13; DOPAMINE.md §10 rules 11–12). Contested findings are shown as contested (e.g. A.8 #16).
@@ -162,7 +162,7 @@ Corrected values are restated only with their owner section, which defines and s
 | 7 | Autonomic outflow, reflexes, respiration, thermoregulation, vitals | Autonomic network, Vitals |
 | 8 | ENS, motility, gut hormones, gut–brain routes | Enteric network, `meal` |
 | 9, 10 | Hormones and their brain actions; cytokines, inflammatory reflex, fever | Neuroendocrine, neuroimmune networks |
-| 11 | Graph, switches, kernel, clock, stimulus pipeline, orgasm adapter | `src/clock.js`, simulation files |
+| 11 | Graph, switches, kernel, clock, stimulus pipeline, pleasure adapter | `src/clock.js`, simulation files |
 | 12 | Scenarios, switch-off outcomes, checkpoints | Scenarios dropdown, headless tests |
 | 13 | Stars, palette, packets, camera, HUD, tiers, photosensitivity | `src/shaders.js`, `src/renderer.js`, `src/ui.js`, `src/performance.js`, `index.html` |
 | 14; A; B | Sources; writer contract; implementation plan | Writers, reviewers, implementers |
@@ -179,7 +179,7 @@ Section numbers citable from `src/`, `README.md` and `index.html`: §1 scope and
 - Should brain only keep trigeminal and vagal afferents, as the encéphale isolé does? The current decision silences them, so brain only equals "no body networks".
 - Human SCN and PVN neuron counts are not established; §3 must source them or mark them low.
 - The figure has no sex characteristics but is built on male reference proportions (A.9; disclosed in About, §13.14); female reference values are not parameterised.
-- Whether the DOPAMINE.md §1 tint list should mention the four tints that §13 adds outside the orgasm scenario is undecided.
+- Whether the DOPAMINE.md §1 tint list should mention the four tints that §13 adds outside the pleasure scenario is undecided.
 
 ### 1.14. Sources
 
@@ -1154,7 +1154,7 @@ This document moves no `anatomy.js` entry beyond the DOPAMINE.md §7.3 port, whi
 | Neuroendocrine off | `portCVO` hormone channels clamped at basal; portal and neurohypophysial commands shown as tints | Commands are still computed. Basal cortisol fixes the feedback level, and gut hormones do not reach `areaPostrema` or `arcuate` |
 | Neuroimmune off | cytokine channel and vagal immune afferents silent; `portImmune` efference only | No PGE2 reaches `mnpo`, so there is no set-point shift (§10). No sickness modifiers apply, and infection does not drive `pvn` |
 
-Orgasm scenario: with all networks on, `response.js` drives the dopamine model exactly as now. In brain-only mode the scenario runs in its central form (A.3.5; adapter in §11). The brain graph does not change the scenario's inputs. Outside this scenario, salience could feed the existing salience input N of DOPAMINE.md §5 without changing any DOPAMINE.md value; §11 decides.
+Pleasure scenario: with all networks on, `response.js` drives the dopamine model exactly as now. In brain-only mode the scenario runs in its central form (A.3.5; adapter in §11). The brain graph does not change the scenario's inputs. Outside this scenario, salience could feed the existing salience input N of DOPAMINE.md §5 without changing any DOPAMINE.md value; §11 decides.
 
 ### 3.19. Open questions
 
@@ -2329,7 +2329,7 @@ Each sensory event updates `salience`, `predErr` and `lcPhasic` (§3). The input
 
 Unexpected salient or rewarding stimuli evoke phasic midbrain dopamine bursts. Their latency and duration are DOPAMINE.md's (DOPAMINE.md §3.1; Schultz 1998, Mk). Salient and aversive events engage a separate medial VTA population (DOPAMINE.md §3.1; Lammel et al. 2011, Ms).
 
-The dopamine model has no cue input; its onset transient stands in for one (DOPAMINE.md §4.2, §6.6, §6.7). For scenarios other than orgasm, this pipeline can supply a cue input or feed the catecholamine salience term `N` (DOPAMINE.md §5, §6.2) through the §11 adapter. Inside the orgasm scenario the coupling is disabled, so the traces stay identical (A.8 #21).
+The dopamine model has no cue input; its onset transient stands in for one (DOPAMINE.md §4.2, §6.6, §6.7). For scenarios other than pleasure, this pipeline can supply a cue input or feed the catecholamine salience term `N` (DOPAMINE.md §5, §6.2) through the §11 adapter. Inside the pleasure scenario the coupling is disabled, so the traces stay identical (A.8 #21).
 
 No dopamine quantity is defined or changed here. NE and ACh responses are drawn as modulator tints per §13.
 
@@ -2583,7 +2583,7 @@ C1 often lacks a dorsal root and has no dermatome, so skin sites start at C2 [T]
 | `tibial` | L4–S3 | popliteal fossa; tarsal tunnel; plantar nerves | `gastrocSoleus`, *`toeFlexors`*, intrinsic foot muscles | `footSole`, medial heel | Achilles reflex; H-reflex; plantar response | high | [G Sacral_plexus L74] |
 | `commonFibular` | L4–S2 | around the fibular neck; deep and superficial branches | `tibialisAnt`, *`toeExtensors`*, peroneal muscles | lateral leg, `dermatome.L5` | ankle dorsiflexion; Babinski response | high | [G Sacral_plexus L71] |
 | *`sural`* | S1–S2 | sural cutaneous branches | — | `heel`, `dermatome.S1` | RIII stimulation site | medium | [T] |
-| `pudendal` | S2–S4 | greater then lesser sciatic foramen; pudendal canal; schematic, ending at the perineal midline (A.1) | `pelvicFloor` (motor neurons in `onuf`) | perineal skin (not pickable) | pelvic-floor tone; orgasm-scenario stream (A.8 #21) | high | [G Sacral_plexus L78]; [G Pudendal_nerve L64, L80, L82] |
+| `pudendal` | S2–S4 | greater then lesser sciatic foramen; pudendal canal; schematic, ending at the perineal midline (A.1) | `pelvicFloor` (motor neurons in `onuf`) | perineal skin (not pickable) | pelvic-floor tone; pleasure-scenario stream (A.8 #21) | high | [G Sacral_plexus L78]; [G Pudendal_nerve L64, L80, L82] |
 
 Three targets or edge sets have no plexus row:
 
@@ -3275,7 +3275,7 @@ Each channel is a rate with `tone = f / f_max` (A.3.4). Tone is computed on `CV`
 | `fVagGut` | `dmv` → `cn10.para` → gut-wall ganglia | 0 | 0.20 | cephalic phase, accommodation (§8); `autonomic ∧ enteric` |
 | `fEw` | `opn` → `ew` → `cn3.para` → `ciliaryGang` → `pupilSphincter` | 0 | 0.371 | light (bilateral), near response, `lc` (−), sleep (+) |
 | `fSal` | `ssn`, `isn` → `cn7.para`, `cn9.para` → salivary ganglia → glands; pterygopalatine stream → `lacrimal` | 0 | 0.10 | taste, smell, sight of food, chewing |
-| `fSacral` | `barrington` → `cord.S2–S4.spn` → `splanchnicPelvic` → `infHypogastric` → `bladder`, `rectum` | 0 | 0.02 | micturition switch; orgasm adapter (§11) |
+| `fSacral` | `barrington` → `cord.S2–S4.spn` → `splanchnicPelvic` → `infHypogastric` → `bladder`, `rectum` | 0 | 0.02 | micturition switch; pleasure adapter (§11) |
 
 MSNA is emitted as bursts gated by the cardiac cycle. A burst follows a diastolic pressure fall with a probability that rises with `tone.symMus` and falls with baroreceptor drive [T]. Bursts are timed by the seeded `CV` generator (§7.14).
 
@@ -3422,9 +3422,9 @@ The rhythm arises in the pre-Bötzinger complex (Smith et al. 1991, R; human hom
 - The ventral group works in forced breathing [G Respiratory_center L48–L50].
 - The pontine group gives the inspiratory off-switch [G Respiratory_center L58].
 
-Ownership follows A.8 decision 8. `preBotC` sets `respPhase`. Ventilation follows chemoreflex and arousal drives, with VT rising before rate: `vt = 0.5 · (ve/7)^0.6`, `rr = ve/vt` [model]. The orgasm breath-hold in `vitals()` (L361) becomes a central apnoea command (§11).
+Ownership follows A.8 decision 8. `preBotC` sets `respPhase`. Ventilation follows chemoreflex and arousal drives, with VT rising before rate: `vt = 0.5 · (ve/7)^0.6`, `rr = ve/vt` [model]. The climax breath-hold in `vitals()` (L361) becomes a central apnoea command (§11).
 
-> **Lungs (6 November 2026, LUNGS.md §8).** CO₂ now balances on alveolar ventilation V̇A = (VT − 0.15)·f in two pools (a fast lung-and-blood pool, share 0.6, τ 60 s, and the tissue pool, τ 600 s, both ∝ V̇A₀/V̇A), so rest is unchanged. A behavioural drive sets the rate: the stressor input (+30 % at u = 1, extra V̇A 20 %), the arousal drive h of the orgasm adapter's record (14 + 13·h, extra V̇A 3·h⁴·V̇A₀; read with every network on, while the HUD keeps the legacy vitals and the rest of the CV layer ignores the record), and the HUD's relaxation input `relax` (Calm: −25 %). VT = V̇A/f + VD. The CO₂ response below eupnoea is flat while awake (0.5 L/min per mmHg). Derived: acute pH, SaO₂ (Severinghaus 1979 with the Bohr shift), EtCO₂ = PaCO₂ − 3, sighs 12 per hour (×2 in a full stressor). Measured: Calm 10.5/min × 0.62 L at PaCO₂ 40; Stress 18.2/min × 0.43 L, PaCO₂ 38; the arousal plateau 23/min, PaCO₂ ≈ 34.
+> **Lungs (6 November 2026, LUNGS.md §8).** CO₂ now balances on alveolar ventilation V̇A = (VT − 0.15)·f in two pools (a fast lung-and-blood pool, share 0.6, τ 60 s, and the tissue pool, τ 600 s, both ∝ V̇A₀/V̇A), so rest is unchanged. A behavioural drive sets the rate: the stressor input (+30 % at u = 1, extra V̇A 20 %), the arousal drive h of the pleasure adapter's record (14 + 13·h, extra V̇A 3·h⁴·V̇A₀; read with every network on, while the HUD keeps the legacy vitals and the rest of the CV layer ignores the record), and the HUD's relaxation input `relax` (Calm: −25 %). VT = V̇A/f + VD. The CO₂ response below eupnoea is flat while awake (0.5 L/min per mmHg). Derived: acute pH, SaO₂ (Severinghaus 1979 with the Bohr shift), EtCO₂ = PaCO₂ − 3, sighs 12 per hour (×2 in a full stressor). Measured: Calm 10.5/min × 0.62 L at PaCO₂ 40; Stress 18.2/min × 0.43 L, PaCO₂ 38; the arousal plateau 23/min, PaCO₂ ≈ 34.
 
 | Quantity | Value | Unit | Species | Conf. | Source |
 |---|---|---|---|---|---|
@@ -3520,7 +3520,7 @@ Inputs and tolerances are §12's.
 | `meal` | sight, smell → `ssn`/`isn`, `dmv` (§8); distension → `cn10.aff` → `ntsVisc`; baroreflex buffers splanchnic hyperaemia (§8) | saliva toward the stimulated range within seconds (timing §8); HR +3–8 [T, low]; SBP change < 10; autonomic off or PAF: V18 | special ∧ autonomic; autonomic ∧ enteric |
 | `stressor` | `pvn`, `dmh`, `cea` → `rvlm`, `fSymAdr`; `nAmbVagal` (−) | HR +15–25; SBP +15–30; DBP +10–15 [T, low]; more NS-SCRs; sustained pupil dilation; adrenaline §9 | autonomic (+ neuroendocrine) |
 | `infection` | §10 set-point shift → `mnpo`/`mpoa` → `dmh`, `rpa` → `skinVessels`, `bat` | chill: `sbf` ↓, `bat` ↑, shivering (§6); fever tachycardia (§10); defervescence: sweating, vasodilation | neuroimmune ∧ autonomic (∧ somatic) |
-| `orgasm` | §11 adapter: with all networks on, `vitals()` is passed through; with a network off, the §11.14 command record drives channel offsets and `fSacral`; pelvic streams per A.8 #21 (schematic markers, pending §13.18) | all networks on: identical to `vitals()` (L354–L364); autonomic off: HR at IHR, BP at the outflow-removed baseline, no pelvic traffic; DOPAMINE.md unchanged | as §11 |
+| `pleasure` | §11 adapter: with all networks on, `vitals()` is passed through; with a network off, the §11.14 command record drives channel offsets and `fSacral`; pelvic streams per A.8 #21 (schematic markers, pending §13.18) | all networks on: identical to `vitals()` (L354–L364); autonomic off: HR at IHR, BP at the outflow-removed baseline, no pelvic traffic; DOPAMINE.md unchanged | as §11 |
 | `valsalva` | baroreflex with strain | V16; phase IV overshoot with bradycardia | autonomic (+ somatic) |
 | `coldFace` | `spV` → `nAmbVagal`, `rvlm` | HR ≈ −20 % at 15 s, ≈ −30 % at 30 s | somatic ∧ autonomic |
 | `sleepSound` | arousal from n2 → `lc`, `rvlm` | transient HR +5–10 and finger vasoconstriction [T, low] | special ∧ autonomic |
@@ -3547,7 +3547,7 @@ Inputs and tolerances are §12's.
 | V18 | Postprandial hypotension, autonomic off | SBP fall ≥ 20 within 120 min | H | medium | Jansen & Lipsitz 1995 |
 | V19 | Dysreflexia (SCI ≥ T6 + `bladderFill`) | SBP ≥ +20 with bradycardia | H | high | Krassioukov et al. 2009 |
 | V20 | Thermoeffector order | sweating; vasoconstriction ≈ 0.2 °C lower; shivering ≈ 0.6 °C below vasoconstriction | H | medium | Lopez et al. 1994; Komatsu et al. 2005 |
-| V21 | Orgasm regression, all networks on | identical to `vitals()` | — | high | §11; DOPAMINE.md §9.6 |
+| V21 | Pleasure regression, all networks on | identical to `vitals()` | — | high | §11; DOPAMINE.md §9.6 |
 
 ### 7.14. Implementation notes
 
@@ -3558,7 +3558,7 @@ Inputs and tolerances are §12's.
   - Reads `r.<node>`, `salience`, `lcPhasic`, `arousalState` (§3), `posture` and motor commands (§6), and plasma hormones (§9).
   - Writes `hr hp sbp dbp map pp co sv tpr contractility rr vt ve respPhase paco2 pao2 pupilD.L pupilD.R scl scr tCore tSkin sweat sbf bat bladderVol`, every `f*` channel and `tone.<channel>`.
   - `response.js` keeps its names (§11 maps `sys`/`dia`).
-- Orgasm adapter (§11): with all networks on, displayed cardiorespiratory readouts equal `vitals()`; they are taken from `response.js` and the channel tones are inverted for display. With any relevant network off, this model's outputs apply.
+- Pleasure adapter (§11): with all networks on, displayed cardiorespiratory readouts equal `vitals()`; they are taken from `response.js` and the channel tones are inverted for display. With any relevant network off, this model's outputs apply.
 - Display (§13): MSNA and sudomotor packets ≤ 3 per s per region; pupil as a small disc; colours per A.8 decision 19.
 - After code changes run `graphify update .`.
 
@@ -4014,7 +4014,7 @@ Clinical analogues of enteric off:
 - achalasia: fewer myenteric ganglion cells and an LES that does not relax ([G Myenteric_plexus L81]; [T]);
 - chronic intestinal pseudo-obstruction from ICC loss ([G Interstitial_cell_of_Cajal L73]).
 
-Orgasm scenario: the gut only follows the §7 channels and writes nothing to `response.js` or DOPAMINE.md variables, so the traces stay identical (§11; A.8 #21).
+Pleasure scenario: the gut only follows the §7 channels and writes nothing to `response.js` or DOPAMINE.md variables, so the traces stay identical (§11; A.8 #21).
 
 ### 8.17. Interoceptive gut stimuli
 
@@ -4046,7 +4046,7 @@ The manual panel offers three gut modes (A.6); §5 owns their ranges and thresho
 | 8 | `meal` | §8.13 readouts inside their windows | §8.13 |
 | 9 | Colorectal distension 50 mL | IAS relaxes with enteric on, whatever the autonomic state; not with enteric off | §8.7 |
 | 10 | Display | no per-cycle rendering above the §13 limit for kh 0.005–3,600 | §13 |
-| 11 | Determinism; orgasm regression | bit-identical traces per seed at any fps and headless; no writes to `response.js` or DA variables | §11 |
+| 11 | Determinism; pleasure regression | bit-identical traces per seed at any fps and headless; no writes to `response.js` or DA variables | §11 |
 
 ### 8.19. Capture corrections for §1
 
@@ -4285,7 +4285,7 @@ Baroreceptor-driven AVP is an AND edge (`autonomic ∧ neuroendocrine`): without
 
 HPT and HPG are slow scalar set-point modifiers only (`hpt`, `hpg`), with no new pelvic geometry, consistent with the content rules of A.1 and A.8 decision 24. The HPT structure is well specified — hypothalamic TRH → pituitary TSH → thyroid T4 (and less T3, most T3 being produced by peripheral deiodination), with negative feedback from both iodothyronines on pituitary and hypothalamus, plus the Fekete–Lechan long loop, the Brokken–Wiersinga–Prummel ultrashort loop and a proposed TSH–T3 shunt [G Hypothalamic_E2_80_93pituitary_E2_80_93th L27, L37, L39, L41, L43] — but with T4 and T3 half-lives of days, `hpt` is effectively constant within any scenario in §12, which is exactly why a scalar is the honest representation. `hpg` is likewise a scalar with no structures below the diaphragm. Cytokine and TSH-receptor-antibody convergence on TSH release [G Hypothalamic_E2_80_93pituitary_E2_80_93th L45] is noted but not modelled; the immune side is §10's.
 
-Prolactin and the TIDA short loop are **not redefined here**. DOPAMINE.md stays canonical for every dopamine quantity and for the orgasm scenario's internals (A.1), including the TIDA short loop, the prolactin closed form and the arcuate → median eminence → lactotroph chain (DOPAMINE.md §5, §6.7). Pituitary prolactin secretion is regulated by the neurosecretory TIDA neurons of the arcuate nucleus [G Prolactin L40], and the project already draws that path to the median eminence and the portal vessels (`src/anatomy.js` L224) — the same `portal` edge the HPA uses. The two models therefore meet at `medianEminence` and `pituitaryAnt` without either being rewired, and `prolactin` remains an output of the response model, read by this network and not driven by it.
+Prolactin and the TIDA short loop are **not redefined here**. DOPAMINE.md stays canonical for every dopamine quantity and for the pleasure scenario's internals (A.1), including the TIDA short loop, the prolactin closed form and the arcuate → median eminence → lactotroph chain (DOPAMINE.md §5, §6.7). Pituitary prolactin secretion is regulated by the neurosecretory TIDA neurons of the arcuate nucleus [G Prolactin L40], and the project already draws that path to the median eminence and the portal vessels (`src/anatomy.js` L224) — the same `portal` edge the HPA uses. The two models therefore meet at `medianEminence` and `pituitaryAnt` without either being rewired, and `prolactin` remains an output of the response model, read by this network and not driven by it.
 
 The distant, blood-borne actions of gut hormones are `ne.gut`, but all of their secretion and kinetics belong to §8. What this section fixes is where they act centrally: at the circumventricular windows and the arcuate nucleus, whose projections to the lateral hypothalamus (feeding) and ventromedial hypothalamus (satiety) carry the signal onward, with the vagus providing the efferent limb from those centres [G Vagotomy L54]. Cephalic-phase insulin is `special ∧ autonomic`, with its blood-borne action additionally needing this network (A.5).
 
@@ -4323,7 +4323,7 @@ Interventions remove nodes; switches remove systems (A.8 decision 4). Both are i
 
 A true adrenalectomy would be fatal and the model does not pretend otherwise: per A.8 decision 9, "off" means basal replacement for blood hormones, never zero, because zero cortisol is an adrenal crisis. The CRH/ACTH saturation is the visible, interesting consequence and is shown; the clinical consequence is not simulated. Truncal vagotomy and splenic denervation are §10's interventions; they are read here only through the cytokine → PVN edge.
 
-With the `neuroendocrine` switch off, portal transport, pituitary release to blood, posterior-pituitary release, adrenal cortical and medullary hormone action, RAAS and AVP pressor actions, the distant actions of gut hormones and the HPT/HPG scalars all stop. Hypothalamic neurosecretory neurons keep computing their commands, drawn as low-chroma tints and as efference-only packets fading at `portPortal` and `portNeurohyp`. Blood hormones relax by their own kinetics to the basal values below and are clamped there, tagged "basal" in the HUD. Downstream: no cortisol or adrenaline surge, no RAAS rescue, no cortisol brake on cytokines (so §10's TNF trace runs higher and longer), and in the orgasm scenario prolactin and oxytocin are clamped with the TIDA loop frozen (A.5). In brain-only mode the same clamps apply as a life-support assumption and body vitals read "—" (A.8 decisions 9, 10).
+With the `neuroendocrine` switch off, portal transport, pituitary release to blood, posterior-pituitary release, adrenal cortical and medullary hormone action, RAAS and AVP pressor actions, the distant actions of gut hormones and the HPT/HPG scalars all stop. Hypothalamic neurosecretory neurons keep computing their commands, drawn as low-chroma tints and as efference-only packets fading at `portPortal` and `portNeurohyp`. Blood hormones relax by their own kinetics to the basal values below and are clamped there, tagged "basal" in the HUD. Downstream: no cortisol or adrenaline surge, no RAAS rescue, no cortisol brake on cytokines (so §10's TNF trace runs higher and longer), and in the pleasure scenario prolactin and oxytocin are clamped with the TIDA loop frozen (A.5). In brain-only mode the same clamps apply as a life-support assumption and body vitals read "—" (A.8 decisions 9, 10).
 
 | State variable | Basal clamp | Unit | Species | Conf. | Source |
 |---|---|---|---|---|---|
@@ -4360,7 +4360,7 @@ The model column is the §9.4 defaults (n 6, e_E 0.2, G_s 6, τ_adrenal 10 min) 
 | Hypophysectomy | adrenaline surge preserved, cortisol flat | qualitative | H [T] | §12 | — | — |
 | Cortisol rise during endotoxaemia, via the cytokine → PVN edge (k_cyto, §10.5) | present | qualitative | H | §10, §12 | ×1.88 at 3.28 h in the §12.12 prototype (earlier kernel) | pass (prototype) |
 | `neuroendocrine` off | all hormone pools at basal, tagged; no RAAS rescue; §10 cytokines higher | qualitative | — | §12 | — | — |
-| Orgasm scenario, all networks on | traces identical to the legacy path of the same commit (B.13); DOPAMINE.md §9.6 after the §9.8 port | regression | — | §11, §12 | — | — |
+| Pleasure scenario, all networks on | traces identical to the legacy path of the same commit (B.13); DOPAMINE.md §9.6 after the §9.8 port | regression | — | §11, §12 | — | — |
 
 The timing failures come from the **delay chain**, not from `k_C` alone. Peak time ≈ `τ_adrenal` + the `S` lag (1/`k_S`) + the ACTH lag, and with the current constants `S` itself already peaks at 40 min, the upper edge of the 21–40 min target; a first-order pool cannot peak before its input. A `k_C` sweep bears this out: at t½ 66 / 35 / 17 / 9 min the cortisol peak sits at 73 / 67 / 59 / 53 min, so even a nine-minute pool leaves the peak 13 min late, and the floor of that sweep is ≈ 40 min. Speeding `k_C` also makes the 41–60 min recovery row *worse*, because the amplitude grows: above ×1.2 until 182 min at t½ 66 min, but until 235 min at 17 min and 393 min at 9 min. And "a sourced faster effective clearance" is not available — the deconvolution value is 65 ± 5.3 min (§9.4), i.e. the current `k_C` is the well-sourced constant.
 
@@ -4382,7 +4382,7 @@ The awakening row is a different failure. It is an **amplitude** failure, not a 
 - Non-osmotic AVP release is unparameterised: the osmotic threshold and the pAVP–osmolality line are [secondary, unverified], and no source read gives the baroreflex recruitment curve. The AND edge is drawn; its gain is a guess.
 - Circulation times are owned here but every value is [T] or [secondary, unverified]; the 10 s and 20 s transport delays are model choices. A sourced systemic transit figure would be worth one targeted search.
 - Cortisol's access to brain tissue is contested: Karssen et al. 2001 reports P-glycoprotein limiting cortisol entry, later in-situ perfusion work disputes the corticosterone result. The model currently lets cortisol cross generally with a note; decide whether to carry an efflux factor.
-- Does the orgasm scenario's oxytocin route through the shared `pituitaryPost` node, or stay on its own path? Unifying them is cleaner, but DOPAMINE.md is canonical and the scenario's traces must match §9.10's regression row with all networks on (A.8 decision 21). Default: leave the orgasm path untouched.
+- Does the pleasure scenario's oxytocin route through the shared `pituitaryPost` node, or stay on its own path? Unifying them is cleaner, but DOPAMINE.md is canonical and the scenario's traces must match §9.10's regression row with all networks on (A.8 decision 21). Default: leave the pleasure path untouched.
 - At what default clock rate should the ultradian train and the 24 h envelope be shown? Neither is visible at ×1, and heavy compression could push the pulse animation toward the 3 flashes per screen second limit. Needs a decision jointly with §11 and §13.
 - How much of the HPG axis should be visible at all? The current reading of A.1's content rules and A.8 decision 24 is a scalar with no structures below the diaphragm; confirm that this satisfies the non-explicit requirement while still being honest that the axis exists.
 
@@ -4415,7 +4415,7 @@ The awakening row is a different failure. It is an **amplitude** failure, not a 
 
 **Raw captures** (folder `brain-system/raw/`, stems without the `en_wikipedia_org_api_rest_v1_page_html_` prefix): Adrenaline (L49, L50, L53–L55, L93); Adrenocorticotropic_hormone (L27, L50); Baroreflex (L31); Corticotropin-releasing_hormone (L26, L29); Cortisol (L57, L61, L63, L71, L73, L75, L77, L81); Hypothalamic_E2_80_93pituitary_E2_80_93ad (L27, L29, L33, L39–L41, L43, L45, L47, L49, L50, L54, L56, L58, L60, L62, L66); Hypothalamic_E2_80_93pituitary_E2_80_93th (L25, L27, L29, L37, L39, L41, L43, L45); Hypothalamus (L40); Medial_preoptic_nucleus (L45, L49); Neuroendocrinology (L25, L31, L43, L45, L49, L51, L53, L57, L69); Neuroimmune_system (L49); Paraventricular_nucleus_of_hypothalamus (L38, L42, L46, L48, L52, L54, L56, L60, L62–L64, L68, L70–L72, L78, L80, L82, L84, L90); Sympathoadrenal_system (L23 — carries a quality warning that the article conflates SAM, SNS and HPA, which is why only its anatomical statements are used; L27, L29, L33, L37, L43, L45); Vagotomy (L54, L59); Vasopressin (L45, L47); Volume_transmission. Earlier folder `brain-system/raw/`: Oxytocin (L46, L48, L73), Prolactin (L34, L40).
 
-**Project files** — `brain-system/research/DOPAMINE.md` (canonical for all dopamine quantities, the TIDA short loop, the prolactin closed form and the orgasm scenario's internals: §2.4, §3.4, §3.5, §5, §6.7, §9.6); `brain-system/src/anatomy.js` L166–L173, L190–L192, L224, L238–L242; `brain-system/src/response.js` L1–L7, L164–L170, L255–L265; `RESPONSE.md` (canonical response model).
+**Project files** — `brain-system/research/DOPAMINE.md` (canonical for all dopamine quantities, the TIDA short loop, the prolactin closed form and the pleasure scenario's internals: §2.4, §3.4, §3.5, §5, §6.7, §9.6); `brain-system/src/anatomy.js` L166–L173, L190–L192, L224, L238–L242; `brain-system/src/response.js` L1–L7, L164–L170, L255–L265; `RESPONSE.md` (canonical response model).
 
 ---
 
@@ -4736,7 +4736,7 @@ This section specifies how Brain System runs its five switchable networks, the m
 | Stimulus pipeline | §11.9 | §5 (receptors, thresholds), §12 (default behaviour per sense), §13 (picking) |
 | Switch and intervention execution, AND table | §11.10–§11.12 | A.5; §6–§10 (content) |
 | Cross-network coupling list | §11.13 | §3–§10 |
-| Orgasm adapter | §11.14 | DOPAMINE.md §6, §9 |
+| Pleasure adapter | §11.14 | DOPAMINE.md §6, §9 |
 | State texture hand-off | §11.15 | §13 |
 | Files, tests, CPU budget, reconciliation | §11.16–§11.18 | — |
 
@@ -4753,7 +4753,7 @@ The model is one deterministic multi-rate kernel. It integrates human time `tH` 
 | Clock | Sole owner of `kh`. Priority: user lock › scenario delegate › scenario keyframes › adaptive rule. The CPU budget acts through time slicing: the clock commits the `tH` the kernel reached | `src/clock.js` |
 | Switches and interventions | Ramped gains `g.<net>`, off-state targets, resting-state cache, node and edge removal | `src/sim/switches.js`, `src/sim/interventions.js` |
 | Stimuli | Stimulus record → site → receptor classes → drive and packets | `src/sim/stimuli.js` |
-| Scenarios and adapter | Scenario records and checkpoints (§12). Orgasm adapter wrapping `response.js` and `dopamine.js` | `src/sim/scenarios.js`, `src/sim/orgasm-adapter.js` |
+| Scenarios and adapter | Scenario records and checkpoints (§12). Pleasure adapter wrapping `response.js` and `dopamine.js` | `src/sim/scenarios.js`, `src/sim/pleasure-adapter.js` |
 
 ### 11.3. Ownership model and edge `nets`
 
@@ -4879,7 +4879,7 @@ Ordering and determinism rules:
 
 ### 11.7. Clock
 
-`src/clock.js` alone sets `kh`. A user lock overrides a scenario delegate (the orgasm scenario's own clock, §11.14), which overrides scenario keyframes, which override the adaptive rule. The CPU budget acts on all of them through time slicing (below). `kh` moves in log space at no more than 1 decade per screen second, except while the delegate holds the clock (§11.14), and the HUD shows `t 23.0 ms  ×1/100` (A.4).
+`src/clock.js` alone sets `kh`. A user lock overrides a scenario delegate (the pleasure scenario's own clock, §11.14), which overrides scenario keyframes, which override the adaptive rule. The CPU budget acts on all of them through time slicing (below). `kh` moves in log space at no more than 1 decade per screen second, except while the delegate holds the clock (§11.14), and the HUD shows `t 23.0 ms  ×1/100` (A.4).
 
 | Quantity | Value | Unit | Species | Conf. | Source |
 |---|---|---|---|---|---|
@@ -4956,7 +4956,7 @@ Rules (expanding A.5):
 | Somatic | `som.*` edges, somatic cord tracts, cranial GSE/SVE | `emg`, `force`, `shiver` → 0 | No skin, pain, temperature or proprioceptive input reaches the cord. Standing becomes a passive tilt. Fever relies on vasoconstriction and BAT. Startle reduces to autonomic signs | EMG 0; "ventilation maintained" |
 | Autonomic | `ans.*` edges (pre- and postganglionic, visceral afferents, bulbospinal) | Tones `v`, `s` → 0; pupil → denervated diameter (§7); SCR, salivation, BAT → 0 | HR → IHR(age) with the direct temperature effect (§7). Baroreflex and peripheral chemoreflex open. RAAS keeps its renal share. No RSA, cephalic phase, vagal satiety or inflammatory reflex | HR "intrinsic" |
 | Enteric | `ens.*` edges | Reflex kernels, MMC, tonic inhibition → 0 | Slow waves persist. Sphincters close. Gastric emptying falls to the 5 % floor of §8.8 (G_pyl 0.05), an extreme-case model of ENS loss (pylorospasm and achalasia-like), not a claim about any one disease [model]. Gut branch of the inflammatory reflex lost | motility ≈ 0 |
-| Neuroendocrine | Portal, pituitary, adrenal, AVP, RAAS and distant gut-hormone edges | Hormones → basal (clamp) | No cortisol or adrenaline surge, RAAS rescue or cortisol brake. Orgasm scenario: prolactin and oxytocin clamped | "basal" |
+| Neuroendocrine | Portal, pituitary, adrenal, AVP, RAAS and distant gut-hormone edges | Hormones → basal (clamp) | No cortisol or adrenaline surge, RAAS rescue or cortisol brake. Pleasure scenario: prolactin and oxytocin clamped | "basal" |
 | Neuroimmune | All immune ↔ nervous edges | `pge2` brain signal and `vagAI` → 0; `tSet` at baseline (§7) | Cytokines higher and longer; no fever, fever tachycardia, sickness behaviour or infection-driven HPA activation | `tSet` flat |
 
 | Quantity | Value | Unit | Species | Conf. | Source |
@@ -5023,7 +5023,7 @@ Interventions follow A.5. Only one preset is active at a time, and presets are k
 | EN `tCore` | temperature | CV `hr` (direct SA effect); IM | tissue |
 | IM `pge2`, cytokines | central immune signal | EN `tSet`, CRH drive; CV commands; NF sickness gains (§10) | neuroimmune (+ neuroendocrine for cortisol output) |
 | CR `procC`, `arousalState` | state | NF thalamic gain; EN circadian drive | cns |
-| Orgasm adapter (§11.14) | command record { tH, cmdSym, cmdVag, cmdSacral, apnoea, omega } | CV (switched modes only); pelvic markers (display, A.8 #21) | §11.14 |
+| Pleasure adapter (§11.14) | command record { tH, cmdSym, cmdVag, cmdSacral, apnoea, omega } | CV (switched modes only); pelvic markers (display, A.8 #21) | §11.14 |
 
 Each layer's equations take the switch gains in the following form. The functions and constants belong to §6–§10. Kernel hormone states are ratios to basal (`acthRel`, `cortisolRel`, `adrenalineRel`, …; basal 1), and §9.9 gives the display units.
 
@@ -5041,7 +5041,7 @@ Gut            antral ∝ g.enteric · (a + b · g.autonomic); pyloric G_pyl = m
 Ventilation    somatic off or brain only: PaCO₂, PaO₂ clamped (A.9)
 ```
 
-### 11.14. Orgasm scenario adapter
+### 11.14. Pleasure scenario adapter
 
 With all networks on, every trace equals the reference recorded by the legacy path of the same commit with the same seeded stream (A.8 #21; B.13). Before the DOPAMINE.md §9.8 port that path is the frame-driven `update(dt)` loop, compared for the same frame-time sequence. From the port onward (Phase 0a, B.15, which this document adopts) it is the ported model on the DOPAMINE.md §9.3 0.05-s `tH` grid; the golden traces are recorded again at the port, and DOPAMINE.md §6.9 and §9.6 become its targets (§12.13). The frame-driven legacy traces are not reproduced after the port. Brain-only mode runs the central form. DOPAMINE.md remains canonical for every value.
 
@@ -5065,8 +5065,8 @@ With all networks on, every trace equals the reference recorded by the legacy pa
 | Quantity | Value | Unit | Species | Conf. | Source |
 |---|---|---|---|---|---|
 | Adapter grid after the port | 0.05 | s of `tH` | — | high | DOPAMINE.md §9.3; this section |
-| Orgasm onset, current `update(dt)`, seed 1, at 30 / 60 / 144 fps | 7.32 / 9.46 / 8.80 | human min | — | high | prototype `research-simulation-model/orgasm.mjs` |
-| Orgasm onset, fixed grid, same seed, at 30 / 60 / 144 fps | 8.20 / 8.20 / 8.20 | human min | — | high | same |
+| Pleasure-phase onset, current `update(dt)`, seed 1, at 30 / 60 / 144 fps | 7.32 / 9.46 / 8.80 | human min | — | high | prototype `research-simulation-model/pleasure.mjs` |
+| Pleasure-phase onset, fixed grid, same seed, at 30 / 60 / 144 fps | 8.20 / 8.20 / 8.20 | human min | — | high | same |
 | HR maximum, fixed grid vs current | 120.2 vs 120.1 | bpm | — | high | same |
 
 ### 11.15. Rendering hand-off: state texture
@@ -5082,7 +5082,7 @@ Per-region state currently reaches the GPU as vec4 uniform arrays, each with `RE
 
 Both programs exceed the guaranteed 256 vectors, so per-region state moves to data textures, uploaded with `texSubImage2D` each frame and read with `texelFetch`. This section owns that decision and the indexing; B.7 owns the formats and sizes, and §13 everything the shaders do with the data.
 
-- **Sided brain state.** The kernel's brain graph has one node per side (`thalVPL.R`, `thalVPL.L`; §11.3, §11.4), so brain columns are indexed column = 2·r + s, with s = 0 for x ≥ 0 and for midline regions and s = 1 for x < 0 (244 of 256 columns used). The cortical `area` attribute stores 2·area + s (≤ 92; 255 = none). `statetex.compose` copies the unsided dopamine channels into both columns of a region, so the orgasm regression is unchanged. A unilateral stimulus therefore lights only the hemisphere whose nodes respond.
+- **Sided brain state.** The kernel's brain graph has one node per side (`thalVPL.R`, `thalVPL.L`; §11.3, §11.4), so brain columns are indexed column = 2·r + s, with s = 0 for x ≥ 0 and for midline regions and s = 1 for x < 0 (244 of 256 columns used). The cortical `area` attribute stores 2·area + s (≤ 92; 255 = none). `statetex.compose` copies the unsided dopamine channels into both columns of a region, so the pleasure regression is unchanged. A unilateral stimulus therefore lights only the hemisphere whose nodes respond.
 - **Rest normalisation.** The brain activity channel carries the rest-normalised value of §13.7, 1 at rest, so the brain-only image is unchanged.
 - **Textures (B.7).** `uState` (brain): rows region state (the current `uRegion`), tint (`uTint`), `uDA`, path history (`uPathHist`, ≥ 52 texels for the 13 pathways after DOPAMINE.md §7.6 adds slMFB) and sided cortical areas. `uBodyState`: one texel per body graph node (≥ 1,024: 740 nodes, the dynamic skin sites and 20 % margin) with activity, network ghost factor (following g, §13.10) and a display flag. `uEdgeAct`: one texel per edge, 4,096 for ≥ 2,660 edges (the §11.4 itemised size 2,217 + 20 %; the rounder planning figure 2,200 + 20 % would be 2,640).
 - **Packets.** One capacity of 256 visible records per frame with the §13.4 per-tier pool, sorted by path and indexed per path (B.7); the kernel's own heap stays ≤ 32 in the prototype (§11.17).
@@ -5099,11 +5099,11 @@ B.4 is the single module and interface list (module paths, classes and signature
 | Graph (`src/sim/graph.js`) | Node and edge tables (§11.4), polyline lengths from §2 |
 | Stimuli (`src/sim/stimuli.js`) | Site resolution, receptor recruitment, contact heat (§11.9) |
 | Scenarios (`src/sim/scenarios.js`) | Scenario records and checkpoint evaluator (§12) |
-| Orgasm adapter (`src/sim/orgasm-adapter.js`) | Wraps `ResponseModel` and `DopamineModel` (§11.14) |
+| Pleasure adapter (`src/sim/pleasure-adapter.js`) | Wraps `ResponseModel` and `DopamineModel` (§11.14) |
 | `test/kernel.test.mjs` | Headless Node: replay identity at 10, 23.7, 30, 60, 144 and 240 fps (the one frame-rate set used everywhere), headless random chunks and time-sliced runs; live vs replay identity; striding error bounds; switch matrix (§12); every one of the 32 switch sets reaches a bounded steady state (A.5 composition); packet caps; budget |
-| `test/orgasm.test.mjs` | Regression against the legacy path of the same commit (§11.14; B.13): frame-driven before the DOPAMINE.md §9.8 port, the 0.05-s grid after it, with the DOPAMINE.md §9.6–§9.7 targets after the port; exact vitals pass-through with all networks on |
+| `test/pleasure-regression.test.mjs`, `test/pleasure-switched.test.mjs` | Regression against the legacy path of the same commit (§11.14; B.13): frame-driven before the DOPAMINE.md §9.8 port, the 0.05-s grid after it, with the DOPAMINE.md §9.6–§9.7 targets after the port; exact vitals pass-through with all networks on; switched-mode vitals (§12.14) |
 
-After implementation, run `graphify update .` from `C:\Users\User\projects\galaxy` (project rule).
+After implementation, run `graphify update .` from the folder that holds `graphify-out/` (project rule).
 
 ### 11.17. CPU budget and prototype results
 
@@ -5151,9 +5151,9 @@ The rest figures with CV striding rely on the deterministic-core quiescence rule
 
 - Graph size: the itemised count (740 nodes, 2,217 edges) exceeds A.7's planning figure (≈ 500, ≈ 1,500). The options are to merge cortical sub-sites into per-side area nodes, to carry one tract bundle per enlargement instead of per segment, or to revise A.7.
 - The 50-ms emission interval is the top of A.7's 20–50 ms range. A shorter interval would break the cap of ≤ 20 per s per edge. Is any display case worth an exception?
-- The orgasm delegate is exempt from the A.4 slew and range (§11.14). If that exemption is unwanted, the refractory slider would have to be capped at 20 h (so recovery `kh` ≤ 3,600) and the DOPAMINE.md timeline regenerated with slewed ramps.
+- The pleasure delegate is exempt from the A.4 slew and range (§11.14). If that exemption is unwanted, the refractory slider would have to be capped at 20 h (so recovery `kh` ≤ 3,600) and the DOPAMINE.md timeline regenerated with slewed ramps.
 - Switching autonomic off gives a brief HR overshoot to ≈ 108 bpm and no pressor transient (§11.10). Keep it as kinetics with the "switch transient (model)" tag (proposed), or ramp both tones together during this switch?
-- With all networks on, the CV layer is slaved to `vitals()` during the orgasm scenario, so the baroreflex is open there. How should HR and BP stay continuous when a network is toggled mid-scenario and the command record takes over?
+- With all networks on, the CV layer is slaved to `vitals()` during the pleasure scenario, so the baroreflex is open there. How should HR and BP stay continuous when a network is toggled mid-scenario and the command record takes over?
 - Coarse CV mode now judges quiescence on the deterministic core, with RSA, OU noise and MSNA as seeded overlays (§11.6). In the richer prototype, dropping RSA cost 0.68 bpm at the endotoxin HR peak; the overlay design should remove that error, which needs checking.
 - The §11.17 CPU figures must be measured again with the full §7 CV layer, the overlays, the breath-averaged cardiac target and the NF quasi-static stride, and reported at ×900 and ×3,600 against the 1-ms budget.
 - Time slicing overshoots the 1-ms budget by up to 1.06 ms with checks every 16 iterations. Should the check be tighter, or should 2 ms be accepted as the desktop worst case?
@@ -5220,7 +5220,7 @@ Lens reports: simulation-architecture and signal-processing (full), and the dige
 Prototypes (model checks, not sources):
 
 - `C:\Users\User\AppData\Local\Temp\claude\C--Users-User-projects-galaxy\641a402d-336b-4b93-bc5d-2e26265edfd2\scratchpad\research-simulation-architecture\s11\` (`results-s11.txt`)
-- `C:\Users\User\AppData\Local\Temp\claude\C--Users-User-projects-galaxy\641a402d-336b-4b93-bc5d-2e26265edfd2\scratchpad\research-simulation-model\` (`results.txt`; `toggle.mjs`, `stab.mjs` and `orgasm.mjs` were re-run for this section)
+- `C:\Users\User\AppData\Local\Temp\claude\C--Users-User-projects-galaxy\641a402d-336b-4b93-bc5d-2e26265edfd2\scratchpad\research-simulation-model\` (`results.txt`; `toggle.mjs`, `stab.mjs` and `pleasure.mjs` were re-run for this section)
 
 ---
 
@@ -5228,7 +5228,7 @@ Prototypes (model checks, not sources):
 
 ### 12.1. Scope and conventions
 
-This section defines the scripted scenarios of Brain System, how manual stimuli behave by default, the clock keyframes of every scenario and episode, and the tolerance of every checkpoint. It owns three kinds of number: scenario inputs (§12.3), keyframes (§12.4 and the episode clock in §12.17), and tolerances (§12.20). Every physiological target belongs to its owner section and appears here only by reference (A.1, A.7). §11 owns the kernel that runs scenarios, the clock, the stimulus pipeline (including the contact-heat model), switch and intervention semantics, the orgasm adapter and the CPU budget. §13 owns display limits, HUD labels and limb-motion rendering. DOPAMINE.md stays canonical for the orgasm scenario.
+This section defines the scripted scenarios of Brain System, how manual stimuli behave by default, the clock keyframes of every scenario and episode, and the tolerance of every checkpoint. It owns three kinds of number: scenario inputs (§12.3), keyframes (§12.4 and the episode clock in §12.17), and tolerances (§12.20). Every physiological target belongs to its owner section and appears here only by reference (A.1, A.7). §11 owns the kernel that runs scenarios, the clock, the stimulus pipeline (including the contact-heat model), switch and intervention semantics, the pleasure adapter and the CPU budget. §13 owns display limits, HUD labels and limb-motion rendering. DOPAMINE.md stays canonical for the pleasure scenario.
 
 | Convention | Rule |
 |---|---|
@@ -5239,7 +5239,7 @@ This section defines the scripted scenarios of Brain System, how manual stimuli 
 | Node paths | Ids follow A.3.3 and edge gates follow A.5. "→" is an axonal or synaptic step; "(blood)" marks a humoral step. |
 | Prototype values | Output of the Node model check in `C:\Users\User\AppData\Local\Temp\claude\C--Users-User-projects-galaxy\641a402d-336b-4b93-bc5d-2e26265edfd2\scratchpad\research-simulation-architecture\s12\` (Node 24, this workstation, 2026-10-31; all output in `results.txt`). They are model checks, not sources (§14). Species —; confidence follows their inputs and is low unless a row says otherwise. Polyline lengths are prototype estimates that §2 recomputes. |
 
-The prototype is the earlier `research-simulation-model` kernel, run unchanged on the A.2 frame with the A.9 velocities, delays and path lengths, the A.8 defaults and the A.4 layers. It is extended by `s12.mjs` (meal and loud-sound courses, brain-only command, keyframe screen lengths, habituation arithmetic, transduction sensitivity), `orgasm12.mjs` and `orgasm12b.mjs` (orgasm regression), `rsa.mjs`, `map.mjs`, `pupil.mjs`, `stand2.mjs`, `b30.mjs`, `coarse.mjs` and `acth.mjs`.
+The prototype is the earlier `research-simulation-model` kernel, run unchanged on the A.2 frame with the A.9 velocities, delays and path lengths, the A.8 defaults and the A.4 layers. It is extended by `s12.mjs` (meal and loud-sound courses, brain-only command, keyframe screen lengths, habituation arithmetic, transduction sensitivity), `pleasure12.mjs` and `pleasure12b.mjs` (pleasure regression), `rsa.mjs`, `map.mjs`, `pupil.mjs`, `stand2.mjs`, `b30.mjs`, `coarse.mjs` and `acth.mjs`.
 
 ### 12.2. Scenario format
 
@@ -5263,7 +5263,7 @@ The prototype is the earlier `research-simulation-model` kernel, run unchanged o
 | `brainOnly` | The form offered when `bodyMode = 'brain'` (A.3.5; §12.15). |
 | `repeat` | Repetition without a state reset (§12.18). |
 
-Playback: Play and Restart both start from the cached resting state, so a restart replays bit-for-bit (§11 determinism). Seeking restores the nearest kernel snapshot, taken every 10 % of the span (`snapshot()` / `restore()`, §11.16), and fast-forwards headless from it in ≤ 8-ms slices (B.12). `orgasm` has no scrubber or seek, only Restart (its manual mode has no fixed span). Toggling a network during a scenario is allowed. Inputs continue unchanged, and checkpoints of the original switch set are marked "not evaluated" for that run.
+Playback: Play and Restart both start from the cached resting state, so a restart replays bit-for-bit (§11 determinism). Seeking restores the nearest kernel snapshot, taken every 10 % of the span (`snapshot()` / `restore()`, §11.16), and fast-forwards headless from it in ≤ 8-ms slices (B.12). `pleasure` has no scrubber or seek, only Restart (its manual mode has no fixed span). Toggling a network during a scenario is allowed. Inputs continue unchanged, and checkpoints of the original switch set are marked "not evaluated" for that run.
 
 ### 12.3. Scenario inputs
 
@@ -5282,7 +5282,7 @@ Playback: Play and Restart both start from the cached resting state, so a restar
 | `meal` | Energy in the liquid phase | 35 | % | — | low | [model] |
 | `stressor` | Drive | psychosocial stressor for 15 min with 1-min onset and offset ramps, at the §9 "pulsatile" drive level | min | H | medium | [model]; TSST class (Kirschbaum, Pirke & Hellhammer 1993 [unverified]) |
 | `infection` | Bolus | intravenous endotoxin, single bolus at tH = 0 | 2 ng/kg | H | medium | [model]; human endotoxin dose class (Copeland et al. 2005 [unverified]) |
-| `orgasm` | Stimulus | DOPAMINE.md demo cycle | — | — | — | DOPAMINE.md §9.6 |
+| `pleasure` | Stimulus | DOPAMINE.md demo cycle | — | — | — | DOPAMINE.md §9.6 |
 
 Inputs never carry physiology. In the prototype, the late cardiac acceleration of `loudSound` was injected as a scenario-side sympathetic kernel γ(t) = (t/35)³·e^{3(1 − t/35)} that peaks at 35 s [model]. In production that command comes from the §7 defence response, and the scenario carries only the sound. The normalised stressor drive (0–1) maps to the central commands in the §11 coupling list and, as u_stress, to the §9.4 drive term (G_s).
 
@@ -5308,14 +5308,14 @@ At 55 °C, transduction takes ≈ 0.2 s at the default depth, so withdrawal, fir
 | `meal` | 0–2 min → 10; 2–12 min → 30; 12–60 min → 120; 1–6 h → 600 | — | 87.4 s |
 | `stressor` | 0–2 min → 10; 2–20 min → 60; 20 min–3 h → 180 | — | 84.5 s |
 | `infection` | 0–30 min → 60; 0.5–8 h → 900 | — | 62.1 s |
-| `orgasm` | not a `clockKeys` list: the scenario's own clock (legacy `LogRamp`; after the DOPAMINE.md §9.8 port the DOPAMINE.md §9.3 clock) through the §11.14 delegate, state-triggered | — | ≈ 131 s per demo cycle after the port (DOPAMINE.md §9.6) |
+| `pleasure` | not a `clockKeys` list: the scenario's own clock (legacy `LogRamp`; after the DOPAMINE.md §9.8 port the DOPAMINE.md §9.3 clock) through the §11.14 delegate, state-triggered | — | ≈ 131 s per demo cycle after the port (DOPAMINE.md §9.6) |
 
 Screen lengths are computed on a 600-Hz screen grid with the A.4 slew (≤ 1 decade per screen s) and anticipation of falling keyframes: species —, high confidence (arithmetic). The keyframes are [model]. They follow four rules:
 
 - Every packet on an edge ≥ 50 mm stays ≥ 2.5 screen s in flight wherever possible (A.4). The palm → `drg.C7` Aδ packet (52.7 ms) takes 2.6 screen s at ×0.02. The C packet's transit is 0.81 s (1,036.8 − 224.0 ms, §12.5) and it is emitted at 224 ms, inside the first (×0.02) window, so it spends its first 0.18 human s there (8.8 screen s) and the remaining 0.64 s at the second keyframe: ≈ 10.6 screen s in all. Taken alone the second window would give 0.81/0.35 = 2.3 screen s, below the 2.5 s rule, so that keyframe is ×0.3 rather than ×0.35 (2.7 screen s for the whole transit on its own); the A.4 target for a 0.81 s transit is clamp(0.81/2.5, …) = 0.32.
 - The heartbeat is shown at its real rate only while kh ≤ 1. Above that it is rate-coded, and gut slow waves switch to envelope mode at the `meal` keyframes (A.9, §8, §13).
 - Keyframes never change step sizes (A.4).
-- No scenario exceeds ≈ 90 screen s apart from `orgasm`, whose clock DOPAMINE.md owns.
+- No scenario exceeds ≈ 90 screen s apart from `pleasure`, whose clock DOPAMINE.md owns.
 
 ### 12.5. Touching a hot object (`hotObject`)
 
@@ -5463,7 +5463,7 @@ Paths:
 
 HR peaks 0.8 h before core temperature, and the ratio +24.6 bpm / +1.35 °C ≈ 18 bpm/°C matches the endotoxin slope of §10.6 (≈ 19), not the natural-fever 8.5 bpm/°C. The prototype used an additive HR law, in which the direct SA-node term was 7.6 bpm/°C × 1.35 °C ≈ 10 bpm and the rest was the PGE2 command. Under §7.5's multiplicative law with f_T = 1 + 0.075·(tCore − 37) (§10.6) the direct term is k_T · hr per °C: 7.6 bpm/°C at IHR (autonomic off) and ≈ 5–7 bpm/°C with autonomic on. The HR rows must be re-run on the §7 law; the immune and temperature rows follow the §10.2 kinetic block and the §7.10 heat balance, which transcribe the prototype.
 
-### 12.13. Orgasm – dopamine (`orgasm`) and the regression requirement
+### 12.13. Pleasure – dopamine (`pleasure`) and the regression requirement
 
 DOPAMINE.md owns inputs, internals and timeline (§9.6). §11 owns the adapter. This section owns the regression requirement:
 
@@ -5477,7 +5477,7 @@ DOPAMINE.md owns inputs, internals and timeline (§9.6). §11 owns the adapter. 
 
 Prototype on the current `src/response.js`, with `src/dopamine.js` wired as in `src/main.js` L88–L90:
 
-| Run | Inevitability (screen s / human min) | Orgasm phase (human min) | HR max (bpm) |
+| Run | Inevitability (screen s / human min) | Pleasure phase (human min) | HR max (bpm) |
 |---|---|---|---|
 | Frame-driven `update(dt)`, seeded noise (seed 1), 30 / 60 / 144 fps | — / 7.28, 9.42, 8.75 | 7.32, 9.46, 8.80 | 120.1 |
 | Fixed 0.05-s grid, seeded, at all three fps | — / 8.15–8.16 | 8.20 | 120.2 |
@@ -5505,7 +5505,7 @@ Prototype outcomes. "=" means within ±1 % of all networks on. Stressor values u
 | `meal` | unavailable | gastric phases =; ingestion shown as efference only, food delivered to the stomach by assumption [model] | retention 81/64/31 %; no cephalic phase; SBP −16.6 at 30 min, plateau −18.6; HR flat | retention 100 %; sphincters closed; no CCK rise; cephalic insulin only | retention 75/53/15 % (no hormonal brake); no insulin action; SBP −4.0 | = |
 | `stressor` | central form | = | HR flat at 101.0; no adrenaline; ACTH and cortisol = (×2.21 at 37 min) | = | no adrenaline, ACTH or cortisol rise; HR +10.3 at 1.3 min | = |
 | `infection` | unavailable | fever slower and smaller (no shivering): +1.15 °C at 4.06 h; HR +23.1 | TNF AUC +14 %, IL-6 AUC +12 %; fever +1.25 °C at 3.96 h; HR 101.0 + 9.5 (SA-node temperature only) | ≈ = (TNF AUC +1 %) | IL-6 AUC +15 %; cortisol flat; fever +1.41 °C at 3.52 h; HR +21.7 | TNF AUC +15 %, IL-6 AUC +31 %; no fever, HR rise or cortisol rise |
-| `orgasm` | central form (§11) | central route only; no rhythmic pudendal stream (§11) | hr = IHR, tagged intrinsic; BP at the autonomic-off rest level; pelvic parasympathetic command has no effect (§11) | = | prolactin and oxytocin clamped; TIDA loop frozen (§11; DOPAMINE.md) | = |
+| `pleasure` | central form (§11) | central route only; no rhythmic pudendal stream (§11) | hr = IHR, tagged intrinsic; BP at the autonomic-off rest level; pelvic parasympathetic command has no effect (§11) | = | prolactin and oxytocin clamped; TIDA loop frozen (§11; DOPAMINE.md) | = |
 
 ### 12.15. Brain-only forms
 
@@ -5514,7 +5514,7 @@ Prototype outcomes. "=" means within ±1 % of all networks on. Stressor values u
 | `loudSound` | central | Sound enters at `cochNuc` (`portCoch`, A.5): central auditory stations, `mgn`, `a1`, `pnc`, the `lc` phasic burst (100 ms in the prototype) and `amygdala`. Blink and limb commands end at `portCranMotor` / `portRS` as efference only. No SCR, pupil or HR; vitals "—". |
 | `brightLight` | central | Light enters at `retina` (`portRetina`): `lgn`, `v1`, `sc`, `scn`. The `opn` → `ew` command ends as efference only, so there is no pupil response. |
 | `stressor` | central | `amygdala`, `pvn` and `rvlm` compute their commands. With cortisol clamped at basal (A.5 life-support rule), the PVN CRH command rises to ×8.5 at 15 min (variant E drive; ×6.0 with the earlier kernel's defaults; with §9.4 it relaxes toward 1 + G_s = ×7 with t½ 4 min), falls below ×1.6 by 30 min, and is shown as a tint. No ACTH, cortisol or adrenaline. |
-| `orgasm` | central | DOPAMINE.md quantities; peripheral coupling removed (§11); vitals "—". |
+| `pleasure` | central | DOPAMINE.md quantities; peripheral coupling removed (§11); vitals "—". |
 | `hotObject`, `kneeJerk`, `standUp`, `meal`, `infection` | unavailable | Greyed in the Scenarios dropdown (A.3.5). Manual smell and taste stay available (§12.17). |
 
 ### 12.16. Optional scenarios
@@ -5636,7 +5636,7 @@ Tolerances are this section's acceptance bands for the implementation, not physi
 | 40 | `infection`, autonomic off | TNF higher (inflammatory reflex lost) | direction (§10) | R | direction | TNF AUC +14 % | pass |
 | 41 | `infection`, neuroimmune off | No fever, cytokines higher | A.5 | — | ΔtSet = 0 | 0; IL-6 AUC +31 % | pass |
 | 42 | all | Determinism across frame rates | §11 | — | max \|Δ\| = 0 | 0 at the §11.16 set (10, 23.7, 30, 60, 144, 240 fps, adaptive) and 60 fps fixed vs a 1-kHz reference; 999 samples × 11 states | pass |
-| 43 | `orgasm` | Regression R1–R3 | §12.13; DOPAMINE.md §9.6 after the §9.8 port | — | exact against the legacy path of the same commit (R1); R3 after the port | R1 assertable now; the 10.9-s gap to DOPAMINE.md §9.6 is the expected pre-port difference (§12.13) | open (R3 until Phase 0a) |
+| 43 | `pleasure` | Regression R1–R3 | §12.13; DOPAMINE.md §9.6 after the §9.8 port | — | exact against the legacy path of the same commit (R1); R3 after the port | R1 assertable now; the 10.9-s gap to DOPAMINE.md §9.6 is the expected pre-port difference (§12.13) | open (R3 until Phase 0a) |
 | 44 | Repeat, non-habituating readouts | Stretch reflex, ABR, light reflex | unchanged [T] | H | ±5 % per trial | no habituation implemented | pass (trivially) |
 | 45 | Repeat `loudSound` ×5 | Blink and SCR amplitude | monotone decline [T] (§4, §6, §7) | H | trial 5 < trial 1 | not run; implementable with the §4.9 trace and §5.12 constants (g_hab 0.54 at trial 5) | open |
 | 46 | Repeat after a novel stimulus | Dishabituation | recovery [T] | H | direction | not run; implementable (§4.9) | open |
@@ -5657,7 +5657,7 @@ The §11 headless harness runs:
 - the optional scenarios;
 - one manual stimulus per sense with its episode clock;
 - the repetition rows 44–46;
-- the orgasm regression row 43 against the legacy path of the same commit (the 0.05-s grid after the DOPAMINE.md §9.8 port).
+- the pleasure regression row 43 against the legacy path of the same commit (the 0.05-s grid after the DOPAMINE.md §9.8 port).
 
 On this workstation the prototype needs 12 s for the fast scenarios and 17 s for the slow ones under all switch sets.
 
@@ -5670,7 +5670,7 @@ On this workstation the prototype needs 12 s for the fast scenarios and 17 s for
 - Gastric emptying (§8). The 2 h retention failure was the unscaled pyloric brake, now re-tuned with `brakeGain` 8 (§8.8); rows 28 and the §8.13 outputs must be re-run on the kernel to confirm. The 600-kcal splanchnic load still lowers SBP by 3 mmHg at 6 h.
 - Postprandial hypotension with autonomic off reaches −18.6 mmHg. It depends on the [model] renin sympathetic share and the splanchnic gain (§7, §9).
 - Endotoxin HR peaks 0.8 h before core temperature (§10). Is a delayed central sickness drive wanted?
-- Orgasm regression. The current code's deterministic ignition (62.6 s / 10.43 min) differs from DOPAMINE.md §9.6 (51.7 s / 8.61 min) because §9.6 describes the ported model. Phase 0a (B.15) applies the DOPAMINE.md §9.8 port and records the references again; regenerating §9.6 from the post-port code instead is optional and needs approval. DOPAMINE.md values are not changed here.
+- Pleasure regression. The current code's deterministic ignition (62.6 s / 10.43 min) differs from DOPAMINE.md §9.6 (51.7 s / 8.61 min) because §9.6 describes the ported model. Phase 0a (B.15) applies the DOPAMINE.md §9.8 port and records the references again; regenerating §9.6 from the post-port code instead is optional and needs approval. DOPAMINE.md values are not changed here.
 - Habituation (§4.9, §5.12). The slow trace and its constants exist; its reset rule on Restart (reset to the cached resting state, H = 0) should be confirmed.
 - ABR wave V and the LC phasic latency are inserted, not computed. The rate graph for central auditory stations and the LC (§3, §11) must reproduce them.
 - `meal` with somatic off delivers food to the stomach by assumption. Is that acceptable, or should the scenario be unavailable?
@@ -5739,7 +5739,7 @@ Principles:
 2. Hue is never the only code. Every code also has a non-hue carrier (§13.5).
 3. 2,300 K amber means dopamine and nothing else (A.8 #19).
 4. Packets are population volleys. Spikes are never drawn. Above the packet-rate cap, activity becomes shimmer (§13.8).
-5. Body packets on modelled edges are slowed only by the disclosed clock. Declared exceptions: the dopamine tract flow (DOPAMINE.md §8.1, a declared visual slowdown) and the orgasm-scenario pelvic markers (A.8 #21; §13.9), both disclosed as not to scale (§13.14).
+5. Body packets on modelled edges are slowed only by the disclosed clock. Declared exceptions: the dopamine tract flow (DOPAMINE.md §8.1, a declared visual slowdown) and the pleasure-scenario pelvic markers (A.8 #21; §13.9), both disclosed as not to scale (§13.14).
 6. A network that is switched off stays visible as a ghost (§13.10).
 7. The figure is clinical and non-explicit (§13.2).
 8. The photosensitivity limiter has the last word on every amplitude, fade and rate (§13.15).
@@ -5784,7 +5784,7 @@ Mannequin content rules. These apply in every mode and every view:
 - The trunk and pelvis never move. The pelvic region never changes luminance rhythmically (§13.9).
 - Response profiles never become sex-coded presets or colours.
 
-DOPAMINE.md §10 rule 7 permits the neutral body network "as specified" in ANALYSIS.md, and the rules above are that specification. Rule 7 also states that the dopamine scenario adds nothing below the brainstem except the labelled A11 beam. The pelvic markers of A.8 #21 therefore wait for the rule-7 amendment proposed in §11.18 and the user's confirmation (§13.18); until both exist, the pelvic streams keep their resting display during `orgasm`.
+DOPAMINE.md §10 rule 7 permits the neutral body network "as specified" in ANALYSIS.md, and the rules above are that specification. Rule 7 also states that the dopamine scenario adds nothing below the brainstem except the labelled A11 beam. The pelvic markers of A.8 #21 therefore wait for the rule-7 amendment proposed in §11.18 and the user's confirmation (§13.18); until both exist, the pelvic streams keep their resting display during `pleasure`.
 
 ### 13.3. Internal structures, flux, depth and brain dominance
 
@@ -5959,13 +5959,13 @@ colour = flux · mix(base, tint · Y_base/Y_tint, m), with m = 0.8 · a_mod and 
 | Pairwise rendered ΔE2000 of co-displayed tints | ≥ 10 | — | low | A.7 |
 | Mutually exclusive pairs (< 10) | prolactin/histamine 5.6; GABA/noradrenaline 8.7; GABA/acetylcholine 7.3; opioid/acetylcholine 6.7; opioid/orexin 4.0; acetylcholine/orexin 9.7 | — | high | computed (`modtint.mjs`; orexin rows `verify-editor/tint.mjs`) |
 | Every tint against every network role that can share a view (pituitary, PVN, arcuate, LC, raphe, brainstem ports) | ΔE2000 ≥ 10, or the network glow on brain-side targets is drawn neutral (flux only, no hue). Adopted: hormone and cytokine target glows on brain nuclei are neutral (§13.8), because prolactin vs neuroendocrine (1.7), noradrenaline vs neuroimmune (1.3), GABA vs enteric (2.8) and serotonin vs sympathetic (3.6) cannot be told apart | — | high | computed (`verify-safety-wording/pair.mjs`) |
-| Default set `orgasm`: prolactin, serotonin, GABA, opioid | min 11.0 (prolactin/serotonin) | — | high | computed |
+| Default set `pleasure`: prolactin, serotonin, GABA, opioid | min 11.0 (prolactin/serotonin) | — | high | computed |
 | Default set "arousal" for manual stimuli and `loudSound`, `brightLight`, `standUp`, `meal`: noradrenaline, acetylcholine, serotonin, histamine | min 15.4 (serotonin/histamine) | — | high | computed |
 | Default set "pain" for `hotObject` and manual pain: noradrenaline, serotonin, opioid, histamine | min 15.4 (serotonin/histamine) | — | high | computed |
 | Default set "hypothalamic" for `stressor`, `infection`, `sleepSound`: histamine, orexin, serotonin, noradrenaline (acetylcholine replaced, because orexin at 126° sits 9.7 from it) | min 15.4 (serotonin/histamine) | — | high | computed |
 | Limits on every tint | rendered C ≤ 0.08 (below the 0.12–0.15 lantern cap, DOPAMINE.md §8.5); hue outside the reserved warm sector 30–125° (the same sector as the body palette, §13.5); red ratio ≤ 0.50 (maximum 0.46); ΔE2000 to amber ≥ 17 | — | low | [model] |
 
-If a user picks a tint that conflicts with one already shown, the choice is refused and the HUD names the conflicting tint. Tints also collapse under dichromacy, so the legend always names the source nuclei, and values are read from gauges. The substitution mapping changes how the four DOPAMINE.md tints render, but it does not change the orgasm-scenario traces (A.8 #21). It needs a matching revision of the DOPAMINE.md §8.1 mapping row. Until that revision is adopted, the orgasm scenario keeps the additive DOPAMINE.md tints, and the shortfall listed above remains (§13.18).
+If a user picks a tint that conflicts with one already shown, the choice is refused and the HUD names the conflicting tint. Tints also collapse under dichromacy, so the legend always names the source nuclei, and values are read from gauges. The substitution mapping changes how the four DOPAMINE.md tints render, but it does not change the pleasure-scenario traces (A.8 #21). It needs a matching revision of the DOPAMINE.md §8.1 mapping row. Until that revision is adopted, the pleasure scenario keeps the additive DOPAMINE.md tints, and the shortfall listed above remains (§13.18).
 
 ### 13.7. Brain, organ and effector display
 
@@ -6043,7 +6043,7 @@ Rhythm rule. A periodic luminance or motion is drawn cycle by cycle only while i
 | Beat shape | raised cosine, ≥ 150 ms `tS` | — | — | low | [model] |
 | SA → AV → ventricle sequence on small points | shown at `kh` ≤ 0.1; ≤ 2 Hz per point | — | — | low | [model] |
 | Heart size, Thorax view / Whole body view | ≈ 297 × 271 (≈ 63,000 px², about 2.9 × the flash area) / ≈ 57 × 52 | px | — | high | computed from §2.8 extents |
-| Pelvic streams in `orgasm` (only after the rule-7 amendment is confirmed, §13.18) | schematic, non-rhythmic activity markers, not modelled volleys: ≤ 0.5 per s per stream, jittered ±40 %, never phase-locked to the contraction model; rate and speed not to scale (§13.14); ≤ +30 % gain; the contraction rhythm appears only in the HUD trace | 1/s | — | low | [model]; A.8 #21 |
+| Pelvic streams in `pleasure` (only after the rule-7 amendment is confirmed, §13.18) | schematic, non-rhythmic activity markers, not modelled volleys: ≤ 0.5 per s per stream, jittered ±40 %, never phase-locked to the contraction model; rate and speed not to scale (§13.14); ≤ +30 % gain; the contraction rhythm appears only in the HUD trace | 1/s | — | low | [model]; A.8 #21 |
 
 | Limb motion (rigid segment transforms in the vertex shader) | Value | Unit | Species | Conf. | Source |
 |---|---|---|---|---|---|
@@ -6130,17 +6130,17 @@ The keyboard site list is a fully keyboard-operable alternative to clicking (arr
 
 ### 13.13. HUD dropdowns, labels and controls
 
-Every dropdown is collapsible. Its head shows the title, at most one short status chip (for example the FPS badge or the "rat-calibrated" pill, `index.html` L39, L127) and the chevron; never a subtitle line, tagline or one-line summary (user decision 7). Open states are remembered per dropdown, as now (`src/ui.js` L76–L79). The existing vitals dropdown titled "Body" (`index.html` L94, store key `vitals`) is renamed **Vitals** and keeps its key. The new **Body** dropdown takes the key `body`. Default at first load: whole body, all networks on, the orgasm scenario playing in demo mode on the Dopamine system view (`?scenario=none`: the Upper body view, no scenario), all dropdowns collapsed (A.7).
+Every dropdown is collapsible. Its head shows the title, at most one short status chip (for example the FPS badge or the "rat-calibrated" pill, `index.html` L39, L127) and the chevron; never a subtitle line, tagline or one-line summary (user decision 7). Open states are remembered per dropdown, as now (`src/ui.js` L76–L79). The existing vitals dropdown titled "Body" (`index.html` L94, store key `vitals`) is renamed **Vitals** and keeps its key. The new **Body** dropdown takes the key `body`. Default at first load: whole body, all networks on, the pleasure scenario playing in demo mode on the Dopamine system view (`?scenario=none`: the Upper body view, no scenario), all dropdowns collapsed (A.7).
 
 | Dropdown (order) | Contents and exact labels | Brain-only mode |
 |---|---|---|
 | Body | Segmented control "Brain only" / "Whole body"; switches "Somatic", "Autonomic", "Enteric", "Neuroendocrine", "Neuroimmune", each with its §13.5 swatch and a pattern glyph | switches greyed, state remembered |
 | Interventions | "None"; "Spinal cord injury" (level, type, phase); "Nerve section" (nerve, day); "Dorsal rhizotomy"; "Heart transplant"; "Atropine"; "Truncal vagotomy"; "Sympathectomy T2–T3" (stellate option); "Pure autonomic failure"; "Adrenalectomy"; "Hypophysectomy"; "Splenic denervation"; "Vagus nerve stimulation (relative efferent drive 0–1, model; experimental)" (slider; hover "Animal and early human data; not a clinical setting", §10.4); one at a time (§11) | greyed |
 | Stimulus | Sense ("Vision", "Hearing", "Touch", "Pain", "Temperature", "Smell", "Taste", "Balance", "Proprioception", "Interoception"); Mode; Intensity (physical units, §5 markers); Duration; Side; Site ("Pick on body" or the keyboard list); "Apply"; Repeat (count, interval, §12); readout lines (§13.12); "Clear" | special senses only |
-| Scenarios | A.3.5 labels; Play/Pause, Restart; scrubber on a log₁₀(`tH`) axis from 1 ms to the scenario span with §12 checkpoint ticks; seeking restores the nearest snapshot (every 10 % of the span) and fast-forwards deterministically (§12.2); "Orgasm – dopamine" has Restart only. The "Orgasm – dopamine" entry carries its existing options, moved from Settings (`index.html` L151–L195): mode, stimulation level, response profile, refractory duration, post-orgasm hypothesis | per A.3.5 |
+| Scenarios | A.3.5 labels; Play/Pause, Restart; scrubber on a log₁₀(`tH`) axis from 1 ms to the scenario span with §12 checkpoint ticks; seeking restores the nearest snapshot (every 10 % of the span) and fast-forwards deterministically (§12.2); "Pleasure – dopamine" has Restart only. The "Pleasure – dopamine" entry carries its existing options, moved from Settings (`index.html` L151–L195): mode, stimulation level, response profile, refractory duration, post-climax hypothesis | per A.3.5 |
 | Time | Clock readout (A.4 format) followed by "lock", "scenario" or "auto"; presets "Reflex", "Pain", "Autonomic", "Gut", "Endocrine", "Immune", "Circadian"; log slider over the A.4 `kh` range; "Lock", "Auto", "Pause" | available |
 | Brain systems | Overlays "Thalamocortical", "Basal ganglia loops", "Cerebellar loops", "Limbic", "Hypothalamus", "Brainstem centres", "Large-scale networks (functional connectivity)"; "State" select (`wakeAlert` … `rem`, §3) | available |
-| Vitals | "Heart rate", "Blood pressure", "Respiration", "Pupil L/R", "Skin conductance", "Core temperature" (with set point), "Skin temperature", "Gut motility", "Cortisol", "Adrenaline", "IL-6", "Sickness behaviour"; "Contractions" (orgasm scenario only); tags "intrinsic", "basal", "clamped", "ventilation maintained (model assumption)", "central chemoreflex only", "switch transient (model)", "syncopal range — not a viable steady state", "—"; an "Intervention" chip in the head while a preset is active; 60 s `tS` sparklines labelled with the `tH` span they cover | body values "—" |
+| Vitals | "Heart rate", "Blood pressure", "Respiration", "Pupil L/R", "Skin conductance", "Core temperature" (with set point), "Skin temperature", "Gut motility", "Cortisol", "Adrenaline", "IL-6", "Sickness behaviour"; "Contractions" (pleasure scenario only); tags "intrinsic", "basal", "clamped", "ventilation maintained (model assumption)", "central chemoreflex only", "switch transient (model)", "syncopal range — not a viable steady state", "—"; an "Intervention" chip in the head while a preset is active; 60 s `tS` sparklines labelled with the `tH` span they cover | body values "—" |
 | Live | Event log (`tH`, station, event, fibre class and velocity, simulated vs analytic latency and target range), ≤ 50 entries, newest first; phase description; last stimulus path | available |
 | Dopamine | existing (DOPAMINE.md §8.6) | available |
 | Modulators | legend of ≤ 4 active tints with source-nucleus names and the exclusive-pair rule (§13.6); gauges incl. noradrenaline, acetylcholine, histamine, orexin, oxytocin | available |
@@ -6156,7 +6156,7 @@ Every dropdown is collapsible. Its head shows the title, at most one short statu
 | Event-log announcements (`aria-live="polite"`) | ≤ 1 per 2 | s | — | low | [model] |
 | Clock step per key press | 1 decade of `kh` (the A.4 slew still applies) | — | — | low | [model] |
 
-Existing keys keep their meaning: Space, D, P, V, H, I, F and Esc (`src/ui.js` L404–L446). New keys are B (master switch), L (clock lock), `[` and `]` (clock down or up one decade) and Enter (apply the armed stimulus while focus is in the Stimulus dropdown or site list). Network switches get no global keys, so that they cannot be toggled by accident. Stimulate and Distract (`index.html` L214–L215) appear only while the orgasm scenario is active. The HUD dims at the climax (`src/ui.js` L552–L554; `style.css` L67) in that scenario only, over t_fade (§13.15). Opacity fades are not motion, so the fade also runs under reduced motion: `.hud` is removed from the reduced-motion rule (`style.css` L563–L567), which today makes the dim instant. The canvas `aria-label` (`index.html` L11) changes with the mode.
+Existing keys keep their meaning: Space, D, P, V, H, I, F and Esc (`src/ui.js` L404–L446). New keys are B (master switch), L (clock lock), `[` and `]` (clock down or up one decade) and Enter (apply the armed stimulus while focus is in the Stimulus dropdown or site list). Network switches get no global keys, so that they cannot be toggled by accident. Stimulate and Distract (`index.html` L214–L215) appear only while the pleasure scenario is active. The HUD dims at the climax (`src/ui.js` L552–L554; `style.css` L67) in that scenario only, over t_fade (§13.15). Opacity fades are not motion, so the fade also runs under reduced motion: `.hud` is removed from the reduced-motion rule (`style.css` L563–L567), which today makes the dim instant. The canvas `aria-label` (`index.html` L11) changes with the mode.
 
 ### 13.14. Disclosures and uncertainty labels
 
@@ -6171,7 +6171,7 @@ Existing keys keep their meaning: Space, D, P, V, H, I, F and Esc (`src/ui.js` L
 | Hormone and cytokine glows | "Plasma level, not vessels" | legend |
 | Body brightness | "Brightness normalised for visibility" | About |
 | Packets on modelled edges | "Population volleys at modelled human conduction velocities (one default per fibre class) along schematic routes, slowed only by the shown clock; not single spikes" | About, Live |
-| Pelvic streams, orgasm scenario (once confirmed, §13.18) | "Schematic activity marker; timing not to scale" | legend, Live |
+| Pelvic streams, pleasure scenario (once confirmed, §13.18) | "Schematic activity marker; timing not to scale" | legend, Live |
 | Inflammatory-reflex efferent | "Contested route" | legend, Live |
 | Immune → brain inter-wave delay (§10.3) | "Illustrative timing" | Live |
 | Locomotor CPG (§6.13) | "Inferred in humans" | hover |
@@ -6254,8 +6254,8 @@ B.4 owns the module and interface list (§11.16). The display-side responsibilit
 | Current state | Change | Owner |
 |---|---|---|
 | Vitals dropdown titled "Body" (`index.html` L94) | renamed "Vitals"; new "Body" dropdown for the switches | §13.13 |
-| Orgasm options and View select in Settings (`index.html` L151–L195) | orgasm options → Scenarios; View → Views; Quality → Performance | §13.13 |
-| Stimulate and Distract always visible (`index.html` L214–L215) | visible only in the orgasm scenario | §13.13 |
+| Pleasure options and View select in Settings (`index.html` L151–L195) | pleasure options → Scenarios; View → Views; Quality → Performance | §13.13 |
+| Stimulate and Distract always visible (`index.html` L214–L215) | visible only in the pleasure scenario | §13.13 |
 | Additive modulator tints (`src/dopamine.js` L82–L86; `src/shaders.js` L93) | chromaticity substitution, pending a DOPAMINE.md §8.1 revision | §13.6 |
 | Uniform arrays (`src/shaders.js` L30, L63, L122) | region data texture | §11 |
 | Reduced-motion auto-orbit spin/3 (`src/camera.js` L44) | off | DOPAMINE.md §10 rule 6 |
@@ -6284,7 +6284,7 @@ These tests run headless at fixed seeds, with WebGL readback where an image is n
 
 ### 13.18. Open questions
 
-- The chromaticity-substitution tints (§13.6) change how the four DOPAMINE.md tints render. Should DOPAMINE.md §8.1 adopt the change, or should the orgasm scenario keep additive tints whose rendered contrast is ΔE2000 1.7–6.4 against untinted stars, with GABA and opioid only 7.2 apart?
+- The chromaticity-substitution tints (§13.6) change how the four DOPAMINE.md tints render. Should DOPAMINE.md §8.1 adopt the change, or should the pleasure scenario keep additive tints whose rendered contrast is ΔE2000 1.7–6.4 against untinted stars, with GABA and opioid only 7.2 apart?
 - Every network swatch and tint set collapses under simulated dichromacy (ΔE2000 0.1–3.4 for swatches). Is redundant coding enough, or should Settings offer a CVD palette mode?
 - The body zoom exponent γ_body = 1 and the §13.3 luminance targets are design values. They need rendered calibration across tiers, displays and exposure.
 - Should torso sections become superellipses (exponent ≈ 2.5–3, §2.16)? That would correct the chest wall by ≈ 15 mm, and the §2.7 sites would have to be re-snapped.
@@ -6293,7 +6293,7 @@ These tests run headless at fixed seeds, with WebGL readback where an image is n
 - Heart: whole-cluster beat at ≤ 8 %, or only the conduction sequence on small points?
 - Canvas packet labels are off by default. Are they needed in limb close-ups?
 - Digit picking: are digit capsules plus the keyboard list enough, or is a finer hand mesh needed for median, ulnar and radial territories?
-- The orgasm pelvic-marker rule (schematic, non-rhythmic, ≤ 0.5 per s, rate and speed not to scale) is a content choice. It needs the user's confirmation that it may amend DOPAMINE.md §10 rule 7 ("adds nothing below the brainstem except the A11 beam") with the §11.18 wording; until then the streams keep their resting display.
+- The pleasure pelvic-marker rule (schematic, non-rhythmic, ≤ 0.5 per s, rate and speed not to scale) is a content choice. It needs the user's confirmation that it may amend DOPAMINE.md §10 rule 7 ("adds nothing below the brainstem except the A11 beam") with the §11.18 wording; until then the streams keep their resting display.
 - The full texts of Harding et al. 2005 and Fisher et al. 2005 were not read, only their abstracts. Wilkins 1995 and the CIEDE2000 origin paper are [recalled].
 - The lazy-build slice, the ultra-tier body generation time and the display CPU budget are unmeasured.
 - Should the flash area and window shrink on touch devices, which are viewed at about 30–40 cm? The §13.15 bound may be reduced at runtime, never enlarged.
@@ -6425,7 +6425,7 @@ All 137 captures in `brain-system/raw/` were made for this work; each section's 
 
 Stems omit the prefix `en_wikipedia_org_api_rest_v1_page_html_` and `.md`. `_E2_80_93` encodes an en dash and `_27` an apostrophe. Long stems are truncated: `…_ad` and `…_th` are the hypothalamic–pituitary–adrenal and hypothalamic–pituitary–thyroid axes, and `Dorsal_column_E2_80_93medial_lemniscus_pa` is the dorsal column–medial lemniscus pathway. `Volume_transmission` resolves to the Neuromodulation article and duplicates its text; `Temporal_difference_learning` holds no subject content (DOPAMINE.md §2.5).
 
-Earlier captures: `brain-system/raw/` holds 11 physiology captures (Human_sexual_response_cycle, Mesolimbic_pathway, Nucleus_accumbens, Orgasm, Oxytocin, Periaqueductal_gray, Prolactin, Refractory_period_sex, Sex_flush, Sexual_arousal, Vasocongestion). They are used through DOPAMINE.md §11.1 and `RESPONSE.md` §11 and cited with a folder prefix. The same folder holds 4 astrophysics captures (Active_galactic_nucleus, Astrophysical_jet, Barred_spiral_galaxy, Messier_87). `anger-galaxy/raw/` holds 10 captures (Anger, Density_wave_theory, Diffraction_spike, Galaxy_rotation_curve, H_II_region, Initial_mass_function, Ring_galaxy, Spiral_galaxy, Starburst_galaxy, Stellar_classification), the rendering heritage of `anger-galaxy/research/ANALYSIS.md`. Neither the astrophysics nor the anger captures are physiological sources.
+Earlier captures: `brain-system/raw/` holds 10 physiology captures (Human_sexual_response_cycle, Mesolimbic_pathway, Nucleus_accumbens, Oxytocin, Periaqueductal_gray, Prolactin, Refractory_period_sex, Sex_flush, Sexual_arousal, Vasocongestion); the capture of the Wikipedia article on the climax phase was deleted on 8 December 2026 (`brain-system/raw/REDACTIONS.md`). They are used through DOPAMINE.md §11.1 and `RESPONSE.md` §11 and cited with a folder prefix. The same folder holds 4 astrophysics captures (Active_galactic_nucleus, Astrophysical_jet, Barred_spiral_galaxy, Messier_87). `anger-galaxy/raw/` holds 10 captures (Anger, Density_wave_theory, Diffraction_spike, Galaxy_rotation_curve, H_II_region, Initial_mass_function, Ring_galaxy, Spiral_galaxy, Starburst_galaxy, Stellar_classification), the rendering heritage of `anger-galaxy/research/ANALYSIS.md`. Neither the astrophysics nor the anger captures are physiological sources.
 
 ### 14.7. Project documents and code
 
@@ -6442,13 +6442,13 @@ Earlier captures: `brain-system/raw/` holds 11 physiology captures (Human_sexual
 
 ## Appendix A. Framework contract
 
-This appendix is binding for every section of `brain-system/research/ANALYSIS.md`. If a section disagrees with it, this appendix wins until the contract itself is revised. `research/DOPAMINE.md` stays canonical for every dopamine quantity and for the orgasm scenario's internals, so ANALYSIS.md cites it and never restates or changes those values. Document date: 2026-10-31.
+This appendix is binding for every section of `brain-system/research/ANALYSIS.md`. If a section disagrees with it, this appendix wins until the contract itself is revised. Revised on 8 December 2026 at the owner's request: the scenario formerly named after its climax phase is now `pleasure` (HUD label 'Pleasure – dopamine'), and that phase's id is `pleasure`; behaviour and numbers are unchanged (.handoff/STATE-AT-PAUSE.md decision 24). `research/DOPAMINE.md` stays canonical for every dopamine quantity and for the pleasure scenario's internals, so ANALYSIS.md cites it and never restates or changes those values. Document date: 2026-10-31.
 
 ### A.1 Conventions
 
 | Topic | Rule |
 |---|---|
-| Language | English only. British spelling (colour, centre, oesophagus, haemodynamic), as in DOPAMINE.md. Tone is clinical, scientific and non-explicit. |
+| Language | English only. British spelling (colour, centre, oesophagus, haemodynamic), as in DOPAMINE.md. Tone is clinical, scientific and non-explicit. One exception (user decision, 9 December 2026): the interface can be switched to Russian with the EN / RU switch in the top-right corner of both HUDs (or `?lang=ru`). The Russian text lives only in `src/i18n-ru.js`, keyed by the English text, and `src/i18n.js` puts it on screen; the source, the label tables of §13.13, the formatters and the stage names stay English. The Russian keeps the same tone: clinical and non-explicit, the pleasure scenario's event named only as the climax. |
 | Headings | `## N. Title` and `### N.M. Title`, numbered and in sentence case. Content follows a heading directly: no subtitle, tagline or one-line summary under any heading. |
 | Numbers | Use tables for numbers, not prose. Prose explains mechanisms and decisions and cites table rows by section (§7.4). Each number is defined in exactly one section (see A.7). Every other section references that section and does not restate the number. A short inline restatement is allowed only when followed by its owner reference, e.g. "IHR ≈ 101 bpm (§7.5)". |
 | Quantity table columns | `Quantity · Value · Unit · Species · Conf. · Source`. Coordinate tables: `Structure · id · Position (x, y, z) mm · Extent mm · Frame · Conf. · Source`. |
@@ -6457,7 +6457,7 @@ This appendix is binding for every section of `brain-system/research/ANALYSIS.md
 | Confidence | **high** (replicated direct measurement), **medium** (one line of evidence or indirect), **low** (estimate, extrapolation, design choice or contested). These are the DOPAMINE.md definitions. |
 | Notation | En dash for ranges (18–23), "≈" for approximate, Unicode minus "−" in numbers, "× 10ⁿ" for powers, comma thousands (86,000). Code identifiers and file paths in backticks. Cross-references: "§7.4" within ANALYSIS.md, "DOPAMINE.md §6.4", "`src/anatomy.js` L321". |
 | Units | SI with mm, ms, s, min, h, mmHg, bpm, °C, dB SPL, cd/m², µS, pg/mL, µg/dL, pM. The kernel uses seconds for time, mm for length and m/s for velocity. Because m/s = mm/ms, delay in ms = L_mm / v_mps. |
-| Content rules | No genital structures. Pelvic anatomy appears only as schematic nerves and plexuses, bladder, rectum and an unlabelled pelvic-floor field. The pudendal nerve ends at the perineal midline. The S4–S5 perianal band, perineal sites and the pelvic-floor field are never pickable from any view; `dermatome.S3` is pickable only from posterior views (§13.12). The orgasm scenario is described only clinically and by reference to DOPAMINE.md. |
+| Content rules | No genital structures. Pelvic anatomy appears only as schematic nerves and plexuses, bladder, rectum and an unlabelled pelvic-floor field. The pudendal nerve ends at the perineal midline. The S4–S5 perianal band, perineal sites and the pelvic-floor field are never pickable from any view; `dermatome.S3` is pickable only from posterior views (§13.12). The pleasure scenario is described only clinically and by reference to DOPAMINE.md. |
 | Open questions | Every section ends with `### N.last. Open questions` (bullets), listing unverified values and decisions that need data. |
 
 ### A.2 Coordinate frames
@@ -6555,7 +6555,7 @@ Ids are camelCase ASCII. A sided instance is `id.R` / `id.L`; midline nodes have
 | `meal` | Eating a meal | §12 | unavailable |
 | `stressor` | Acute stressor | §12 | central form (no cortisol) |
 | `infection` | Infection and fever | §12 | unavailable |
-| `orgasm` | Orgasm – dopamine | DOPAMINE.md; adapter §11 | central form |
+| `pleasure` | Pleasure – dopamine | DOPAMINE.md; adapter §11 | central form |
 | optional | `valsalva` Valsalva manoeuvre, `coldFace` Cold face immersion, `sleepSound` Sound during sleep | §12 (brief) | per scenario |
 
 ### A.4 Clocks and time scales
@@ -6566,7 +6566,7 @@ Ids are camelCase ASCII. A sided instance is `id.R` / `id.L`; midline nodes have
 | `tS` | Screen time in s. Photosensitivity limits are stated in tS. |
 | `kh` | Clock rate in human s per screen s (the `response.js` convention). Range **0.005–3,600**. HUD shows `t 23.0 ms  ×1/100` (×1/n when kh < 1, ×n when kh > 1). |
 | Presets | `reflex` ×1/100 · `pain` ×1/10 · `autonomic` ×1 · `gut` ×10 · `endocrine` ×60 · `immune` ×900 · `circadian` ×3,600 |
-| Owner | One clock (`src/clock.js`) owns kh. Sources, in priority order: user lock › scenario delegate (the orgasm scenario's own clock, §11.14) › scenario keyframes › adaptive rule. Slew ≤ 1 decade per screen s in log space (a LogRamp; log-time playback emerges from this). While the orgasm delegate holds the clock, kh follows that clock verbatim, including ramps steeper than 1 decade per s, the instant switch into ONSET or `inevitability` and recovery values above 3,600 (§11.14). |
+| Owner | One clock (`src/clock.js`) owns kh. Sources, in priority order: user lock › scenario delegate (the pleasure scenario's own clock, §11.14) › scenario keyframes › adaptive rule. Slew ≤ 1 decade per screen s in log space (a LogRamp; log-time playback emerges from this). While the pleasure delegate holds the clock, kh follows that clock verbatim, including ramps steeper than 1 decade per s, the instant switch into ONSET or `inevitability` and recovery values above 3,600 (§11.14). |
 | Adaptive rule (manual stimuli) | Each click opens an **episode**. Before onset, an approach phase of log₁₀(k₀/k₁) screen s (≈ 1.7 s from ×1 to ×0.02) lowers kh; tOnset = tH_now + H_desc(kh_now, k₁) (§11.7, §11.9). Target = minimum over active layers: **leading** packets (§11.8) in flight on **extracerebral** edges ≥ 50 mm give clamp(min transit / 2.5 s, 0.005, 1) — counting sustained trains and intracerebral packets as well holds kh at its 0.005 floor, so that 200 screen s advance only 26.9 human s instead of 116.7 (§11.7); breath-averaged cardiac or evoked skin-conductance transients give 1 (§11.7); any neuroendocrine pool away from its current target gives 60 (§11.7); immune active gives 900. Scheduled stimuli less than 2.5 screen s ahead pull kh down in advance. |
 | Invariants | Velocities are never rescaled per fibre class. Step sizes never depend on kh. If the CPU budget is exceeded, the kernel stops at a step boundary and the clock commits the time reached (time slicing, §11.7), which lowers the effective kh; the step size never changes. While a scenario delegate holds the clock, `commit` is a no-op and the kernel lags the delegate's tH, carrying the backlog (§11.7, §11.14, B.6). |
 
@@ -6600,7 +6600,7 @@ Rules common to all switches:
 | **Somatic** | Spinal and trigeminal GSA afferents; α and γ motor neurons; cranial GSE/SVE motor (eye movements, jaw, face incl. blink and stapedius, pharynx and larynx, XI, XII); phrenic and intercostal output; somatic cord tracts and spinal CPG. All somatic reflexes. | Special senses; preBötC rhythm; motor commands in M1, PnC and others (efference only); autonomic, enteric, endocrine and immune networks. | Ventilation maintained at the central rhythm with clamped gases (model assumption). Central RSA persists [model]. No shivering, so fever relies on vasoconstriction and BAT. Standing up becomes a passive tilt. Startle reduces to autonomic signs. Body-surface touch, pain, temperature and proprioception produce no central or autonomic response at all. | EMG/force 0; "ventilation maintained (model assumption)" |
 | **Autonomic** | All sympathetic and parasympathetic preganglionic and postganglionic outflow (incl. adrenal medulla drive); all visceral afferents, so baroreflex and peripheral chemoreflex loops open and interoception stimuli produce nothing central. | SA node at IHR(age) (§7), still temperature-sensitive; myogenic vascular tone; ENS (peristalsis, local reflexes, small-bowel MMC uncoordinated with the stomach); HPA through blood; central CO₂ chemoreception (RTN is CNS), which alone regulates ventilation and holds resting PaCO₂ within ±2 mmHg of 40 (§7.9; HUD "central chemoreflex only"); respiratory rhythm. | Pupils fixed at the denervated diameter, no light reflex. RAAS keeps only its **non-neural** renin share (≈ 40 %: macula densa and renal baroreceptor, §7.15); the sympathetic ≈ 60 % goes with the autonomic switch, and that remaining share partly restores BP over minutes. Orthostatic and postprandial hypotension; on standing it is severe, with upright MAP in the syncopal range (§12.9); the model does not simulate loss of consciousness. No SCR, salivation, lacrimation, RSA, BAT, cephalic phase, vagal satiety or inflammatory reflex, so TNF is higher. | HR flat at intrinsic, tagged "intrinsic" |
 | **Enteric** | Myenteric and submucosal neurons: peristaltic reflex, MMC, secretomotor reflexes, tonic inhibition, rectoanal inhibitory reflex. | ICC slow waves (non-neural) with weak non-propagated contractions; enteroendocrine release; extrinsic nerves (vagal motor effective only on striated oesophagus; vagal mechanosensitivity ×0.5). | Sphincters closed (LES, pylorus, ileocaecal valve, IAS). Gastric emptying falls to the §8.8 5 % floor and transit stalls — an extreme-case model of ENS loss, pylorospasm and achalasia-like, by design [model]; Hirschsprung disease is segmental distal aganglionosis and is not the analogue (the stomach is not aganglionic in it), so no single disease is claimed. Shown quietly. Gut branch of the inflammatory reflex fails. | Motility index ≈ 0 |
-| **Neuroendocrine** | Portal transport, pituitary release to blood, posterior pituitary release, adrenal cortical and medullary hormone action, RAAS/AVP pressor actions, distant actions of gut hormones, HPT/HPG scalars. | Hypothalamic neurosecretory neurons compute commands (tints); all neural networks; paracrine actions within the gut wall. | Blood hormones relax to basal and are clamped there. No cortisol or adrenaline surge. No RAAS rescue. No cortisol brake on cytokines. Orgasm scenario: prolactin and oxytocin clamped, TIDA loop frozen. | Hormones tagged "basal" |
+| **Neuroendocrine** | Portal transport, pituitary release to blood, posterior pituitary release, adrenal cortical and medullary hormone action, RAAS/AVP pressor actions, distant actions of gut hormones, HPT/HPG scalars. | Hypothalamic neurosecretory neurons compute commands (tints); all neural networks; paracrine actions within the gut wall. | Blood hormones relax to basal and are clamped there. No cortisol or adrenaline surge. No RAAS rescue. No cortisol brake on cytokines. Pleasure scenario: prolactin and oxytocin clamped, TIDA loop frozen. | Hormones tagged "basal" |
 | **Neuroimmune** | Immune → brain (vagal immune afferent, CVO/humoral route, endothelial PGE2 → `mnpo`, cytokine → PVN). Brain → immune (inflammatory reflex, sympathetic lymphoid action, glucocorticoid action on immune cells). Fever shift; sickness behaviour. | Peripheral innate response at the challenge site (`tissue`); tSet stays 37.0. | Cytokines higher and more prolonged (both brakes lost). No fever, no fever tachycardia, no sickness behaviour. HPA not activated by infection. | Cytokines shown; tSet flat |
 
 Cross-network AND edges (an edge needs every listed network): adrenal adrenaline **release** `autonomic ∧ neuroendocrine` (its β1 **receptor effect** on the heart is `neuroendocrine` alone, because a denervated target still responds to circulating adrenaline, §7.5, §11.13); inflammatory-reflex efferent and vagal immune sensing `autonomic ∧ neuroimmune`; cortisol on immune cells `neuroendocrine ∧ neuroimmune`; cytokine → PVN `neuroimmune` (its hormonal output also needs `neuroendocrine`); vagal motor to gut smooth muscle and secretion `autonomic ∧ enteric`; gut branch of the inflammatory reflex `autonomic ∧ enteric ∧ neuroimmune`; baroreceptor-driven AVP `autonomic ∧ neuroendocrine`; cephalic phase `special ∧ autonomic` (insulin action also needs `neuroendocrine`); fever effectors: vasoconstriction and BAT `autonomic`, shivering `somatic`, set point `neuroimmune`; pupillary light reflex `special ∧ autonomic`; startle motor `special ∧ somatic`; startle autonomic signs `special ∧ autonomic`.
@@ -6642,14 +6642,14 @@ Lens sources: brain-systems → §3; signal-processing → §4; sensory → §5;
 | 6 | Somatic nervous system | Functional components and ownership; cord tract map (ξ, η); segment–vertebra rule (→ §2); 31 pairs; plexuses and named nerves (roots, territories, muscles); dermatomes and myotomes; **12-cranial-nerve table** (components, nuclei → §3, owner network per component, axon counts); descending pathways; motor units, NMJ, size principle; reflex circuits and **reflex latency table** (stretch incl. H, Ib, withdrawal and crossed extension, RIII, blink R1/R2, corneal, jaw, VOR, stapedius, startle cascade, M2, Babinski); voluntary command; CPGs (phrenic output, locomotor); respiration-under-somatic-off rule; SCI and denervation presets; which reflexes move the figure | Tract map; cord neuron count; CST counts and decussation; plexus roots; cranial axon counts; motor-unit rates; NMJ quantal data; every somatic reflex latency and threshold (incl. startle threshold); CMCT; diaphragm excursion; locomotor CPG; SCI distribution, phases, gains; denervation timeline | §2, §3, §4, §5, §7 (shared nerves, T6 rule), §11, §12, §13 (motion) |
 | 7 | Autonomic nervous system | Definition (ENS separate); anatomy; transmitter/receptor table; central autonomic network; efferent channels; effector dynamics (heart period, vessels, contractility, venous, pupil, sweat, salivary, lacrimal, bladder, BAT, airways); reflexes (baroreflex, chemoreflex, PLR, orthostatic, Valsalva, diving, cardiopulmonary, RSA, defence); respiratory control; thermoregulation; lesion presets; off-behaviour; validation targets | HR 68; BP 115/75; MAP 88; IHR(age); HRmax; vagal and sympathetic delays/τ; baroreflex parameters and BRS; orthostatic values; OH criterion; pupil values (range, baseline 4.0, denervated 5.0, PLR, kernel); SCR/SSR; rr 14; VT; HCVR; chemoreflex dynamics; RSA; tSet 37.0 and thermo thresholds; sweat; skin blood flow; saliva; bladder capacity; diving; defence response; dysreflexia (T6, SBP +20); MSNA rates | §2, §3, §4, §5, §6, §8, §9 (adrenal, AVP, RAAS), §10 (fever, reflex efferent), §11, §12, §13 |
 | 8 | Enteric nervous system and gut–brain axis | ENS anatomy and classes; ICC slow waves; electromechanical gate; peristaltic reflex; MMC and fed pattern; oesophagus, LES, TLESR, sphincters; emptying and transit; HAPC; extrinsic innervation and afferent levels; enteroendocrine cells and **gut hormones (secretion, kinetics, targets)**; serotonin; microbiota; cephalic phase; gut–brain routes and central integration; hybrid motility model; ENS-off and autonomic-off behaviour; interoceptive gut stimuli; tests | All ENS and gut numbers incl. hormone kinetics, vagal afferent fraction, MMC, transit, slow waves, cephalic timing, microbiota, 5-HT distribution, model segment resolution | §2, §3, §4, §5, §7, §9, §10, §11, §12 (meal), §13 (envelope mode) |
-| 9 | Neuroendocrine network | Parvocellular/magnocellular; portal vs axonal; HPA (delay ODE, pulses, circadian, CAR, GR/MR, drive regimes, optional bistability); SAM (drive → §7, plasma kinetics); posterior pituitary; RAAS; HPT/HPG scalars (no pelvic geometry); prolactin and TIDA (→ DOPAMINE.md); CVOs; actions on the brain (**peptides enter at CVOs; cortisol and thyroid hormones cross the BBB**); gut hormones' central actions (→ §8); blood transport times; lesions; off-semantics; validation | HPA rates, delays, gains; pulse period; CAR; drive regimes; adrenaline t½, onset, adrenaline:noradrenaline ratio; plasma catecholamines; AVP/OT; RAAS τ; basal clamp values; cortisol GABA-A ranges; circulation times | §2, §3, §7, §8, §10, §11, §12 (stressor, infection, orgasm), §13; DOPAMINE.md §5 |
+| 9 | Neuroendocrine network | Parvocellular/magnocellular; portal vs axonal; HPA (delay ODE, pulses, circadian, CAR, GR/MR, drive regimes, optional bistability); SAM (drive → §7, plasma kinetics); posterior pituitary; RAAS; HPT/HPG scalars (no pelvic geometry); prolactin and TIDA (→ DOPAMINE.md); CVOs; actions on the brain (**peptides enter at CVOs; cortisol and thyroid hormones cross the BBB**); gut hormones' central actions (→ §8); blood transport times; lesions; off-semantics; validation | HPA rates, delays, gains; pulse period; CAR; drive regimes; adrenaline t½, onset, adrenaline:noradrenaline ratio; plasma catecholamines; AVP/OT; RAAS τ; basal clamp values; cortisol GABA-A ranges; circulation times | §2, §3, §7, §8, §10, §11, §12 (stressor, infection, pleasure), §13; DOPAMINE.md §5 |
 | 10 | Neuroimmune network | Cytokines (identity, mass, potency); peripheral innate model; immune → brain routes with latencies; inflammatory reflex (contested route, α7nAChR); splenic sympathetic action; glucocorticoid brake; fever (set point, EP3, bounds, effectors → §6, §7); sickness behaviour mapped to modifiers of other systems; insula immune encoding; interventions; off-semantics; endotoxaemia validation | Cytokine values; LPS model; route latencies; set-point law, thresholds, ceiling 41–42 °C; Liebermeister slope; brake forms; sickness modifiers; VNS | §2, §3, §6, §7, §8, §9, §11, §12, §13 |
-| 11 | Integration: switches and simulation architecture | Ownership model and edge `nets`; full switch table (expanding A.5) and AND table; interventions; graph schema and sizes (≈ 500 nodes, ≈ 1,500 edges); ports (→ §3); kernel layers, striding, determinism; clock (A.4); stimulus pipeline; model-side packet caps; cross-network coupling list (writer → reader); orgasm adapter (with all networks on, identical to the legacy path of the same commit; brain-only = central form); per-region state as a data texture; interface semantics (B.4 holds the module list); CPU budget; headless tests; `graphify update .`; reconciliation with `src/` and DOPAMINE.md (proposed rule-7 amendment pending user confirmation, splits, port order) | Step sizes; kh range, presets, slew, anticipation; CPU budget (≤ 1 ms/frame desktop, ≤ 2 ms low tier); history buffer; packet emission (every 20–50 ms, ≤ 20 /s per edge); graph sizes; RNG rules | §3–§10 (semantics), §12, §13; DOPAMINE.md §6, §9 |
-| 12 | Scenarios and validation | Scenario format (id, label, span, inputs(tH), clock keyframes, checkpoints); the nine core scenarios: inputs, staged timeline with node paths, expected readouts **by reference**, keyframes, **switch-off outcome matrix**, brain-only form; optional scenarios; manual-stimulus default behaviour per sense; repetition and habituation; checkpoint table (target → owner, tolerance); orgasm regression requirement | Scenario inputs (hot object 55 °C on right palm and fingers; 105 dB SPL broadband noise 50 ms, rise < 1 ms, both ears; 1,000 cd/m² for 1 s, right eye; patellar tap 2 mm right; active stand supine → upright over 3 s; 600 kcal mixed meal over 10 min after 2 min sight/smell; 15 min psychosocial stressor, pulsatile regime; i.v. endotoxin 2 ng/kg); keyframes; tolerances | §5–§11, §13; DOPAMINE.md §9.6 |
+| 11 | Integration: switches and simulation architecture | Ownership model and edge `nets`; full switch table (expanding A.5) and AND table; interventions; graph schema and sizes (≈ 500 nodes, ≈ 1,500 edges); ports (→ §3); kernel layers, striding, determinism; clock (A.4); stimulus pipeline; model-side packet caps; cross-network coupling list (writer → reader); pleasure adapter (with all networks on, identical to the legacy path of the same commit; brain-only = central form); per-region state as a data texture; interface semantics (B.4 holds the module list); CPU budget; headless tests; `graphify update .`; reconciliation with `src/` and DOPAMINE.md (proposed rule-7 amendment pending user confirmation, splits, port order) | Step sizes; kh range, presets, slew, anticipation; CPU budget (≤ 1 ms/frame desktop, ≤ 2 ms low tier); history buffer; packet emission (every 20–50 ms, ≤ 20 /s per edge); graph sizes; RNG rules | §3–§10 (semantics), §12, §13; DOPAMINE.md §6, §9 |
+| 12 | Scenarios and validation | Scenario format (id, label, span, inputs(tH), clock keyframes, checkpoints); the nine core scenarios: inputs, staged timeline with node paths, expected readouts **by reference**, keyframes, **switch-off outcome matrix**, brain-only form; optional scenarios; manual-stimulus default behaviour per sense; repetition and habituation; checkpoint table (target → owner, tolerance); pleasure regression requirement | Scenario inputs (hot object 55 °C on right palm and fingers; 105 dB SPL broadband noise 50 ms, rise < 1 ms, both ears; 1,000 cd/m² for 1 s, right eye; patellar tap 2 mm right; active stand supine → upright over 3 s; 600 kcal mixed meal over 10 min after 2 min sight/smell; 15 min psychosocial stressor, pulsatile regime; i.v. endotoxin 2 ng/kg); keyframes; tolerances | §5–§11, §13; DOPAMINE.md §9.6 |
 | 13 | Rendering, visual design, HUD, performance and safety | Body SDF and skin sampling (Lund–Browder); non-explicit mannequin; organs, nerves, cord, faint skeleton, enteric mesh; flux ratios; depth attenuation; brain dominance and LOD; point budgets; palette (CCT/Duv tints, afferent/efferent, network swatches, modulator tints with pairwise ΔE2000 ≥ 10, ≤ 4 at once); packet and shimmer display; organ-response display; limb motion; camera presets and limits; picking and site snapping; HUD dropdowns and labels; disclosures (1 star ≈ N, enlarged for legibility, estimates); photosensitivity limiter; reduced motion and keyboard sites; lazy body generation | All visual numbers; point budgets (body 88.5k / 171k / 280.5k / 430k per tier, the dense star model; new brain nuclei a separate buffer of 4.5–5.3 % on top of the neuron budget, ≥ 120 stars each at high tier, ≥ 40 at low); colours; packet σ and gain; fades; camera values; photosensitivity numbers; HUD labels | §2, §3, §11, §12; DOPAMINE.md §8, §10; `performance.js` |
 | 14 | Sources | Written by the §1 writer: peer-reviewed (alphabetical, only as cited; no invented details), textbooks, [secondary] tabulations, [G] captures by folder and stem. Scratch prototypes are model checks, not sources. | — | All sections |
 
-HUD dropdowns (owner §13; titles only): **Body** (master and five switches, greyed but remembered in brain-only mode), **Interventions**, **Stimulus**, **Scenarios**, **Time**, **Brain systems** (overlays only), **Vitals** (the existing vitals panel renamed and extended), **Live** (incl. event log), **Dopamine**, **Modulators** (legend incl. NE, ACh, HA, OX tints), **Views**, **Performance**, **Settings**. Default at first load: whole body, all networks on, the orgasm scenario playing in demo mode on the "Dopamine system" view (user decision, 5 November 2026; `?scenario=none` opens at rest on the "Upper body" view).
+HUD dropdowns (owner §13; titles only): **Body** (master and five switches, greyed but remembered in brain-only mode), **Interventions**, **Stimulus**, **Scenarios**, **Time**, **Brain systems** (overlays only), **Vitals** (the existing vitals panel renamed and extended), **Live** (incl. event log), **Dopamine**, **Modulators** (legend incl. NE, ACh, HA, OX tints), **Views**, **Performance**, **Settings**. Default at first load: whole body, all networks on, the pleasure scenario playing in demo mode on the "Dopamine system" view (user decision, 5 November 2026; `?scenario=none` opens at rest on the "Upper body" view).
 
 ### A.8 Decisions on disputed points
 
@@ -6666,7 +6666,7 @@ HUD dropdowns (owner §13; titles only): **Body** (master and five switches, gre
 | 9 | Off means denervation for nerves and basal replacement for hormones; the peripheral immune tissue response continues. With autonomic off the adrenal medullary drive is held at basal by that same replacement convention, so plasma adrenaline stays at basal rather than falling. This is a display convention, not physiology: real cord-section patients show roughly 90 % lower resting adrenaline (0.005 against 0.06 ng/mL in quadriplegics [secondary, unverified]). The adrenalectomy and hypophysectomy presets (§11.12) likewise assume glucocorticoid replacement, for the same reason. | Zero cortisol would be an adrenal crisis. The immune response is tissue, not a neural network. |
 | 10 | Brain-only vitals show "—"; internal values are clamped at basal. | Displayed numbers would imply a body. |
 | 11 | Autonomic-off HR = IHR = 118.1 − 0.57 · age (Jose & Collison 1970, H), ≈ 101 bpm at the default age of 30. | Physiologically correct; tagged "intrinsic" so the rise is not read as activation. |
-| 12 | Baseline HR 68, BP 115/75, MAP 88, rr 14 (`response.js`). | Keeps the orgasm calibration. The simulation lens's MAP 93 is recalibrated. |
+| 12 | Baseline HR 68, BP 115/75, MAP 88, rr 14 (`response.js`). | Keeps the pleasure calibration. The simulation lens's MAP 93 is recalibrated. |
 | 13 | CV defaults (A.9). Ia/Ib 65 m/s (H), not 80–120 (C). | Human reflex timing on the §2 geometry (A.9 checks). |
 | 14 | Vagal HR dead time 0.3 s, τ 0.5 s; sympathetic dead time 2.0 s, τ_on 4 s, τ_off 10 s. | Vagal bandwidth must pass RSA at ≈ 0.25 Hz. Ursino τ 1.5 s is [recalled]. Asymmetric sympathetic decay reflects noradrenaline clearance. |
 | 15 | Vestibular: cupula/afferent τ 5 s plus velocity storage 15 s. | The capture's 20 s conflates the two (Fernández & Goldberg 1971, SM; Raphan et al. 1979, Mk). |
@@ -6675,7 +6675,7 @@ HUD dropdowns (owner §13; titles only): **Body** (master and five switches, gre
 | 18 | Coordinate precedence as in A.2; neuroendocrine-lens body coordinates rejected. | One geometry owner per frame (§2 body, §3 brain). |
 | 19 | Body colours use the CCT/Duv palette; all body colours ≥ 5,500 K; a warm sympathetic hue is rejected; 2,300 K amber is reserved for dopamine. | A warm hue would read as dopamine. User decision 9 sets the lantern colour ≥ 2,200 K. |
 | 20 | The body-geometry point budgets win; ENS density increases only in gut close-ups via LOD. | Integrated budget across tiers. |
-| 21 | Orgasm scenario: identical traces with all networks on, against the legacy path of the same commit (§11.14). If the body is visible it stays static and neutral. DOPAMINE.md rule 7 already allows the neutral static figure. Schematic, non-rhythmic activity markers on the hypogastric, pelvic-splanchnic and pudendal streams (rate and speed not to scale) need the rule-7 amendment proposed in §11.18, which is pending user confirmation (§13.18); until then the streams keep their resting display. | User decisions 4 and 5. |
+| 21 | Pleasure scenario: identical traces with all networks on, against the legacy path of the same commit (§11.14). If the body is visible it stays static and neutral. DOPAMINE.md rule 7 already allows the neutral static figure. Schematic, non-rhythmic activity markers on the hypogastric, pelvic-splanchnic and pudendal streams (rate and speed not to scale) need the rule-7 amendment proposed in §11.18, which is pending user confirmation (§13.18); until then the streams keep their resting display. | User decisions 4 and 5. |
 | 22 | Minimal rigid limb motion (withdrawal: elbow ≤ 30°, wrist ≤ 20°; knee jerk ≤ 15°; startle ≤ 5°); no trunk or pelvic rhythm; disabled under reduced motion. | Legibility of reflexes. |
 | 23 | No audio. Sleep is a state selector plus the optional `sleepSound`. Large-scale networks are an optional overlay, off by default, labelled as functional connectivity. | Safety and scientific honesty. |
 | 24 | HPA defaults: Andersen et al. 2013 elimination rates [secondary]; adrenal delay 10 min (Walker et al. 2010, R, a rat model parameter); normalised two-pool ODE with feedback at `pvn` and `pituitaryAnt`, Hill exponent 6 (§9.4); Gupta et al. 2007 bistability is an optional mode. HPG/HPT are scalars only. | Sourced pulsatility; non-explicit rule. |
@@ -6697,7 +6697,7 @@ HUD dropdowns (owner §13; titles only): **Body** (master and five switches, gre
 
 ### A.10 Working rules for writers
 
-- Before reading code or captures, run `graphify query "<question>" --budget 2500` from `C:\Users\User\projects\galaxy`, then read raw files only at the lines the graph points to. When a query comes back thin, read the captures in `brain-system/raw/` directly.
+- Before reading code or captures, run `graphify query "<question>" --budget 2500` from the folder that holds `graphify-out/`, then read raw files only at the lines the graph points to. When a query comes back thin, read the captures in `brain-system/raw/` directly.
 - Scratch scripts go only under the session scratchpad `research-<lens>` folders.
 - Cite only sources you can name with confidence. Otherwise write [T] and lower the confidence.
 
@@ -6707,19 +6707,19 @@ HUD dropdowns (owner §13; titles only): **Body** (master and five switches, gre
 
 ### B.1. Scope and ownership
 
-This appendix turns §2–§13 into code: new modules and their interfaces, the change to each existing file in `brain-system/src/`, the GPU data layout, point budgets per tier, timings, HUD fields and controls, the switch, stimulus and scenario user interface, the integration of the orgasm scenario, tests and a phased build order.
+This appendix turns §2–§13 into code: new modules and their interfaces, the change to each existing file in `brain-system/src/`, the GPU data layout, point budgets per tier, timings, HUD fields and controls, the switch, stimulus and scenario user interface, the integration of the pleasure scenario, tests and a phased build order.
 
 It owns only implementation targets tagged [model]: the module and interface list (B.4; §11.16 fixes the semantics), texture formats and sizes, the floor-stratified order of the extra brain buffer, generation and seek slice lengths, element ids, URL parameters, key bindings, readout precision, the event-log length, the episode-end rule and the test layout. Everything else is referenced to its owner:
 
 | Topic | Owner |
 |---|---|
-| Kernel layers, step sizes, clock range, presets, slew and adaptive rule, CPU budget, packet caps, history buffer, graph schema and sizes, ports, switch and AND semantics, interventions, orgasm adapter semantics, per-region data texture (decision) | A.4, A.5, §11 |
-| Scenario format, inputs, spans, clock keyframes, staged timelines, switch-off outcome matrix, manual-stimulus defaults per sense, repetition and habituation, checkpoints and tolerances, orgasm regression requirement | §12 |
+| Kernel layers, step sizes, clock range, presets, slew and adaptive rule, CPU budget, packet caps, history buffer, graph schema and sizes, ports, switch and AND semantics, interventions, pleasure adapter semantics, per-region data texture (decision) | A.4, A.5, §11 |
+| Scenario format, inputs, spans, clock keyframes, staged timelines, switch-off outcome matrix, manual-stimulus defaults per sense, repetition and habituation, checkpoints and tolerances, pleasure regression requirement | §12 |
 | Point budgets, LOD, colours, camera values, picking and site snapping, photosensitivity numbers, HUD labels, disclosures | §13 |
 | Body coordinates and standard path lengths | §2 |
 | Brain coordinates, splits and new brain geometry | §3 |
 | Physiological values | §3–§10 |
-| Every dopamine quantity; the orgasm scenario's internals, including its clock regime | DOPAMINE.md |
+| Every dopamine quantity; the pleasure scenario's internals, including its clock regime | DOPAMINE.md |
 
 Cross-references to §2–§13 are given at section level, because the subsection numbers of those sections are not fixed here.
 
@@ -6730,10 +6730,10 @@ Cross-references to §2–§13 are given at section level, because the subsectio
    - the additions listed in §3 and §13;
    - region relabels for the splits of A.3.3, whose dopamine channels are inherited from the parent region (B.5), so they look unchanged;
    - the move of per-region state from uniform arrays to a texture that carries the same values.
-3. **The orgasm traces stay identical** (A.8 #21). With all networks on and the same seeded stream, every `ResponseModel` and `DopamineModel` state variable equals the legacy path of the same commit at every human substep (§11.14): before the DOPAMINE.md §9.8 port, for the same frame-time sequence; from Phase 0a onward, on the DOPAMINE.md §9.3 0.05-s grid, with the golden traces recorded again at the port. §12 states the checkpoint; B.14 holds the harness.
-4. **Everything is computed in human time.** Kernel inputs are functions of tH only, on fixed grids (A.4, A.8 #25), so traces do not depend on frame rate or clock rate. The orgasm scenario is the exception until the DOPAMINE.md §9.8 port lands (B.13).
+3. **The pleasure traces stay identical** (A.8 #21). With all networks on and the same seeded stream, every `ResponseModel` and `DopamineModel` state variable equals the legacy path of the same commit at every human substep (§11.14): before the DOPAMINE.md §9.8 port, for the same frame-time sequence; from Phase 0a onward, on the DOPAMINE.md §9.3 0.05-s grid, with the golden traces recorded again at the port. §12 states the checkpoint; B.14 holds the harness.
+4. **Everything is computed in human time.** Kernel inputs are functions of tH only, on fixed grids (A.4, A.8 #25), so traces do not depend on frame rate or clock rate. The pleasure scenario is the exception until the DOPAMINE.md §9.8 port lands (B.13).
 5. **Modules are added, not rewritten.** The kernel, the body and the HUD extensions are new files. Existing files change only at the points listed in B.5. `response.js` and `dopamine.js` keep their equations.
-6. **Safety and content rules are enforced by tests**: photosensitivity (A.9, §13), the non-explicit figure (A.1), English only, and no subtitles under HUD headings (B.14).
+6. **Safety and content rules are enforced by tests**: photosensitivity (A.9, §13), the non-explicit figure (A.1), English only (bar the Russian interface table), and no subtitles under HUD headings (B.14).
 7. **The knowledge graph is updated after every phase** with `graphify update .` (project `CLAUDE.md`).
 
 ### B.3. Current code baseline
@@ -6750,7 +6750,7 @@ Cross-references to §2–§13 are given at section level, because the subsectio
 | `src/camera.js` | Orbit camera | Near 0.01 and far 50 hard-coded (L144). `flyTo` (L107). No unprojection, so no picking. |
 | `src/performance.js` | Tiers, adaptive quality | `TIERS` (L8–13). `AdaptiveQuality` (L50–144). |
 | `src/gl-utils.js` | WebGL helpers | `createInterleavedVAO` supports float attributes only (L56–66). |
-| `src/ui.js`, `index.html` | HUD | `Hud` (L151). Dropdown state under the prefix `brain-system.drop.` (L72). `show()` prints a dash for `null` (L30–34). Performance and Settings become popovers below 760 px (L236–261). Keys Space, D, P, V, H, I, F, Esc (L404–444). The vitals dropdown is titled "Body" (`index.html` L94). Settings holds the orgasm controls (L150–211). The ids `stim-level` and `stim-val` are taken by the orgasm stimulation slider (L158–160). Dropdown headings already carry short chips (`.pill` L39, `.badge` L127). Control bar: Stimulate, Distract, Pause, View (L213–218). |
+| `src/ui.js`, `index.html` | HUD | `Hud` (L151). Dropdown state under the prefix `brain-system.drop.` (L72). `show()` prints a dash for `null` (L30–34). Performance and Settings become popovers below 760 px (L236–261). Keys Space, D, P, V, H, I, F, Esc (L404–444). The vitals dropdown is titled "Body" (`index.html` L94). Settings holds the pleasure controls (L150–211). The ids `stim-level` and `stim-val` are taken by the pleasure stimulation slider (L158–160). Dropdown headings already carry short chips (`.pill` L39, `.badge` L127). Control bar: Stimulate, Distract, Pause, View (L213–218). |
 | `brain-system/` | — | No `test/` directory and no `package.json`. |
 
 Uniform budget of the current shaders, counting one slot per uniform in the worst case (R = `REGION_COUNT`):
@@ -6781,7 +6781,7 @@ Per-region state therefore moves to a texture (§11 decision; layout in B.7). Th
 | `src/sim/immune.js` | LPS, cytokines, PGE2, set point, sickness | IM | §10 |
 | `src/sim/stimuli.js` | `SENSES`, `validSites`, `resolveSite`, `makeStimulus`, `predictArrivals` | EV | §4, §5 |
 | `src/sim/scenarios.js` | `SCENARIOS` (data in the §12 format), `ScenarioPlayer` | inputs(tH) | §12 |
-| `src/sim/orgasm-adapter.js` | `OrgasmAdapter` | wraps `ResponseModel` and `DopamineModel` | §11, DOPAMINE.md |
+| `src/sim/pleasure-adapter.js` | `PleasureAdapter` | wraps `ResponseModel` and `DopamineModel` | §11, DOPAMINE.md |
 | `src/sim/interventions.js` | `INTERVENTIONS`, `apply(kernel, preset)` | — | §11 with §6, §7, §9, §10 |
 | `src/body/frame.js` | body-frame constants, vertebra, segment and exit tables, `canalAt`, `dermatomeAt` | — | §2 |
 | `src/body/geometry.js` | body SDF, organs, nerve and vessel splines, sites | — | §2, §13 |
@@ -6801,7 +6801,7 @@ export class SimClock {
   tH; tS; kh; source;                 // 'user' | 'scenario' | 'delegate' | 'adaptive'
   lock(kh /* or null */);             // user lock, priority 1 (A.4)
   setKeyframes(schedule /* or null */); // scenario keyframes (§12), slew-limited (A.4)
-  delegate(fn /* (dtS) => kh, or null */); // exempt source used verbatim; orgasm scenario only (B.13)
+  delegate(fn /* (dtS) => kh, or null */); // exempt source used verbatim; pleasure scenario only (B.13)
   setAdaptiveTarget(kh);              // from the kernel's layer activity (A.4 rule)
   anticipate(tOnsetH);                // pull kh down ahead of a scheduled stimulus (A.4)
   descent(kh, k1);                    // H_desc, the stepwise descent sum of §11.7 (human s)
@@ -6818,7 +6818,7 @@ export function buildGraph({ brain, body });  // -> { nodes, edges (CSR), index:
 export class Kernel {
   constructor({ graph, seed = 1, age = 30 });
   setBodyMode(mode); setNet(id, on); setIntervention(preset /* or null */); setPosture(p); setArousalState(s);
-  setExternalCommands(src);   // ZOH reader of OrgasmAdapter command records (B.13)
+  setExternalCommands(src);   // ZOH reader of PleasureAdapter command records (B.13)
   schedule(stimulus);         // A.6 record, tOnset in tH
   settle(init);               // resting steady state for the §11.10 key {switch set, age, posture, fed, timeOfDay},
                               // cached per key; slow layers set analytically, NF and CV settled over 300 s of tH
@@ -6838,8 +6838,8 @@ export class ScenarioPlayer {
   active; progress; stage;    // read by the HUD
 }
 
-// src/sim/orgasm-adapter.js
-export class OrgasmAdapter {
+// src/sim/pleasure-adapter.js
+export class PleasureAdapter {
   constructor(response, dopamine);
   start({ mode, profile, tref, hypothesis, seed = 1 }); stop();
   clock(dtS);                 // scenario clock step -> kh (the SimClock delegate; legacy LogRamp before the port)
@@ -6849,7 +6849,7 @@ export class OrgasmAdapter {
                               // A frame that enters ONSET runs its remainder at the new kh, so tReachedH is not
                               // t0H + h and khEnd is not the kh the frame started with (B.13; DOPAMINE.md §9.3)
   commands;                   // ring of command records { tH, cmdSym, cmdVag, cmdSacral, apnoea, omega } per substep (fields §11.14); read only in switched modes
-  climax;                     // true in 'inevitability', 'orgasm' and, after the port, 'onset'
+  climax;                     // true in 'inevitability', 'pleasure' and, after the port, 'onset'
   active;
 }
 
@@ -6876,15 +6876,15 @@ export function pick(ray, { sense, bodyMode, yaw }); // -> { site, point, normal
 
 | File | Change | Preserved behaviour (test, B.14) |
 |---|---|---|
-| `src/main.js` | (1) Replace `model.update(sdt)` (L174) with `const p = clock.propose(sdt); if (adapter.active) adapter.advance(sdt, p.t0H, p.h); const tR = kernel.advance(p.h, budgetMs); const s = clock.commit(tR);` (B.6). `dopamine.updateVisuals(sdt, response, s.kh)` (L176) stays. (2) Move the `onStep` wiring (L90) into the adapter. (3) Add `statetex.compose/upload`, `PhotoLimiter.scale` and the body render parameters. (4) Extend `VIEWS` and `VIEW_ORDER` with the body views (camera values §13), keeping the keys `whole`, `cutaway`, `dopamine`. (5) Camera `maxDistance` and far plane from §13. (6) Gate climax dimming (L179–182) on `adapter.active && adapter.climax`. (7) Replace the clock line (L218) with `clock.label()` and extend the HUD payload (B.10). (8) URL parameters `body` (0/1), `nets` (comma list of networks on), `scenario`, `seed`, `time` (preset name or locked kh); `view` and `quality` stay. (9) Generate the body after the first brain frame (B.9). (10) Expose `kernel`, `clock`, `scenarios`, `stimuli`, `adapter`, `safety` on `window.__brain`. (11) Body flux keys in `tune` (values §13). | `?body=0&scenario=orgasm&view=whole` reproduces the post-port brain image and the camera apart from the §3 additions, and runs the §11.14 central form (κ coupling removed, so its dopamine traces differ from the legacy path; user decision, 4 November 2026); with every network on in whole-body mode the traces equal the legacy path (A.8 #21); Vitals read "—" in brain-only mode (A.8 #10); a `view` URL parameter overrides the fly-to on scenario selection (geometry and orgasm-regression tests). |
+| `src/main.js` | (1) Replace `model.update(sdt)` (L174) with `const p = clock.propose(sdt); if (adapter.active) adapter.advance(sdt, p.t0H, p.h); const tR = kernel.advance(p.h, budgetMs); const s = clock.commit(tR);` (B.6). `dopamine.updateVisuals(sdt, response, s.kh)` (L176) stays. (2) Move the `onStep` wiring (L90) into the adapter. (3) Add `statetex.compose/upload`, `PhotoLimiter.scale` and the body render parameters. (4) Extend `VIEWS` and `VIEW_ORDER` with the body views (camera values §13), keeping the keys `whole`, `cutaway`, `dopamine`. (5) Camera `maxDistance` and far plane from §13. (6) Gate climax dimming (L179–182) on `adapter.active && adapter.climax`. (7) Replace the clock line (L218) with `clock.label()` and extend the HUD payload (B.10). (8) URL parameters `body` (0/1), `nets` (comma list of networks on), `scenario`, `seed`, `time` (preset name or locked kh); `view` and `quality` stay. (9) Generate the body after the first brain frame (B.9). (10) Expose `kernel`, `clock`, `scenarios`, `stimuli`, `adapter`, `safety` on `window.__brain`. (11) Body flux keys in `tune` (values §13). | `?body=0&scenario=pleasure&view=whole` reproduces the post-port brain image and the camera apart from the §3 additions, and runs the §11.14 central form (κ coupling removed, so its dopamine traces differ from the legacy path; user decision, 4 November 2026); with every network on in whole-body mode the traces equal the legacy path (A.8 #21); Vitals read "—" in brain-only mode (A.8 #10); a `view` URL parameter overrides the fly-to on scenario selection (geometry and pleasure-regression tests). |
 | `src/anatomy.js` | Phase 0a applies the DOPAMINE.md §7.3 changes (NUCLEI radii and positions, thalamus rotation, DA_GROUPS shares, A8, the A13 move, the A14 and `medianEminence`/`pituitaryGland` region ids, the first `BRAINSTEM` point, voids). Then append the new ids after the last post-port id, so earlier indices stay. Aliases `R.gpe = R.pallidum`, `R.dr = R.raphe`, `R.pituitaryAnt = R.pituitaryGland`. New exports, contents from §3 and §11: `NUCLEI_V2`, `RELABEL` (split rules of A.3.3 and any further §3 relabels), `PARENT` (region whose dopamine channels a new id inherits), `AREAS`, `BRAIN_TRACTS`, `PORTS`. | After Phase 0a, `NUCLEI`, `DA_GROUPS`, `BRAINSTEM`, `PATHWAYS`, `TERMINALS` unchanged; `DopamineModel` indices stay valid. |
 | `src/brain.js` | Phase 0a applies the DOPAMINE.md §9.8 construction details and the §7.3 insula ribbon; after that `generateBrain` is untouched. New: `applyRelabel(brain)` rewrites only the region float (a2.x) of relabelled stars; `generateBrainExtra({ neurons }, seed = 1849)` builds a separate buffer with `NUCLEI_V2`, the `gpe`/`gpi` ellipsoids, `rmg`/`rpa`/`rob`, tectal bumps, CVLM, LGN and MGN (§3) in floor-stratified order (B.8); `areaIds(brain)` returns a `Uint8Array` holding 2·area + side (255 = none; §11.15). | Positions and flux of the post-port buffer bit-identical per tier. |
 | `src/renderer.js` | Replace the per-region uploads (L104, L131, L139–140) with the `uState` texture. Add a VAO for the extra brain buffer (neuron program), the area attribute at location 3, and a body VAO and program drawn once per tissue-class range, with per-class gains normalised to a reference tier as in L56–60. `setTier` and `pointCount` include extra and body counts. New `replaceBody`, `setBodyFade`, and an optional luminance monitor (async readback of the smallest bloom level behind `?safetyMonitor=1`). | Same shading for brain-only inputs. |
 | `src/shaders.js` | `COMMON`: the arrays become `uniform highp sampler2D uState;` with `texelFetch` accessors `regionState`, `regionTint`, `daState`, `pathHistAt`, `areaState`. `NEURON_VS`: `layout(location = 3) in uint aArea;`, flux × area factor (1 at rest), overlay tint. `DA_VS`: `pathRate` reads row 3. New `BODY_VS` (reusing `STAR_FS`) implementing the §13 formulas: ghost blend, body fade, head-skin fade, torso attenuation, facing, packets and edge activity, organ responses, rigid limb transforms. | Brain constants, `tissuePath`, twinkle and lantern code unchanged. |
 | `src/performance.js` | `TIERS` gains `extra`, `body`, `bodyLod`, `packets` (B.8) and `gutSegments` (§8). `AdaptiveQuality` unchanged. A kernel overrun is absorbed by time slicing, which lowers the effective kh (A.4), never the render tier. | Tier detection and hysteresis unchanged. |
 | `src/camera.js` | `near`/`far` options with the distance-dependent near plane (§13); `unproject(clientX, clientY)` returns a ray in mm; `flyTo` eases distance in log space (brain-to-body distance ratio ≈ 10, §13). | Orbit, inertia, auto-spin unchanged. |
-| `src/ui.js` | Today's panels stay; new dropdowns live in `ui-body.js` and use the same storage prefix and `show()`. Handlers: `onBodyMode`, `onNet`, `onIntervention`, `onSense`, `onPick`, `onApply`, `onClear`, `onScenario`, `onPlay`, `onStop`, `onRestart`, `onRepeat`, `onSeek`, `onTimePreset`, `onTimeLock`, `onTimeRate`, `onOverlay`, `onArousalState`, `onAge`, `onReducedMotion`. The popover list (L241) and the Esc handler gain the right-column dropdowns. Space and D act only while the orgasm scenario is active. Key B toggles the master switch. | Existing keys and dropdown persistence. |
-| `index.html` | Rename the vitals title "Body" to "Vitals" (L94), keeping `data-store="vitals"`. Add the new sections (B.10). Move mode, level, profile, refractory duration and hypothesis (L151–195) into the orgasm block of Scenarios with the same ids. Move the `view` select to Views and the `quality` select to Performance. Show Stimulate and Distract only during the orgasm scenario. Update About with the §13 disclosures and the new keys. | Element ids unchanged, so existing bindings survive. |
+| `src/ui.js` | Today's panels stay; new dropdowns live in `ui-body.js` and use the same storage prefix and `show()`. Handlers: `onBodyMode`, `onNet`, `onIntervention`, `onSense`, `onPick`, `onApply`, `onClear`, `onScenario`, `onPlay`, `onStop`, `onRestart`, `onRepeat`, `onSeek`, `onTimePreset`, `onTimeLock`, `onTimeRate`, `onOverlay`, `onArousalState`, `onAge`, `onReducedMotion`. The popover list (L241) and the Esc handler gain the right-column dropdowns. Space and D act only while the pleasure scenario is active. Key B toggles the master switch. | Existing keys and dropdown persistence. |
+| `index.html` | Rename the vitals title "Body" to "Vitals" (L94), keeping `data-store="vitals"`. Add the new sections (B.10). Move mode, level, profile, refractory duration and hypothesis (L151–195) into the pleasure block of Scenarios with the same ids. Move the `view` select to Views and the `quality` select to Performance. Show Stimulate and Distract only during the pleasure scenario. Update About with the §13 disclosures and the new keys. | Element ids unchanged, so existing bindings survive. |
 | `style.css` | Switch, segmented-control, radio-list and progress-bar styles; greyed (`aria-disabled`) state. | Existing rules unchanged. |
 | `src/response.js` | Inject a seeded stream (`this.rand`, default `mulberry32(seed)`) at L189, L198, L201, L202 and L217. Extract `advanceHuman(h, S)` (the substep loop of L339–348) and `stimulusFor(dtS)` (L337–338); `update(dt)` becomes `kh = this.kh.step(dt); S = stimulusFor(dt); advanceHuman(dt * kh, S); phaseT += dt`. Export `CLOCK`, `LogRamp` and an `Seff` getter (DOPAMINE.md §9.1). `vitals()` stays for regression only. | Equations untouched; legacy `update(dt)` bit-identical. |
 | `src/dopamine.js` | No code change beyond the Phase 0a port (DOPAMINE.md §9.8). Arrays grow with `REGION_COUNT` (L93–96). Its activity channel (1 at rest) is multiplied in `statetex` by the rest-normalised `BrainNet` activity (1 at rest, §13.7). | DOPAMINE.md §9.7 tests (after the port). |
@@ -6898,14 +6898,14 @@ export function pick(ray, { sense, bodyMode, yaw }); // -> { site, point, normal
 `main.js` `tick(now)` runs these steps in order:
 
 1. **Timing.** Clamp dt at 0.1 s (unchanged); `resize()`; `quality.sample(dt, gpuMs)`. Paused frames pass dt = 0 to the clock.
-2. **Clock proposal.** `clock.propose(dt)` returns `{ t0H, h, kh }`. Source priority follows A.4; while the orgasm scenario holds the clock, the delegate returns the scenario's kh verbatim (B.13).
-3. **Orgasm adapter.** If active, `adapter.advance(dt, t0H, h, source)` runs the substep body from t0H and appends one command record per substep, returning `{ tReachedH, khEnd }`. It normally covers [t0H, t0H + h], but a frame that enters ONSET runs its remainder at the new kh, so it may cover less (B.13). It runs before the kernel, because the CV layer reads its commands. Otherwise both models stay dormant (B.13).
+2. **Clock proposal.** `clock.propose(dt)` returns `{ t0H, h, kh }`. Source priority follows A.4; while the pleasure scenario holds the clock, the delegate returns the scenario's kh verbatim (B.13).
+3. **Pleasure adapter.** If active, `adapter.advance(dt, t0H, h, source)` runs the substep body from t0H and appends one command record per substep, returning `{ tReachedH, khEnd }`. It normally covers [t0H, t0H + h], but a frame that enters ONSET runs its remainder at the new kh, so it may cover less (B.13). It runs before the kernel, because the CV layer reads its commands. Otherwise both models stay dormant (B.13).
 4. **Kernel.** `tR = kernel.advance(h, budgetMs)` steps the EV queue and the NF, CV, GI, EN, IM and CR layers on their fixed grids and stops at a step boundary when the budget (§11.7) is spent. In switched modes the CV layer reads adapter command records zero-order-hold at each CV step (latest record with tH ≤ t); with all networks on, the vitals pass through from `vitals()` (§11.14). Stimuli and scenario inputs are evaluated at grid times in tH.
-5. **Clock commit.** `clock.commit(tR)` makes the reached time the truth, so a CPU overrun lowers the effective kh for the frame (§11.7). While the orgasm delegate holds the clock, **`commit` is a no-op**: `tH` stays at the adapter's `tReachedH` and the delegate's kh stays at its `khEnd`, which the clock takes from step 3. The delegate's kh is never changed by an overrun; the kernel lags the adapter by the unfinished remainder, which it carries into the next frame, and when that backlog would exceed one frame the kernel exceeds its budget instead of falling further behind.
+5. **Clock commit.** `clock.commit(tR)` makes the reached time the truth, so a CPU overrun lowers the effective kh for the frame (§11.7). While the pleasure delegate holds the clock, **`commit` is a no-op**: `tH` stays at the adapter's `tReachedH` and the delegate's kh stays at its `khEnd`, which the clock takes from step 3. The delegate's kh is never changed by an overrun; the kernel lags the adapter by the unfinished remainder, which it carries into the next frame, and when that backlog would exceed one frame the kernel exceeds its budget instead of falling further behind.
 6. **Screen-time filters.** `dopamine.updateVisuals(dt, response, kh)` (unchanged) and `brainnet.updateVisuals(dt, kh)`.
 7. **State textures.** `statetex.compose()` then `upload()`.
 8. **Photosensitivity limiter.** `PhotoLimiter.scale()` receives each change source (packets, organ glows, network fades, lanterns) with its projected area and its own luminance transition and returns amplitude factors (per-cell rule §13.15).
-9. **Camera.** `camera.update()`; climax handling only inside the orgasm scenario.
+9. **Camera.** `camera.update()`; climax handling only inside the pleasure scenario.
 10. **Render.** Background, neurons, extra brain nuclei, body (if visible), dopamine system, lanterns, bloom, composite.
 11. **HUD.** Every 0.12 s of screen time (as today) with the B.10 payload; the event log reads `kernel.events()`.
 
@@ -6973,7 +6973,7 @@ How the budgets are drawn:
 | Clock range, presets, slew, approach phase | as fixed in A.4 | — | — | — | A.4 (owner §11) |
 | Kernel steps EV / NF / CV / GI / EN / IM / CR | as fixed in A.4 | — | — | — | A.4 (owner §11) |
 | Network gain ramp `g.<net>` / display ghost | 1.0 (tH) / follows g, rate-limited to t_fade ≥ 0.8 (tS) | s | — | — | A.5; §13.15 |
-| Response-model substep in the orgasm scenario | ≤ 0.5 (legacy); DOPAMINE.md §9.3 after the port | s (tH) | — | high | `response.js` L340 |
+| Response-model substep in the pleasure scenario | ≤ 0.5 (legacy); DOPAMINE.md §9.3 after the port | s (tH) | — | high | `response.js` L340 |
 | Dopamine substep (legacy) | 0.02 | s (tH) | — | high | `dopamine.js` L189–190 |
 | Kernel CPU budget | ≤ 1 (desktop) / ≤ 2 (low tier) | ms per frame | — | — | §11 |
 | HUD text refresh | 0.12 | s (tS) | — | high | `main.js` L210 |
@@ -6991,9 +6991,9 @@ How the budgets are drawn:
 | Adapter CPU cost per 60-fps frame at kh = 900 / 3,600 / 4,320 | to be measured (`budget.test.mjs`); the adapter sits **outside** the ≤ 1 ms kernel budget, so this row is the only bound on its cost | ms per frame | — | — | §11.14 |
 | Human time passed in a 1-s log ramp from ×10 to ×1 | ≈ 3.9 | s (tH) | — | high | [model] arithmetic: 9 / ln 10 |
 
-Seeking from the nearest snapshot is affordable even on the active course, spread over ≤ 8 ms slices. The production graph is larger (§11); `budget.test.mjs` reports the real figure. `orgasm` has no seek (§12.2).
+Seeking from the nearest snapshot is affordable even on the active course, spread over ≤ 8 ms slices. The production graph is larger (§11); `budget.test.mjs` reports the real figure. `pleasure` has no seek (§12.2).
 
-At load the brain is generated and rendered first. The body follows in slices and fades in; the app opens with whole body, all networks on and the orgasm scenario playing in demo mode on the "Dopamine system" view (A.7); `?scenario=none` opens at rest on the "Upper body" view. `?body=0` starts in brain-only mode and defers body generation until the master switch first turns on.
+At load the brain is generated and rendered first. The body follows in slices and fades in; the app opens with whole body, all networks on and the pleasure scenario playing in demo mode on the "Dopamine system" view (A.7); `?scenario=none` opens at rest on the "Upper body" view. `?body=0` starts in brain-only mode and defers body generation until the master switch first turns on.
 
 ### B.10. HUD dropdowns, fields and controls
 
@@ -7001,10 +7001,18 @@ At load the brain is generated and rendered first. The body follows in slices an
 > (`src/ui-simple.js`) of four controls. The person's emotion and the way the brain is shown are
 > separate states: an emotion never moves the camera, and a view never changes the emotion.
 > - **Emotion: Calm, Stress or Pleasure.** Calm stops every scenario; Stress plays `stressor`;
->   Pleasure plays the orgasm scenario in demo mode, without its fly-to.
+>   Pleasure plays the pleasure scenario in demo mode, without its fly-to.
 > - **View:** whole brain, cutaway, dopamine system or upper body.
 > - **Quality:** Auto (the adaptive tier of `performance.js`) or a fixed tier.
 > - **Pause.**
+> - **Language** (added 9 December 2026): an EN / RU switch at the end of the top-right corner,
+>   also at the top of the full HUD's right column; see A.1. On a narrow screen only the other
+>   language shows, as one button.
+>
+> On a phone (9 December 2026), the corner controls take their own row above the story (≤ 640 px):
+> beside it they left the story and its patient monitor about 80 px on a 375-px screen, and the
+> monitor's labels ran into each other. The monitor shows its readings only, three to a row
+> (≤ 600 px), so the figure stays in view; the traces need a wider screen.
 >
 > Its readouts are a plain-language story of the current stage and one meter with its percentage,
 > the only number shown: stress hormones (plasma adrenaline over rest, log scale, full at ×4) or
@@ -7024,15 +7032,24 @@ At load the brain is generated and rendered first. The body follows in slices an
 > - There is no 2-s pulse-locked floor on the glows; the 0.3-s floor stays.
 > - A dopamine wave, like an expanding shock-wave ring, runs from the VTA (`shaders.js` `WAVE`, used
 >   by `NEURON_VS` and `DA_VS`):
->   - The climax starts one shell at 55 mm/s; each contraction starts a weaker one at 80 mm/s, scaled
->     by the contraction's amplitude.
->   - A shell is Gaussian, 5 mm wide plus 0.12 mm per mm of radius. It rises over 0.35 s and fades
->     between 70 and 115 mm.
->   - It pushes the points it crosses up to 1.6 mm outward.
+>   - The climax starts one shell of strength 0.45 at 40 mm/s; each contraction starts a weaker one
+>     (0.3) at 80 mm/s, scaled by the contraction's amplitude.
+>   - A shell is Gaussian, 5 mm wide plus 0.2 mm per mm of radius. It rises over 1.8 s and fades
+>     between 85 and 125 mm.
+>   - It pushes the points it crosses up to 1.6 mm outward, in proportion to its strength.
 >   - It brightens neurons ×(1 + 2·w), adds amber, and lights the dopamine somata, fibres and release
 >     sites ×(1 + 4·w).
 >   - At most about 1.25 shells start per second. Reduced motion halves the climax wave and its
 >     push, and drops the others.
+>   - Photosensitivity (9 December 2026, rendered frames at 1600 × 1000, 30 fps): DOPAMINE.md §10
+>     rule 2 allows any region larger than the flash area to change by at most 0.1 of display white
+>     per ⅓ s. The first wave (strength 1 at 55 mm/s, rising over 0.35 s, 0.12 mm/mm, fading over
+>     70–115 mm) lit the whole brain within half a second and changed a 176 × 176 px window by up to
+>     21 % (30 % zoomed in). The slow rise keeps the shell faint while it crosses the bright dopamine
+>     core near the VTA. The worst window now changes by 3.4 % in the default view, 4.6 % in Whole
+>     body and 8.8 % in the cutaway zoomed to the midbrain (camera at 0.25 of its distance), with at
+>     most one reversal a second. Without the wave, the climax changes the cutaway's worst window by
+>     2.1 % (camera at 0.6 of its distance) [model, browser check].
 >
 > **Superseded on 6 November 2026.** The user found the glass shells distorted and jagged, and
 > asked for a sharper, denser star model instead. The shells, `glass.js` and the `glass` program
@@ -7083,14 +7100,14 @@ At load the brain is generated and rendered first. The body follows in slices an
 >
 > The full HUD specified below is unchanged and opens with `?advanced=1`.
 
-Every dropdown keeps today's pattern: a heading button with title, optional status chip and chevron, a body hidden when closed, no subtitle, and open state saved under `brain-system.drop.<store>`. Titles and labels follow A.3 and A.7; §13 owns their wording. The left column holds data (Vitals, Live, Dopamine, Modulators); the right column holds controls (Body, Interventions, Stimulus, Scenarios, Time, Brain systems, Views, Performance, Settings). Below 760 px the right-column dropdowns become popovers, as Performance and Settings are today. New stimulus ids use the prefix `sens-`, because `stim-level` and `stim-val` belong to the orgasm slider.
+Every dropdown keeps today's pattern: a heading button with title, optional status chip and chevron, a body hidden when closed, no subtitle, and open state saved under `brain-system.drop.<store>`. Titles and labels follow A.3 and A.7; §13 owns their wording. The left column holds data (Vitals, Live, Dopamine, Modulators); the right column holds controls (Body, Interventions, Stimulus, Scenarios, Time, Brain systems, Views, Performance, Settings). Below 760 px the right-column dropdowns become popovers, as Performance and Settings are today. New stimulus ids use the prefix `sens-`, because `stim-level` and `stim-val` belong to the pleasure slider.
 
 | Section id (`data-store`) | Controls (element ids) | Readouts | Brain-only mode |
 |---|---|---|---|
 | `drop-body` (`body`) | `body-mode` segmented control (Brain only / Whole body); switches `net-somatic`, `net-autonomic`, `net-enteric`, `net-neuroendocrine`, `net-neuroimmune` (`role="switch"`, swatch per §13) | — | network switches greyed (`aria-disabled`) but remembered (A.7) |
 | `drop-interventions` (`interventions`) | `intervention` select (None plus the A.5 presets); parameter rows `sci-level`, `sci-type`, `sci-phase`, `nerve`, `nerve-day`, `vns` | active preset | greyed |
 | `drop-stimulus` (`stimulus`) | `sens-sense` (A.6 order), `sens-mode`, `sens-intensity` (log where A.6 says so; `datalist` markers from §5), `sens-duration`, `sens-side`, `sens-pick` (toggles site picking), `sens-site` (keyboard preset list, §13), `sens-apply` ("Apply"), `sens-repeat-n` and `sens-repeat-isi` (Repeat, §12), `sens-clear` ("Clear") | `sens-site-info` (dermatome · nerve · segment · path length · predicted first arrival from `predictArrivals`, §4), `sens-psi` | vision, hearing, smell, taste, balance only (A.6) |
-| `drop-scenarios` (`scenarios`) | `scenario` radio group (A.3.5 labels, then the optional scenarios); `scn-play`, `scn-stop`, `scn-restart`, `scn-repeat`; `scn-progress` (bar with stage markers; a click seeks); block `scn-orgasm` with `mode-demo`, `mode-manual`, `stim-level`, `profile`, `tref`, `hypothesis` (moved, ids kept) | current stage | unavailable scenarios greyed (A.3.5); a running one stops when the master switch goes to brain only |
+| `drop-scenarios` (`scenarios`) | `scenario` radio group (A.3.5 labels, then the optional scenarios); `scn-play`, `scn-stop`, `scn-restart`, `scn-repeat`; `scn-progress` (bar with stage markers; a click seeks); block `scn-pleasure` with `mode-demo`, `mode-manual`, `stim-level`, `profile`, `tref`, `hypothesis` (moved, ids kept) | current stage | unavailable scenarios greyed (A.3.5); a running one stops when the master switch goes to brain only |
 | `drop-time` (`time`) | `time-auto` switch (Auto / Lock), `time-preset` segmented control (seven A.4 presets), `time-rate` log slider (A.4 range) | `time-readout` (A.4 format), `time-human` (tH since episode or scenario start) | unchanged |
 | `drop-brainsys` (`brainsys`) | overlay switches Thalamocortical, Basal ganglia loops, Cerebellar loops, Limbic, Hypothalamus, Brainstem centres, "Large-scale networks (functional connectivity)" (off by default, A.8 #23); `arousal-state` select (A.3.4) | arousal state | unchanged |
 | `drop-vitals` (`vitals`) | sparkline variable select | rows below | every body row shows "—" (A.8 #10) |
@@ -7116,14 +7133,14 @@ Vitals rows (variables A.3.4; tags A.5; precision [model]):
 | Adrenaline | `adrenaline` | pg/mL | 1 | "basal" (neuroendocrine or autonomic) |
 | IL-6, TNF | `il6`, `tnf` | pg/mL | 1 | — |
 | Sickness behaviour | `sickness.<c>` (§10.7) | list of active components | — | — (neuroimmune off: none) |
-| Contractions | `pulses` (existing) | count | 1 | shown only in the orgasm scenario |
+| Contractions | `pulses` (existing) | count | 1 | shown only in the pleasure scenario |
 
-Status header: the title "Brain System", the current stage name in `phase-name` ("Rest" when nothing plays) and `clock.label()` in `clock`. The arousal and refractory meters (`index.html` L22–30) appear only during the orgasm scenario. The control bar shows Pause and View; Stimulate and Distract are added during the orgasm scenario.
+Status header: the title "Brain System", the current stage name in `phase-name` ("Rest" when nothing plays) and `clock.label()` in `clock`. The arousal and refractory meters (`index.html` L22–30) appear only during the pleasure scenario. The control bar shows Pause and View; Stimulate and Distract are added during the pleasure scenario.
 
 | Key | Action | Condition |
 |---|---|---|
 | P, V, H, I, F | Pause, next view, hide HUD, About, fullscreen | always (existing); V cycles the views available in the current mode |
-| Space (hold), D | Stimulate, Distract | orgasm scenario only (existing behaviour) |
+| Space (hold), D | Stimulate, Distract | pleasure scenario only (existing behaviour) |
 | B | Toggle the master switch | new |
 | L; `[`, `]` | Clock lock; clock down or up one decade | new (§13.13) |
 | Enter | Apply the armed stimulus | focus inside the Stimulus dropdown or site list |
@@ -7151,22 +7168,22 @@ Default sites, routes and returned responses per sense are §12's.
 
 | Action | Behaviour |
 |---|---|
-| Select | Stops a running scenario; shows `scn-orgasm` only for `orgasm`; greys unavailable entries by mode (A.3.5). |
+| Select | Stops a running scenario; shows `scn-pleasure` only for `pleasure`; greys unavailable entries by mode (A.3.5). |
 | Play | Reset the kernel, `settle(init)` (cached per init key), seed the streams (default 1 [model] or `?seed`), then run the span. Two Plays with the same switches give bit-identical traces (A.8 #25). |
 | Stop | Inputs end; the scenario's clock source is released, so the adaptive rule applies again (A.4); states relax by their own dynamics. |
 | Restart | Same as Play (habituation reset). |
 | Repeat | Re-delivers the scenario's events from the current state without reset, at the §12 interval, which keeps habituation; offered for the scenarios §12 lists. |
-| Seek | Restore the nearest kernel snapshot (taken every 10 % of the span, `Kernel.snapshot()`), then fast-forward to the target tH without rendering, in ≤ 8 ms slices (B.9; §12.2). Not offered for `orgasm` (Restart only). |
+| Seek | Restore the nearest kernel snapshot (taken every 10 % of the span, `Kernel.snapshot()`), then fast-forward to the target tH without rendering, in ≤ 8 ms slices (B.9; §12.2). Not offered for `pleasure` (Restart only). |
 | Keyframes | Resolved at load into a slew-limited screen-time schedule in log space; each ramp starts early enough to reach its tH boundary (A.4 anticipation). A user lock overrides keyframes. The schedule affects display only, never traces. |
 | Stage text | Neutral and clinical, every number with species and method, in the style of DOPAMINE.md §9.9; stage name in `phase-name`, text in Live. |
 
-### B.13. The orgasm scenario
+### B.13. The pleasure scenario
 
-**Selection.** Choosing "Orgasm – dopamine" in Scenarios, or loading with `?scenario=orgasm`, calls `adapter.start()`. It resets `ResponseModel` with the seeded stream and resets `DopamineModel`, restores the `scn-orgasm` settings, shows the arousal and refractory meters and the Stimulate and Distract buttons (Space and D work as today), and flies the camera to the existing Dopamine system view unless a `view` URL parameter is set.
+**Selection.** Choosing "Pleasure – dopamine" in Scenarios, or loading with `?scenario=pleasure`, calls `adapter.start()`. It resets `ResponseModel` with the seeded stream and resets `DopamineModel`, restores the `scn-pleasure` settings, shows the arousal and refractory meters and the Stimulate and Distract buttons (Space and D work as today), and flies the camera to the existing Dopamine system view unless a `view` URL parameter is set.
 
 **Body during the scenario.** If the body is visible it stays static and neutral (A.8 #21; DOPAMINE.md §10 rule 7). Once the rule-7 amendment proposed in §11.18 is confirmed by the user (§13.18), the schematic streams `splanchnicPelvic` (S2–S4 anterior rami to `infHypogastric` [G Pelvic_splanchnic_nerves L33]), `supHypogastric`/`infHypogastric` and `pudendal` (S2–S4 [G Pudendal_nerve L30]), ending at the perineal midline (A.1), carry schematic, non-rhythmic activity markers, rate and speed not to scale (§13.9); until then they keep their resting display. Limb motion is off. The contraction rhythm appears only in the `pulses` row. HUD dimming and the auto-orbit stop at the climax apply only inside the scenario, through `adapter.climax`, which also covers the post-port phase id `onset` (DOPAMINE.md §9.8).
 
-**Outside the scenario.** Both models are reset to rest and held dormant; `updateVisuals` keeps running in screen time, so the resting embers still twinkle. Dormancy depends on state (no orgasm scenario active), not on kh, as A.4 requires for striding. It also avoids the cost of the legacy 0.02-s dopamine substep at the slow presets (B.9). Stopping the scenario sets manual mode, level 0, and releases the clock delegate.
+**Outside the scenario.** Both models are reset to rest and held dormant; `updateVisuals` keeps running in screen time, so the resting embers still twinkle. Dormancy depends on state (no pleasure scenario active), not on kh, as A.4 requires for striding. It also avoids the cost of the legacy 0.02-s dopamine substep at the slow presets (B.9). Stopping the scenario sets manual mode, level 0, and releases the clock delegate.
 
 **Coupling.** With all networks on, the vitals pass through from `vitals()` (`response.js` L354–365), exactly (§11.14; A.8 #21; §7.13 V21). Only with a network switched off do the adapter's command records (fields §11.14) drive the CV layer, so the switches act on the vitals; in brain-only mode they read "—" (A.8 #10).
 
@@ -7181,40 +7198,40 @@ Run from `brain-system/` with `node --test` (default discovery of `**/*.test.mjs
 | File | Covers | Pass criterion | Phase |
 |---|---|---|---|
 | `dopamine.test.mjs` | DOPAMINE.md §9.7 suite | as stated there | 0a (after the port) |
-| `orgasm-regression.test.mjs` | legacy vs adapter state identity (same commit); exact vitals identity with `vitals()` with all networks on; switch behaviour of the adapter | A.8 #21; §12.13 R1; switched modes per §12.14; §11.14 semantics | 0, then 0a (re-recorded), then 5 for switched-mode vitals |
-| `determinism.test.mjs` | all kernel states at shared tH samples at 10, 23.7, 30, 60, 144 and 240 fps, adaptive and locked clock (orgasm before the port excluded, B.13); switch ramps; master switch | max \|Δ\| = 0 (A.8 #25); A.5 | 2 onward |
+| `pleasure-regression.test.mjs` | legacy vs adapter state identity (same commit); exact vitals identity with `vitals()` with all networks on; switch behaviour of the adapter | A.8 #21; §12.13 R1; switched modes per §12.14; §11.14 semantics | 0, then 0a (re-recorded), then 5 for switched-mode vitals |
+| `determinism.test.mjs` | all kernel states at shared tH samples at 10, 23.7, 30, 60, 144 and 240 fps, adaptive and locked clock (pleasure before the port excluded, B.13); switch ramps; master switch | max \|Δ\| = 0 (A.8 #25); A.5 | 2 onward |
 | `latency.test.mjs` | §4.11 rows on the §2.14 lengths: N20, fingertip → S1, tibial N22, P30 and P37, patellar, Achilles; analytic overlay (§4) vs simulated arrivals | §4 tolerances; §12.20 rows 1–4 and 47–49 | 4 |
 | `switches.test.mjs` | every A.5 row on a probe stimulus, every cross-network AND edge | A.5 outcomes; §12 switch-off matrix | 4–8 |
 | `scenarios.test.mjs` | all §12 checkpoints | §12 tolerances | 2–8 |
 | `geometry.test.mjs` | post-port neuron buffer per tier (seed 1848) bit-identical; uniform-slot count < 256 per program; body path lengths vs §2.14 (A.9 within 10 %); no ray from any §13.11 view or 1,000 random camera poses returns S4–S5, perineal or pelvic-floor sites, and `dermatome.S3` only from posterior views; no body points of excluded structures in the pelvic box (A.1); brainstem tube and pairwise nucleus checks of §3.16 | exact; A.9 tolerance | 0a, 1, 3 |
 | `safety.test.mjs` | per-cell luminance in screen time for every frame of every §12 scenario, the startle volley, all switch toggles and view changes, at 10, 30, 60 and 144 fps (a subset of the §11.16 frame-rate set) and `kh` ∈ {preset, 0.005, 3,600} | the §13.15 per-cell area rule never exceeded (≤ 2 flashes per 1-s window); A.9 and §13 limits | 3 onward |
 | `budget.test.mjs` | kernel ms per frame at each A.4 preset | reported against the §11 budget; not gating | 2 onward |
-| `hud-static.test.mjs` | parses `index.html`: each `.drop-head` holds one `.drop-title`, at most one short chip (`.pill` or `.badge`) and `.chev`; nothing between `.drop-h` and `.drop-body`; titles match A.7; no Cyrillic or Uzbek-specific characters (ʻ, ʼ) in project text files | exact | 2 onward |
-| Browser smoke check (preview) | `?scenario=hotObject&seed=1&quality=low`; `?body=0&scenario=orgasm` | no console errors; `window.__brain.kernel` advances | each phase |
+| `hud-static.test.mjs` | parses `index.html`: each `.drop-head` holds one `.drop-title`, at most one short chip (`.pill` or `.badge`) and `.chev`; nothing between `.drop-h` and `.drop-body`; titles match A.7; no Cyrillic or Uzbek-specific characters (ʻ, ʼ) in project text files, apart from Cyrillic in the Russian interface table `src/i18n-ru.js` | exact | 2 onward |
+| Browser smoke check (preview) | `?scenario=hotObject&seed=1&quality=low`; `?body=0&scenario=pleasure` | no console errors; `window.__brain.kernel` advances | each phase |
 
 ### B.15. Phased build order
 
 | Phase | Deliverables | Exit criteria |
 |---|---|---|
-| 0. Groundwork | `package.json`, `test/`; seeded stream, `advanceHuman` and `stimulusFor` in `response.js`; `src/clock.js` with the delegate; `OrgasmAdapter` driving today's brain-only app; golden traces of the legacy path | state identity in `orgasm-regression.test.mjs`; app unchanged to the eye |
+| 0. Groundwork | `package.json`, `test/`; seeded stream, `advanceHuman` and `stimulusFor` in `response.js`; `src/clock.js` with the delegate; `PleasureAdapter` driving today's brain-only app; golden traces of the legacy path | state identity in `pleasure-regression.test.mjs`; app unchanged to the eye |
 | 0a. DOPAMINE.md port | the DOPAMINE.md §9.8 port in full: response model on the §9.3 0.05-s grid with ONSET, the closed-loop dopamine changes, and the §7.3 geometry and construction details (thalamus, putamen, pallidum, amygdala, hippocampus, caudate, insula ribbon, first `BRAINSTEM` point, `sdCerebellum`, A8, A13, A14 and `pituitaryGland` regions, voids); new golden images and traces | `dopamine.test.mjs`; R1 against the post-port legacy path; DOPAMINE.md §6.9 and §9.6 targets (§12.13 R3); §3.16 tube checks re-run (§3.16 values are already post-port) |
 | 1. Brain state and additions | `statetex.js` (sided columns, rest-normalised activity), shader migration, `REGION_IDS` appended, `RELABEL`/`PARENT`, `generateBrainExtra`, area attribute (§3) | `geometry.test.mjs` (brain part); brain-only view unchanged from the post-port build apart from the additions |
-| 2. Kernel and brain graph | `kernel.js` (EV, NF, CR), `graph.js` (brain), `brainnet.js`, `sensory.js` (special senses), `stimuli.js` (brain-only senses), `scenarios.js`; Time, Stimulus, Scenarios (orgasm moved) and Brain systems dropdowns; central forms of `loudSound`, `brightLight`, `stressor` | `determinism.test.mjs`, `hud-static.test.mjs` |
+| 2. Kernel and brain graph | `kernel.js` (EV, NF, CR), `graph.js` (brain), `brainnet.js`, `sensory.js` (special senses), `stimuli.js` (brain-only senses), `scenarios.js`; Time, Stimulus, Scenarios (pleasure moved) and Brain systems dropdowns; central forms of `loudSound`, `brightLight`, `stressor` | `determinism.test.mjs`, `hud-static.test.mjs` |
 | 3. Body geometry and rendering | `body/frame.js`, `geometry.js`, `generate.js`, `picking.js`; body pass; camera limits and views; master switch and Body dropdown (network switches still inert); body after the first frame | `geometry.test.mjs` (body part), `safety.test.mjs` on the static figure and fades; adaptive quality stable at each tier |
 | 4. Somatic | cord, roots and nerves in the graph; `somatic.js`, reflexes, limb motion; neural part of `hotObject`; `kneeJerk`; somatic switch; §6 interventions | `latency.test.mjs`; somatic rows of `switches.test.mjs`; §12 checkpoints of `kneeJerk` and the neural part of `hotObject` |
-| 5. Autonomic and cardiorespiratory | `autonomic.js` with the baroreflex loop (carotid sinus and aortic arch afferents in IX and X → NTS → CVLM ⊣ RVLM → IML; NTS → nucleus ambiguus and DMV [G Baroreflex L35–L39]), respiration, pupil with the light reflex (retina → pretectal nuclei → Edinger–Westphal → ciliary ganglion → sphincter [G Pupillary_light_reflex L56–L59]), SCR, thermoregulation core; orgasm vitals from the CV layer in switched modes only (pass-through with all networks on); `standUp`; autonomic parts of `hotObject`, `loudSound`, `brightLight`; autonomic switch; §7 interventions | switched-mode vitals part of `orgasm-regression.test.mjs`; §12 checkpoints of `standUp`, `hotObject`, `loudSound`, `brightLight` |
+| 5. Autonomic and cardiorespiratory | `autonomic.js` with the baroreflex loop (carotid sinus and aortic arch afferents in IX and X → NTS → CVLM ⊣ RVLM → IML; NTS → nucleus ambiguus and DMV [G Baroreflex L35–L39]), respiration, pupil with the light reflex (retina → pretectal nuclei → Edinger–Westphal → ciliary ganglion → sphincter [G Pupillary_light_reflex L56–L59]), SCR, thermoregulation core; pleasure vitals from the CV layer in switched modes only (pass-through with all networks on); `standUp`; autonomic parts of `hotObject`, `loudSound`, `brightLight`; autonomic switch; §7 interventions | switched-mode vitals part of `pleasure-regression.test.mjs`; §12 checkpoints of `standUp`, `hotObject`, `loudSound`, `brightLight` |
 | 6. Neuroendocrine | `endocrine.js`; full `stressor`; RAAS; adrenal AND edge; §9 interventions | §12 checkpoints of `stressor` and the RAAS part of `standUp` |
 | 7. Enteric | `enteric.js`, `uGut`, gut rendering; `meal`; enteric switch | §12 checkpoints of `meal` |
 | 8. Neuroimmune | `immune.js`, fever, sickness behaviour; `infection`; inflammatory reflex (efferent and contested status per A.8 #16; acetylcholine acting on α7 nicotinic receptors in the spleen [G Inflammatory_reflex L25–L31]); neuroimmune switch; §10 interventions | §12 checkpoints of `infection` |
 | 9. Completion | optional scenarios; safety monitor audit; README and About disclosures; DOPAMINE.md rule-7 amendment (§11.18) and the pelvic markers, only if the user has confirmed them (§13.18) | all tests; manual review under reduced motion |
 
-Every phase ends with `graphify update .` from `C:\Users\User\projects\galaxy`.
+Every phase ends with `npm test` and `npm run typecheck` passing, apart from documented todos (`docs/IMPLEMENTATION.md` §2). Where the project knowledge graph is in use, `graphify update .` follows, run from the folder that holds `graphify-out/`.
 
 ### B.16. Open questions
 
 - **Clock delegation.** Settled: §11.14 and A.4 name the delegate's exemption from the slew and range (including recovery values above 3,600 with long refractory settings).
 - **Port order.** Settled: Phase 0a applies the DOPAMINE.md §9.8 port before the body work, so the frame-driven golden traces of Phase 0 are used only until then. Doing the port inside Phase 0 would record the traces once.
-- **Dopamine outside the orgasm scenario.** The two models are dormant outside the scenario. If §3 or §5 adds a phasic dopamine input for other stimuli (for example sweet taste), the dormancy rule needs a second wake condition and a cheaper substep at high kh.
+- **Dopamine outside the pleasure scenario.** The two models are dormant outside the scenario. If §3 or §5 adds a phasic dopamine input for other stimuli (for example sweet taste), the dormancy rule needs a second wake condition and a cheaper substep at high kh.
 - **Floor definition.** The §13 floors are read here per structure with a bilateral pair counted once. Counted per side, the low-tier floor would need up to twice the B.8 figure, beyond the §13 share.
 - **Relabel inheritance.** Relabelled stars inherit the parent's dopamine channels through `PARENT`, so brain-only rendering stays unchanged. Should split structures such as `gpi` ever get dopamine channels of their own, DOPAMINE.md would need a mapping row.
 - **Seed.** Scenarios use a fixed seed. Should a "vary seed" option show trial-to-trial variability?

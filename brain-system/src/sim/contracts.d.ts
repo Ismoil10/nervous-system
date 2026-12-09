@@ -174,7 +174,7 @@ export interface SettleInit {
 
 export interface DeclareOptions { unit?: string; basal?: number; body?: boolean }
 
-/** Command record of the orgasm scenario adapter (§11.14), read zero-order hold by tH. */
+/** Command record of the pleasure scenario adapter (§11.14), read zero-order hold by tH. */
 export interface CommandRecord { tH: number; cmdSym: number; cmdVag: number; cmdSacral: number; apnoea: boolean; omega: number }
 export interface CommandSource { commands: { sample(tH: number, out?: object): CommandRecord | null } | CommandRecord[] }
 
@@ -342,7 +342,7 @@ export interface SiteResolution {
 // ---------------------------------------------------------------------------------------------
 
 export type ScenarioId = 'hotObject' | 'kneeJerk' | 'loudSound' | 'brightLight' | 'standUp' | 'stressor'
-  | 'meal' | 'infection' | 'orgasm' | (string & {});
+  | 'meal' | 'infection' | 'pleasure' | (string & {});
 
 export interface ClockKey { tH0: number; tH1: number; kh: number }
 export interface ScenarioStage { tH: number; name: string; text: string }
@@ -384,7 +384,7 @@ export interface Scenario {
   needs: string[];
   /** 'central' when a brain-only form exists, 'unavailable' otherwise. */
   brainOnly: 'central' | 'unavailable' | (string & {});
-  /** True for the orgasm entry: the OrgasmAdapter runs it, the player refuses play and seek. */
+  /** True for the pleasure entry: the PleasureAdapter runs it, the player refuses play and seek. */
   adapter: boolean;
   seek: boolean;
   init: SettleInit;

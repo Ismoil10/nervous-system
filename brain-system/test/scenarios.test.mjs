@@ -241,9 +241,9 @@ describe('scenario player (B.12)', () => {
     assert.ok(h.checkpoints.length > 0 && h.checkpoints.every((t) => Number.isFinite(t) && t > 0 && t <= h.spanH));
   });
 
-  test('orgasm is left to the OrgasmAdapter: no Play, no seek (B.13, §12.2)', () => {
+  test('pleasure is left to the PleasureAdapter: no Play, no seek (B.13, §12.2)', () => {
     const p = new ScenarioPlayer({ kernel: kernel() });
-    p.select('orgasm');
+    p.select('pleasure');
     assert.equal(p.available(), '');
     assert.equal(p.play(), false);
     assert.equal(p.seek(1), false);

@@ -52,10 +52,10 @@ UTC+5). Read this whole prompt before acting. The working directory is `C:\Users
 
 | Path | What it is |
 |---|---|
-| `anger-galaxy/` | Finished sibling project (WebGL2 star galaxy). Do not change it in this task. `orgasm-galaxy/` was removed on 2026-11-02; its response-model analysis is now `brain-system/research/RESPONSE.md` and its human-physiology captures are in `brain-system/raw/`. |
-| `brain-system/` | **This project.** Renamed today from `orgasm-brain/` (folder, page title, HUD, graph ids and paths, launch config, memory all updated). |
-| `brain-system/research/ANALYSIS.md` | The **canonical spec** for the whole-body extension (≈ 7,060 lines): §1 conventions, §2 frames and the reference body, §3 brain systems, §4 signal processing, §5 sensory, §6 somatic, §7 autonomic, §8 enteric, §9 neuroendocrine, §10 neuroimmune, §11 integration (switches, kernel), §12 scenarios and validation, §13 rendering/HUD/performance/safety, §14 sources, **Appendix A** the binding contract (frames, names A.3, clocks A.4, switch semantics A.5, stimuli A.6, decisions A.8, shared values A.9), **Appendix B** the implementation plan (B.3 current code, B.4 modules and interfaces, B.5 per-file changes, B.6 frame loop, B.7 GPU layout, B.8 budgets, B.10–B.12 HUD/switches/scenarios, B.13 orgasm scenario, B.14 tests, B.15 phases). Use Grep on headings and Read with offset/limit; it is too long to read whole. |
-| `brain-system/research/DOPAMINE.md` | Spec of the **orgasm scenario** (dopamine model, 2,276 lines, §1–§11). Fact-checked in 3 rounds. |
+| `anger-galaxy/` | Finished sibling project (WebGL2 star galaxy). Do not change it in this task. `pleasure-galaxy/` was removed on 2026-11-02; its response-model analysis is now `brain-system/research/RESPONSE.md` and its human-physiology captures are in `brain-system/raw/`. |
+| `brain-system/` | **This project.** Renamed today from `pleasure-brain/` (folder, page title, HUD, graph ids and paths, launch config, memory all updated). |
+| `brain-system/research/ANALYSIS.md` | The **canonical spec** for the whole-body extension (≈ 7,060 lines): §1 conventions, §2 frames and the reference body, §3 brain systems, §4 signal processing, §5 sensory, §6 somatic, §7 autonomic, §8 enteric, §9 neuroendocrine, §10 neuroimmune, §11 integration (switches, kernel), §12 scenarios and validation, §13 rendering/HUD/performance/safety, §14 sources, **Appendix A** the binding contract (frames, names A.3, clocks A.4, switch semantics A.5, stimuli A.6, decisions A.8, shared values A.9), **Appendix B** the implementation plan (B.3 current code, B.4 modules and interfaces, B.5 per-file changes, B.6 frame loop, B.7 GPU layout, B.8 budgets, B.10–B.12 HUD/switches/scenarios, B.13 pleasure scenario, B.14 tests, B.15 phases). Use Grep on headings and Read with offset/limit; it is too long to read whole. |
+| `brain-system/research/DOPAMINE.md` | Spec of the **pleasure scenario** (dopamine model, 2,276 lines, §1–§11). Fact-checked in 3 rounds. |
 | `brain-system/raw/` | 137 Wikipedia captures (18 dopamine + 119 nervous-system/senses/autonomic/enteric/endocrine/immune sources), all semantically in the graph. |
 | `brain-system/src/` | The app (plain ES modules, no build step). New folders `src/sim/` and `src/body/` are being created by the build. |
 | `brain-system/test/`, `brain-system/package.json` | Headless Node tests (`node --test` from `brain-system/`), created by the build. |
@@ -66,18 +66,18 @@ UTC+5). Read this whole prompt before acting. The working directory is `C:\Users
 
 ## 3. What the user asked (in order)
 
-1. Earlier projects: Anger Galaxy, Orgasm Galaxy, then **Orgasm Brain** — a human brain made of tiny cool-white
-   neuron stars with dopamine as warm amber lantern glow, simulating dopamine during orgasm with an explicit
+1. Earlier projects: Anger Galaxy, Pleasure Galaxy, then **Pleasure Brain** — a human brain made of tiny cool-white
+   neuron stars with dopamine as warm amber lantern glow, simulating dopamine during climax with an explicit
    mathematical model (dopamine + modulators). Built and working (HUD, adaptive quality, three views).
 2. Small fix (done): pressing **Stimulate** in Demo mode switches to Manual with the slider at zero.
-3. **Current task (verbatim):** "Rename the project from 'Orgasm Brain' to 'Brain System'. Begin developing a
+3. **Current task (verbatim):** "Rename the project from '[Pleasure] Brain' to 'Brain System'. Begin developing a
    complete model of the brain's biological networks distributed throughout the human body. Before modeling,
    conduct a comprehensive analysis of the brain's internal systems, signal processing, and neural responses
    to all sensory inputs. Following this analysis, proceed with modeling the distributed body networks. Do not
    create a new project — ensure the model can be dynamically toggled and modified within the existing single
    project structure. Allow the user to simulate the human model both with and without biological systems
    enabled."
-4. The user's answers to clarifying questions: the orgasm/dopamine model **stays as a scenario**; model **all
+4. The user's answers to clarifying questions: the pleasure/dopamine model **stays as a scenario**; model **all
    four** network groups (somatic; autonomic; enteric + gut–brain axis; neuroendocrine + neuroimmune);
    **master switch (brain only ↔ whole body) plus one switch per network**, a disabled network drops out and
    the rest respond accordingly; stimuli from **both** a manual panel (pick a sense, click a body site) and
@@ -115,10 +115,10 @@ UTC+5). Read this whole prompt before acting. The working directory is `C:\Users
   - changed: `src/anatomy.js`, `brain.js`, `camera.js`, `color.js`, `gl-utils.js`, `renderer.js`,
     `response.js`, `shaders.js`, `ui.js`, `index.html`, `style.css`;
   - new: `package.json`, `src/clock.js`, `src/safety.js`, `src/statetex.js`, `src/ui-body.js`,
-    `src/sim/graph.js`, `src/sim/kernel.js`, `src/sim/orgasm-adapter.js`, `src/body/frame.js`,
+    `src/sim/graph.js`, `src/sim/kernel.js`, `src/sim/pleasure-adapter.js`, `src/body/frame.js`,
     `src/body/geometry.js` (last written 21:30:34, seconds before the stop — check it is complete),
-    `test/clock`, `dopamine`, `geometry-brain`, `hud-static`, `orgasm-regression`, `safety`, `shaders`
-    `.test.mjs`, `test/golden/orgasm-legacy.json`;
+    `test/clock`, `dopamine`, `geometry-brain`, `hud-static`, `pleasure-regression`, `safety`, `shaders`
+    `.test.mjs`, `test/golden/pleasure-legacy.json`;
   - not yet written: `src/body/generate.js`, `src/body/picking.js`, `src/sim/brainnet.js`, `sensory.js`,
     `stimuli.js`, every network module (`somatic`, `autonomic`, `endocrine`, `enteric`, `immune`),
     `scenarios.js`, `interventions.js`; `main.js` and `performance.js` are unchanged.
@@ -153,8 +153,8 @@ First steps for you:
    its CONTEXT: "An interrupted run already wrote some of these files: read what exists, keep what is correct
    against the spec, complete what is missing, and do not regress working parts." Also tell it about Phase 0a
    (decide whether the DOPAMINE.md §9.8 port happens now or as a separate step — the spec puts it first; the
-   orgasm regression test must compare against the legacy path of the same commit). Its stages: foundation
-   (groundwork + orgasm adapter + clock; kernel + graph schema + brainnet + sensory + stimuli; body geometry;
+   pleasure regression test must compare against the legacy path of the same commit). Its stages: foundation
+   (groundwork + pleasure adapter + clock; kernel + graph schema + brainnet + sensory + stimuli; body geometry;
    brain additions; rendering incl. state texture and body pass; HUD) → `graphify update` → networks
    (somatic, autonomic, endocrine, enteric, immune, scenarios + interventions) → integration → independent
    verification with up to two fix rounds. Constants live in `PARAMS` objects with § citations.
@@ -165,17 +165,17 @@ First steps for you:
 3. **Add the specs and docs to the graph semantically** (they only have heading nodes): `ANALYSIS.md`,
    `DOPAMINE.md`, `brain-system/README.md`, `brain-system/index.html`, the root `README.md`, and
    `brain-system/research/RESPONSE.md`. Adapt `.handoff/workflows/graphify-project-docs.js`
-   (paths changed from orgasm-brain to brain-system; split `ANALYSIS.md` into several chunks by section line
+   (paths changed from pleasure-brain to brain-system; split `ANALYSIS.md` into several chunks by section line
    ranges because the extraction spec bounds lines per chunk) and merge with the graphify `--update` flow
    (`~/.claude/skills/graphify/SKILL.md` + `references/update.md`), as `.handoff/workflows/graphify-body-sources.js`
    does in its Merge stage.
-4. **Code review:** adapt `.handoff/workflows/orgasm-brain-review.js` (paths, whole Brain System scope, the two
+4. **Code review:** adapt `.handoff/workflows/pleasure-brain-review.js` (paths, whole Brain System scope, the two
    specs) — lenses model fidelity, render correctness, anatomy/safety/content, performance/robustness, plus a
    switch-semantics lens; two skeptics per finding; a fixer that re-runs `node --test`.
 5. **Browser verification** (preview tool, `brain-system` entry): brain only vs whole body; every network
    switch on/off with a probe stimulus; the stimulus panel (pick a body site, deliver each sense); every
-   scenario (hotObject, kneeJerk, loudSound, brightLight, standUp, stressor, meal, infection, orgasm);
-   `?body=0&scenario=orgasm` must reproduce today's orgasm experience; 375 px layout; reduced motion; no console
+   scenario (hotObject, kneeJerk, loudSound, brightLight, standUp, stressor, meal, infection, pleasure);
+   `?body=0&scenario=pleasure` must reproduce today's pleasure experience; 375 px layout; reduced motion; no console
    errors. Save screenshots to `brain-system/screenshots/` (ignored by the graph) and send them to the user.
 6. **Wrap up:** `graphify update .`; README (features, controls, switch table, test command); update memory;
    report graph-usage numbers; tell the user what is done and what is not verified.
@@ -190,7 +190,7 @@ First steps for you:
 - The existing brain buffer (seed 1848) must stay bit-identical; region ids 0–32 keep their indices; per-region
   state moves from uniform arrays to a data texture because 122 regions exceed the vertex-uniform budget.
 - URL parameters planned (B.5): `body` (0/1), `nets`, `scenario`, `seed`, `time`, `view`, `quality`.
-- Tests planned (B.14): dopamine, orgasm-regression, determinism, latency, switches, scenarios, geometry,
+- Tests planned (B.14): dopamine, pleasure-regression, determinism, latency, switches, scenarios, geometry,
   safety, budget, hud-static.
 - `window.__brain` exposes `tune, model, dopamine, camera, quality, renderer, tick, setView` today, and should
   add `kernel, clock, scenarios, stimuli, adapter, safety`.
