@@ -280,6 +280,12 @@ export class SimpleHud {
     if (p.view && p.view !== s.view) {
       s.view = p.view;
       for (const [id, b] of this.btn.view) b.setAttribute('aria-pressed', String(id === p.view));
+      // On a phone the tabs scroll sideways: bring the chosen one into view, centred in the strip.
+      const on = this.btn.view.get(p.view), box = e.views;
+      if (on?.getBoundingClientRect && box?.getBoundingClientRect && box.scrollWidth > box.clientWidth) {
+        const br = box.getBoundingClientRect(), r = on.getBoundingClientRect();
+        if (r.left < br.left || r.right > br.right) box.scrollLeft += r.left - br.left - (br.width - r.width) / 2;
+      }
     }
     if (p.style && p.style !== s.style) {
       s.style = p.style;

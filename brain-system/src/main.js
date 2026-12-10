@@ -855,6 +855,37 @@ async function start() {
   renderer.setTier(TIERS[quality.tier]);
   resize(true);
 
+  // 4b. Phones: the view is framed into the part of the screen the simple HUD leaves free
+  // (camera.setSafeRect), below the story in portrait and beside it in landscape, whichever is
+  // larger. Larger screens, the full HUD and the launch captures keep the whole canvas.
+  const SAFE_HUD = { phoneW: 640, phoneH: 500, gap: 8, everyMs: 250 };
+  let safeAt = -1e9;
+  function updateSafeRect(now) {
+    if (now - safeAt < SAFE_HUD.everyMs) return;
+    safeAt = now;
+    const cr = canvas.getBoundingClientRect(), W = cr.width, H = cr.height;
+    const shud = document.getElementById('shud');
+    const phone = W <= SAFE_HUD.phoneW || H <= SAFE_HUD.phoneH;
+    if (!phone || !W || !H || !shud || shud.hidden || !document.body.classList.contains('hud-simple')) {
+      camera.setSafeRect(null);
+      return;
+    }
+    const box = (sel) => {
+      const e = shud.querySelector(sel);
+      const r = e?.getBoundingClientRect();
+      return r && r.width && r.height ? r : null;
+    };
+    const story = box('.shud-story'), corner = box('.shud-corner'), bottom = box('.shud-bottom');
+    const g = SAFE_HUD.gap;
+    const floor = (bottom ? bottom.top - cr.top : H) - g;
+    const cornerBottom = corner ? corner.bottom - cr.top : 0;
+    const below = [0, Math.max(story ? story.bottom - cr.top : 0, cornerBottom) + g, W, floor];
+    const beside = [(story ? story.right - cr.left : 0) + g, cornerBottom + g, W, floor];
+    const area = (r) => Math.max(0, r[2] - r[0]) * Math.max(0, r[3] - r[1]);
+    const r = area(beside) > area(below) ? beside : below;
+    camera.setSafeRect([r[0] / W, r[1] / H, r[2] / W, r[3] / H]);
+  }
+
   // Brightness calibration (linear HDR units before ACES); `body` scales the body pass (§13.3). At 1
   // the sparse body points stayed below visibility at body-view distances; 6 shows the figure, nerves
   // and cord clearly from Whole body to Thorax without saturating close-ups [model, browser check].
@@ -980,6 +1011,7 @@ async function start() {
     if (climax !== dimmed) { dimmed = climax; hud.setDimmed(climax); simple?.setDimmed(climax); }
     if (viewQueued && screenT - lastViewAt >= CAMERA.viewGapS) { const v = viewQueued; viewQueued = null; applyView(v); }
     camera.autoSpin = climax || reducedMotion || isBodyView(view) ? 0 : CAMERA.spin;   // §13.11 auto-orbit in brain views only
+    updateSafeRect(performance.now());
     camera.update(dt, canvas.width / canvas.height, animT);
     const V = VIEWS[view];
 

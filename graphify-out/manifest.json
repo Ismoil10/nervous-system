@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/camera.js": {
-    "mtime": 1793949190.3305182,
-    "seen": 1793949197.57742,
-    "ast_hash": "1448261573e4cdc790da4e8e03f9d928",
+    "mtime": 1796901933.0275536,
+    "seen": 1796902174.791595,
+    "ast_hash": "3aad6f575645407d9c06a6dfb4f78b6a",
     "semantic_hash": ""
   },
   "brain-system/src/gl-utils.js": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/main.js": {
-    "mtime": 1796803490.5793066,
-    "seen": 1796803565.822211,
-    "ast_hash": "1344a29adf3bf902a5525a934d82928d",
+    "mtime": 1796901638.8052018,
+    "seen": 1796902174.7916002,
+    "ast_hash": "2594bc24f4b83a513d6d074300662a84",
     "semantic_hash": ""
   },
   "brain-system/src/renderer.js": {
@@ -1260,9 +1260,9 @@
     "semantic_hash": ""
   },
   "brain-system/src/ui-simple.js": {
-    "mtime": 1796815184.4080966,
-    "seen": 1796815453.2679749,
-    "ast_hash": "d82d79b6e4098c7c20c6a900e8acba7a",
+    "mtime": 1796902053.9414144,
+    "seen": 1796902174.791614,
+    "ast_hash": "574c394961d160aa8693872c7699f4ed",
     "semantic_hash": ""
   },
   "brain-system/test/hud-simple.test.mjs": {
