@@ -849,15 +849,19 @@ body.hud-simple #hud { display: none; }
 .mon-temp { --c: #e8f1ff; } .mon-lab { --c: #ffb44d; }
 .mon-num-s { font-size: 18px; font-weight: 600; margin: 3px 0 2px; }
 .mon-row.is-alarm .mon-num, .mon-tile.is-alarm .mon-num-s { color: #ffcc00; }
-@media (max-width: 600px) {
-  /* Phones: the readings only, three to a row, so the figure stays in view; the traces need the
-     width of a larger screen. */
-  .shud-monitor { width: 100%; padding: 6px 8px 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+@media (max-width: 600px), (max-height: 500px) {
+  /* Phones, upright or on their side: the readings only, four to a row in two rows, so the figure
+     keeps most of the screen (main.js frames the view into the space the HUD leaves); the traces
+     and the alarm limits need the room of a larger screen. */
+  .shud-monitor { width: 100%; margin-top: 10px; padding: 6px 8px 7px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; }
   .mon-row { display: block; padding: 0; border-bottom: 0; }
-  .mon-wave, .mon-tag { display: none; }
+  .mon-wave, .mon-tag, .mon-lim, .mon-sub { display: none; }
   .mon-tiles { display: contents; }
+  .mon-val { grid-template-areas: "label" "num" "unit"; grid-template-columns: 1fr; }
   .mon-num, .mon-val .mon-unit { justify-self: start; }
-  .mon-num { font-size: 22px; } .mon-num-bp { font-size: 17px; } .mon-num-s { font-size: 15px; }
+  .mon-label { font-size: 9px; }
+  .mon-num { font-size: 19px; } .mon-num-bp { font-size: 15px; } .mon-num-s { font-size: 15px; margin: 1px 0; }
+  .mon-unit { font-size: 8px; }
 }
 .shud-meter-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--muted); }
 .shud-meter-value { font-size: 15px; font-weight: 500; color: var(--accent-hi); font-variant-numeric: tabular-nums; }
@@ -991,10 +995,53 @@ body.hud-simple #hud { display: none; }
       max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .shud-corner { justify-content: flex-end; }
-  .shud-stage { font-size: 26px; }
-  .shud-text { margin-top: 6px; font-size: 14px; }
-  .shud-meter { margin-top: 12px; width: min(200px, 100%); }
-  .shud .shud-state { padding: 8px 10px; }
+  .shud-scenario { margin-bottom: 4px; font-size: 13px; }
+  .shud-stage { font-size: 24px; }
+  .shud-text { margin-top: 4px; font-size: 13.5px; line-height: 1.4; }
+  .shud-meter { margin-top: 8px; gap: 4px; width: min(200px, 100%); }
+  .shud .shud-state { padding: 7px 10px; }
+  .shud-state-name { font-size: 14px; }
+  .shud-state-hint { font-size: 11px; }
+  .shud-bottom { gap: 6px; }
+  /* The view tabs and the style switch share one row: the tabs scroll, the switch stays whole. */
+  .shud-display { flex-wrap: nowrap; width: 100%; justify-content: flex-start; }
+  #shud-views { flex: 0 1 auto; min-width: 0; }
+  #shud-style { flex: none; }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  /* Small phones: the states lose their second line, so the figure keeps a usable band. */
+  .shud-state-hint { display: none; }
+  .shud .shud-state { padding: 6px 10px; }
+}
+
+/* Phones on their side (short screens): the story becomes a narrow column on the left and the
+   views and states share one row at the bottom, so the figure gets the right of the screen
+   (main.js frames the view beside the story). */
+@media (max-height: 500px) and (min-width: 520px) {
+  .shud {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "story corner" "story ." "bottom bottom";
+    row-gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  .shud-corner { justify-content: flex-end; }
+  .shud-story { align-self: start; }
+  .shud-scenario { margin-bottom: 2px; font-size: 12px; }
+  .shud-stage { font-size: 20px; }
+  .shud-text { margin-top: 3px; font-size: 12.5px; line-height: 1.35; }
+  .shud-meter { margin-top: 6px; gap: 3px; width: min(180px, 100%); }
+  .shud-meter-ends { display: none; }
+  .shud-monitor { margin-top: 8px; }
+  .shud-bottom { flex-direction: row; justify-content: center; align-items: center; gap: 8px; }
+  .shud-display { flex-wrap: nowrap; min-width: 0; }
+  #shud-views { flex: 0 1 auto; min-width: 0; }   /* the view tabs scroll; the style switch stays whole */
+  #shud-style { flex: none; }
+  .shud-states { width: auto; flex: none; }
+  .shud .shud-state { padding: 5px 10px; }
+  .shud-state-name { font-size: 13px; }
+  .shud-state-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shud-meter-bar, .shud .shud-corner, .shud .shud-bottom { transition: none; }
@@ -1098,8 +1145,20 @@ body.hud-simple #hud { display: none; }
   cursor: pointer;
 }
 .nav-help-actions button:hover { color: var(--text); background: rgba(255, 255, 255, 0.12); }
-@media (max-width: 720px) {
+@media (max-width: 720px), (max-height: 500px) {
+  .nav-hint { padding: 5px 12px; font-size: 12px; line-height: 1.35; }
+}
+@media (max-height: 500px) and (min-width: 520px) {
+  .nav-hint { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 52px); }
+}
+@media (max-width: 640px) {
+  /* Phones: the views and states take two rows (about 96 px), so the hint sits just above them. */
+  .nav-hint { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 112px); }
+}
+@media (min-width: 641px) and (max-width: 720px) {
   .nav-hint { bottom: calc(max(22px, env(safe-area-inset-bottom)) + 168px); }
+}
+@media (max-width: 720px) {
   .nav-help { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-pivot { transition: none; } }

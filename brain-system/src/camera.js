@@ -45,6 +45,9 @@ export function dragAngles(dx, dy) {
   return [dx * NAV.orbitYaw, dy * NAV.orbitPitch];
 }
 const wrapPi = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+// Safe rectangle (setSafeRect): it eases over `tau` s; one narrower or shorter than `min` of the
+// canvas is too small to frame into, and the full canvas is used instead.
+export const SAFE = { tau: 0.35, min: 0.25 };
 
 function perspective(out, fovy, aspect, near, far) {
   const f = 1 / Math.tan(fovy / 2);
@@ -108,6 +111,16 @@ export class OrbitCamera {
     this.flyInput = [0, 0, 0];   // right, forward, up in −1..1 (camera-controls.js sets it from WASD/QE)
     this.flyFast = false;
     this.fovEff = fov;
+    // Safe rectangle (setSafeRect): the part of the canvas the HUD leaves free, as fractions
+    // [left, top, right, bottom] from the top-left. The view is framed into it: the projection is
+    // shifted so the pivot sits at its centre and scaled so the field of view fits it. The full
+    // canvas [0, 0, 1, 1] is the plain projection. It eases towards safeGoal (safeTau s).
+    this.safeRect = [0, 0, 1, 1];
+    this.safeGoal = null;
+    this.lensX = 0;          // pivot position in NDC (the safe rectangle's centre)
+    this.lensY = 0;
+    this.bandTan = Math.tan(fov / 2);   // tan of half the vertical field of view inside the safe rectangle
+    this.bandAspect = 1;     // width / height of the safe rectangle in pixels
     this.velYaw = 0;
     this.velPitch = 0;
     this.dragging = false;
@@ -278,7 +291,7 @@ export class OrbitCamera {
 
   // Distance at which a sphere of `radius` fills the narrower field of view, with a margin.
   frameDistance(radius) {
-    const tv = Math.tan(this.fovEff / 2), th = tv * this.aspect;
+    const tv = this.bandTan, th = tv * this.bandAspect;
     const half = Math.atan(Math.min(tv, th));
     return (radius / Math.sin(half)) * NAV.frameMargin;
   }
@@ -286,6 +299,19 @@ export class OrbitCamera {
   // Frame a sphere (Home: everything drawn; frame selected: the focused part), keeping the angles.
   frame(center, radius) {
     this.focus(center, this.frameDistance(radius));
+  }
+
+  // Frame the view into the part of the canvas the HUD leaves free: [left, top, right, bottom] as
+  // fractions of the canvas from its top-left, or null for the whole canvas (phones, main.js).
+  setSafeRect(rect) {
+    let r = [0, 0, 1, 1];
+    if (rect) {
+      const c = rect.map((v) => Math.min(1, Math.max(0, Number(v) || 0)));
+      if (c[2] - c[0] >= SAFE.min && c[3] - c[1] >= SAFE.min) r = c;
+    }
+    const cur = this.safeGoal ?? this.safeRect;
+    if (r.every((v, i) => Math.abs(v - cur[i]) < 1e-3)) return;
+    this.safeGoal = r;
   }
 
   // Axis view about the current pivot ('front', 'back', 'right', 'left', 'top', 'bottom', or
@@ -352,7 +378,7 @@ export class OrbitCamera {
     const nx = ((clientX - r.left) / r.width) * 2 - 1;
     const ny = 1 - ((clientY - r.top) / r.height) * 2;
     const t = Math.tan(this.fovEff / 2);
-    const cx = nx * t * this.aspect, cy = ny * t;
+    const cx = (nx - this.lensX) * t * this.aspect, cy = (ny - this.lensY) * t;
     const v = this.view;   // rows of the rotation: right (0, 4, 8), up (1, 5, 9), back (2, 6, 10)
     const dx = v[0] * cx + v[1] * cy - v[2];
     const dy = v[4] * cx + v[5] * cy - v[6];
@@ -410,10 +436,31 @@ export class OrbitCamera {
     const d = orbitDir(this.yaw + jy, clampPitch(this.pitch + jp));
     for (let i = 0; i < 3; i++) this.eye[i] = this.target[i] + this.distance * d[i];
     lookAt(this.view, this.eye, this.target, [0, 0, 1]);
-    // On narrow (portrait) screens the vertical field of view widens so the subject still fits across.
-    this.fovEff = aspect < 1.2 ? Math.min(1.4, 2 * Math.atan(Math.tan(this.fov / 2) * 1.2 / aspect)) : this.fov;
+    // The safe rectangle eases to its goal, so a HUD that grows or shrinks moves the view smoothly.
+    if (this.safeGoal) {
+      const k = this.reducedMotion || !(dt > 0) ? 1 : 1 - Math.exp(-dt / SAFE.tau);
+      let left = 0;
+      for (let i = 0; i < 4; i++) {
+        this.safeRect[i] += (this.safeGoal[i] - this.safeRect[i]) * k;
+        left = Math.max(left, Math.abs(this.safeGoal[i] - this.safeRect[i]));
+      }
+      if (left < 1e-4) { this.safeRect = [...this.safeGoal]; this.safeGoal = null; }
+    }
+    const [x0, y0, x1, y1] = this.safeRect;
+    const sw = x1 - x0, sh = y1 - y0;
+    // On narrow (portrait) frames the vertical field of view widens so the subject still fits across.
+    const bandAspect = aspect * sw / sh;
+    const fovBand = bandAspect < 1.2 ? Math.min(1.4, 2 * Math.atan(Math.tan(this.fov / 2) * 1.2 / bandAspect)) : this.fov;
+    this.bandTan = Math.tan(fovBand / 2);
+    this.bandAspect = bandAspect;
+    // fovEff stays the vertical field of view of the whole canvas (pixel sizes use it).
+    this.fovEff = sh === 1 ? fovBand : 2 * Math.atan(this.bandTan / sh);
     this.aspect = aspect;
+    this.lensX = x0 + x1 - 1;
+    this.lensY = 1 - (y0 + y1);
     perspective(this.proj, this.fovEff, aspect, this.nearPlane, this.far);
+    if (this.lensX) this.proj[8] = -this.lensX;
+    if (this.lensY) this.proj[9] = -this.lensY;
     this.viewRot.set(this.view);
     this.viewRot[12] = this.viewRot[13] = this.viewRot[14] = 0;
     if (this.onUpdate) this.onUpdate();
